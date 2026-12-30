@@ -70,8 +70,6 @@ h1 { font-size: 32px; margin: 0; letter-spacing: 0.5px; }
 #domovoy svg { overflow: visible; display: block; }
 #domovoy .d-all { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 3.4s ease-in-out infinite; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-#domovoy .arm { transform-box: fill-box; transform-origin: 90% 10%; animation: waveArm 2.4s ease-in-out infinite; }
-@keyframes waveArm { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-26deg); } }
 #domovoy .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
 #domovoy .eye-r { animation-delay: 0.07s; }
 @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } 97% { transform: scaleY(1); } }
@@ -118,7 +116,6 @@ h1 { font-size: 32px; margin: 0; letter-spacing: 0.5px; }
 @keyframes screenIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 .lead { font-size: 22px; line-height: 1.4; margin: 8px 0 0; }
-.lead-nl { font-size: 15px; opacity: 0.6; margin: 6px 0 18px; }
 .game-menu { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 12px 0 20px; }
 
 /* ---------- buttons ---------- */
@@ -164,7 +161,6 @@ button.recording { background: var(--red); color: #FFFFFF; box-shadow: 0 4px 0 v
 #word-emoji { font-size: 64px; animation: emojiIn 0.4s ease; }
 @keyframes emojiIn { from { transform: scale(0.4) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
 #word-ru { font-size: 44px; margin: 6px 0 2px; }
-#word-nl { font-size: 17px; opacity: 0.55; font-family: "Trebuchet MS", Arial, sans-serif; }
 #stress-emoji { font-size: 54px; }
 
 /* ---------- syllable chips ---------- */

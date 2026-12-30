@@ -21,15 +21,14 @@
             <path class="wave w3" d="M130 40 q22 33 0 66"/>
           </g>
           <g class="d-all">
-            <g class="arm">
-              <ellipse cx="26" cy="88" rx="9" ry="15" fill="#8B5E3C"/>
-            </g>
+            <ellipse cx="46" cy="126" rx="12" ry="7" fill="#7A4E2D"/>
+            <ellipse cx="94" cy="126" rx="12" ry="7" fill="#7A4E2D"/>
             <ellipse cx="70" cy="84" rx="42" ry="44" fill="#8B5E3C"/>
             <ellipse cx="70" cy="96" rx="26" ry="26" fill="#A9744F"/>
             <g class="hat">
               <path d="M34 50 Q70 8 106 50 Z" fill="#C0392B"/>
               <rect x="29" y="47" width="82" height="10" rx="5" fill="#96281B"/>
-              <circle cx="70" cy="14" r="6" fill="#F2EDE4"/>
+              <circle cx="70" cy="24" r="7" fill="#F2EDE4"/>
             </g>
             <g class="eye eye-l">
               <circle cx="55" cy="68" r="7.5" fill="#FFFFFF"/>
@@ -51,24 +50,23 @@
       </div>
       <div class="header-text">
         <h1>Домовой</h1>
-        <div id="bubble" class="bubble">Привет! / Hoi!</div>
+        <div id="bubble" class="bubble">Привет!</div>
       </div>
       <div class="header-right">
-        <div id="stars" title="Звёзды / Sterren">⭐ <span id="starCount">0</span></div>
-        <button id="btn-sound" class="icon-btn" title="Звук / Geluid">🔊</button>
+        <div id="stars" title="Звёзды">⭐ <span id="starCount">0</span></div>
+        <button id="btn-sound" class="icon-btn" title="Звук">🔊</button>
       </div>
     </header>
 
     <main>
       <section id="screen-home" class="screen active">
         <p class="lead">Помоги мне говорить по-русски!</p>
-        <p class="lead-nl">Help me Russisch praten!</p>
         <div class="game-menu">
-          <button id="btn-play" class="big game-btn">🎤 Слушай и повторяй<small>Luister en herhaal</small></button>
-          <button id="btn-stress" class="big alt game-btn">💥 Где ударение?<small>Waar is de klemtoon?</small></button>
+          <button id="btn-play" class="big game-btn">🎤 Слушай и повторяй</button>
+          <button id="btn-stress" class="big alt game-btn">💥 Где ударение?</button>
         </div>
         <div>
-          <button id="btn-parent" class="small">Для родителей<small>Voor ouders — houd 1,5 sec vast</small></button>
+          <button id="btn-parent" class="small">Для родителей<small>удерживай 1,5 сек</small></button>
         </div>
       </section>
 
@@ -76,56 +74,52 @@
         <div id="word-card" class="card">
           <div id="word-emoji">🐟</div>
           <div id="word-ru">рыба</div>
-          <div id="word-nl">vis</div>
         </div>
         <div class="buttons">
-          <button id="btn-listen">🔊 Слушай<small>Luister</small></button>
-          <button id="btn-record">🎤 Запиши<small>Opnemen</small></button>
-          <button id="btn-compare">🔁 Сравни<small>Vergelijk</small></button>
-          <button id="btn-star" class="star-btn">⭐ Звезда!<small>Ster verdiend</small></button>
-          <button id="btn-next">➡️ Ещё<small>Volgende woord</small></button>
+          <button id="btn-listen">🔊 Слушай</button>
+          <button id="btn-record">🎤 Запиши</button>
+          <button id="btn-compare">🔁 Сравни</button>
+          <button id="btn-star" class="star-btn">⭐ Звезда!</button>
+          <button id="btn-next">➡️ Ещё</button>
         </div>
-        <button class="back" data-back>← Назад<small>Terug</small></button>
+        <button class="back" data-back>← Назад</button>
       </section>
 
       <section id="screen-stress" class="screen">
         <div class="tabs">
-          <button id="tab-listen" class="tab active">👂 Слушай<small>Luister en tik</small></button>
-          <button id="tab-read" class="tab">📖 Читай<small>Lees met klemtoonteken</small></button>
+          <button id="tab-listen" class="tab active">👂 Слушай</button>
+          <button id="tab-read" class="tab">📖 Читай</button>
         </div>
         <div id="stress-card" class="card">
           <div id="stress-emoji">🐟</div>
           <div id="stress-chips"></div>
         </div>
         <div class="buttons" id="stress-listen-tools">
-          <button id="btn-stress-replay">🔊 Ещё раз<small>Nog eens</small></button>
+          <button id="btn-stress-replay">🔊 Ещё раз</button>
         </div>
         <div class="buttons" id="stress-read-tools" style="display:none">
-          <button id="btn-stress-listen">🔊 Слушай<small>Luister</small></button>
-          <button id="btn-stress-record">🎤 Запиши<small>Opnemen</small></button>
-          <button id="btn-stress-compare">🔁 Сравни<small>Vergelijk</small></button>
-          <button id="btn-stress-star" class="star-btn">⭐ Звезда!<small>Ster verdiend</small></button>
+          <button id="btn-stress-listen">🔊 Слушай</button>
+          <button id="btn-stress-record">🎤 Запиши</button>
+          <button id="btn-stress-compare">🔁 Сравни</button>
+          <button id="btn-stress-star" class="star-btn">⭐ Звезда!</button>
         </div>
         <div class="buttons">
-          <button id="btn-stress-next">➡️ Ещё слово<small>Volgend woord</small></button>
+          <button id="btn-stress-next">➡️ Ещё слово</button>
         </div>
-        <button class="back" data-back>← Назад<small>Terug</small></button>
+        <button class="back" data-back>← Назад</button>
       </section>
 
       <section id="screen-parent" class="screen">
         <h2>Для родителей</h2>
-        <p class="note">Слова и звёзды хранятся только в этом браузере на этом устройстве — ничего не отправляется в интернет.<br>
-        Woorden en sterren worden alleen in deze browser op dit apparaat bewaard — niets wordt verstuurd.</p>
+        <p class="note">Слова и звёзды хранятся только в этом браузере на этом устройстве — ничего не отправляется в интернет.</p>
         <form id="word-form">
           <input id="input-ru" placeholder="Слово по-русски, напр. рыба" required>
           <input id="input-emoji" placeholder="Эмодзи, напр. 🐟">
-          <input id="input-nl" placeholder="Nederlandse vertaling, bijv. vis">
-          <button type="submit">Добавить<small>Toevoegen</small></button>
+          <button type="submit">Добавить</button>
         </form>
-        <p class="note">Нажми на слог, чтобы отметить ударение (жёлтый = ударный). Слова без ударения не попадают в игру «Где ударение?».<br>
-        Tik op een lettergreep om de klemtoon te markeren (geel = beklemtoond). Woorden zonder klemtoon verschijnen niet in het klemtoon-spel.</p>
+        <p class="note">Нажми на слог, чтобы отметить ударение (жёлтый = ударный). Слова без ударения не попадают в игру «Где ударение?».</p>
         <ul id="word-list"></ul>
-        <button class="back" data-back>← Назад<small>Terug</small></button>
+        <button class="back" data-back>← Назад</button>
       </section>
     </main>
   </div>

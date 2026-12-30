@@ -10,8 +10,8 @@ once the page is loaded.
 - **Pronunciation game** — listen to a word, record yourself, then compare the
   two recordings back to back, and earn a star.
 - **Parent screen** — hold "Для родителей" for 1.5 seconds to open it.
-  Add or delete words (Russian word + emoji + Dutch translation), and tap a
-  syllable to mark the word's stress (used by the stress game).
+  Add or delete words (Russian word + emoji), and tap a syllable to mark the
+  word's stress (used by the stress game). The app UI is Russian-only.
 - **Stress game «Где ударение?»** — two levels: listen and tap the stressed
   syllable, or read the word with its stress mark aloud and compare with the
   model voice. Known words get their stress auto-filled from a built-in

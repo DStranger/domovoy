@@ -21,24 +21,24 @@ const STRESS_DICT = {
 };
 
 const DEFAULT_WORDS = [
-  { ru: 'мама', emoji: '👩', nl: 'mama', stress: 0 },
-  { ru: 'папа', emoji: '👨', nl: 'papa', stress: 0 },
-  { ru: 'кошка', emoji: '🐱', nl: 'kat', stress: 0 },
-  { ru: 'собака', emoji: '🐶', nl: 'hond', stress: 1 },
-  { ru: 'рыба', emoji: '🐟', nl: 'vis', stress: 0 },
-  { ru: 'рука', emoji: '✋', nl: 'hand', stress: 1 },
-  { ru: 'кот', emoji: '🐈', nl: 'kat', stress: 0 },
-  { ru: 'молоко', emoji: '🥛', nl: 'melk', stress: 2 },
-  { ru: 'суп', emoji: '🍲', nl: 'soep', stress: 0 },
-  { ru: 'дом', emoji: '🏠', nl: 'huis', stress: 0 },
-  { ru: 'вода', emoji: '💧', nl: 'water', stress: 1 },
-  { ru: 'окно', emoji: '🪟', nl: 'raam', stress: 1 },
-  { ru: 'машина', emoji: '🚗', nl: 'auto', stress: 1 },
-  { ru: 'корова', emoji: '🐄', nl: 'koe', stress: 1 },
-  { ru: 'яблоко', emoji: '🍎', nl: 'appel', stress: 0 },
-  { ru: 'книга', emoji: '📖', nl: 'boek', stress: 0 },
-  { ru: 'солнце', emoji: '☀️', nl: 'zon', stress: 0 },
-  { ru: 'хорошо', emoji: '👍', nl: 'goed', stress: 2 },
+  { ru: 'мама', emoji: '👩', stress: 0 },
+  { ru: 'папа', emoji: '👨', stress: 0 },
+  { ru: 'кошка', emoji: '🐱', stress: 0 },
+  { ru: 'собака', emoji: '🐶', stress: 1 },
+  { ru: 'рыба', emoji: '🐟', stress: 0 },
+  { ru: 'рука', emoji: '✋', stress: 1 },
+  { ru: 'кот', emoji: '🐈', stress: 0 },
+  { ru: 'молоко', emoji: '🥛', stress: 2 },
+  { ru: 'суп', emoji: '🍲', stress: 0 },
+  { ru: 'дом', emoji: '🏠', stress: 0 },
+  { ru: 'вода', emoji: '💧', stress: 1 },
+  { ru: 'окно', emoji: '🪟', stress: 1 },
+  { ru: 'машина', emoji: '🚗', stress: 1 },
+  { ru: 'корова', emoji: '🐄', stress: 1 },
+  { ru: 'яблоко', emoji: '🍎', stress: 0 },
+  { ru: 'книга', emoji: '📖', stress: 0 },
+  { ru: 'солнце', emoji: '☀️', stress: 0 },
+  { ru: 'хорошо', emoji: '👍', stress: 2 },
 ];
 
 let words = loadWords();
@@ -146,10 +146,10 @@ function eligibleStressWords() {
 /* ---------- UI helpers ---------- */
 
 const SCREEN_LINES = {
-  home: 'Привет! Я домовой. Выбирай игру! / Hoi! Kies een spel!',
-  game: 'Слушай и повторяй! / Luister en herhaal!',
-  stress: 'Где ударение? / Waar is de klemtoon?',
-  parent: 'Для родителей / Voor ouders',
+  home: 'Привет! Я домовой. Выбирай игру!',
+  game: 'Слушай и повторяй!',
+  stress: 'Где ударение?',
+  parent: 'Для родителей',
 };
 
 function show(name) {
@@ -299,7 +299,7 @@ function earnStar() {
   sfxStar();
   spawnConfetti();
   speak('Молодец!');
-  setStatus('Молодец! ⭐ / Goed gedaan!');
+  setStatus('Молодец! ⭐');
 }
 
 /* ---------- pronunciation game ---------- */
@@ -310,9 +310,8 @@ function renderWord() {
   recordingUrl = null;
   document.getElementById('word-emoji').textContent = w.emoji || '⭐';
   document.getElementById('word-ru').textContent = markedWord(w);
-  document.getElementById('word-nl').textContent = w.nl || '';
   pop(document.getElementById('word-card'));
-  setStatus('Слушай и повторяй! / Luister en herhaal!');
+  setStatus('Слушай и повторяй!');
 }
 
 /* ---------- recording (shared by both games) ---------- */
@@ -328,11 +327,11 @@ async function toggleRecord(btn) {
     return;
   }
   if (!window.isSecureContext) {
-    setStatus('Открой страницу через localhost или https. / Open de pagina via localhost of https.');
+    setStatus('Открой страницу через localhost или https.');
     return;
   }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    setStatus('Микрофон недоступен в этом браузере. / Microfoon niet beschikbaar in deze browser.');
+    setStatus('Микрофон недоступен в этом браузере.');
     return;
   }
   try {
@@ -349,23 +348,23 @@ async function toggleRecord(btn) {
       btn.classList.remove('recording');
       btn.innerHTML = btn.dataset.idle;
       sfxPop();
-      setStatus('Отлично! Теперь нажми «Сравни». / Goed! Druk nu op "Vergelijk".');
+      setStatus('Отлично! Теперь нажми «Сравни».');
     };
     recorder.start();
     isRecording = true;
     btn.classList.add('recording');
-    btn.innerHTML = '⏹ Стоп<small>Stop</small>';
+    btn.innerHTML = '⏹ Стоп';
     sfxPop();
-    setStatus('Говори! / Prat maar!');
+    setStatus('Говори!');
   } catch (e) {
     const name = e && e.name ? e.name : 'Error';
     const hints = {
-      NotAllowedError: 'Разреши микрофон в настройках браузера / Sta de microfoon toe in de browserinstellingen',
-      NotFoundError: 'Микрофон не найден / Geen microfoon gevonden',
-      NotReadableError: 'Микрофон занят другой программой / Microfoon wordt door een andere app gebruikt',
-      SecurityError: 'Открой через localhost или https / Open via localhost of https',
+      NotAllowedError: 'Разреши микрофон в настройках браузера',
+      NotFoundError: 'Микрофон не найден',
+      NotReadableError: 'Микрофон занят другой программой',
+      SecurityError: 'Открой через localhost или https',
     };
-    setStatus((hints[name] || 'Нет доступа к микрофону / Geen microfoontoegang') + ' (' + name + ')');
+    setStatus((hints[name] || 'Нет доступа к микрофону') + ' (' + name + ')');
     console.log('getUserMedia failed:', e);
   }
 }
@@ -373,15 +372,15 @@ async function toggleRecord(btn) {
 function compare() {
   if (!activeWord) return;
   if (!recordingUrl) {
-    setStatus('Сначала запиши себя! / Neem eerst jezelf op!');
+    setStatus('Сначала запиши себя!');
     return;
   }
   const url = recordingUrl;
-  setStatus('Сначала я, потом ты. / Eerst ik, dan jij.');
+  setStatus('Сначала я, потом ты.');
   speak(activeWord.ru, function () {
     setTimeout(function () {
       new Audio(url).play();
-      setStatus('Как ты думаешь? / Wat vind je?');
+      setStatus('Как ты думаешь?');
     }, 500);
   });
 }
@@ -403,7 +402,7 @@ function renderStressWord() {
   if (stressList.length === 0) {
     activeWord = null;
     document.getElementById('stress-emoji').textContent = '❓';
-    setStatus('Сначала отметь ударение в словах (родительский экран). / Markeer eerst de klemtoon in het ouderschaps-scherm.');
+    setStatus('Сначала отметь ударение в словах (родительский экран).');
     return;
   }
   const w = stressList[stressPos % stressList.length];
@@ -431,10 +430,10 @@ function renderStressWord() {
     chipsBox.appendChild(b);
   });
   if (stressLevel === 'listen') {
-    setStatus('Где ударение? Нажми на слог! / Waar is de klemtoon? Tik op de lettergreep!');
+    setStatus('Где ударение? Нажми на слог!');
     speak(w.ru);
   } else {
-    setStatus('Прочитай вслух! / Lees hardop voor!');
+    setStatus('Прочитай вслух!');
   }
 }
 
@@ -451,7 +450,7 @@ function onStressChip(i, btn) {
     setMood('sad', 800);
     setTimeout(function () { btn.classList.remove('wrong'); }, 600);
     speak(activeWord.ru, null, 0.6);
-    setStatus('Слушай ещё раз! / Luister nog eens!');
+    setStatus('Слушай ещё раз!');
   }
 }
 
@@ -482,11 +481,11 @@ function renderWordList() {
     const row = document.createElement('div');
     row.className = 'word-row';
     const label = document.createElement('span');
-    label.textContent = (w.emoji ? w.emoji + ' ' : '') + markedWord(w) + (w.nl ? ' — ' + w.nl : '');
+    label.textContent = (w.emoji ? w.emoji + ' ' : '') + markedWord(w);
     const del = document.createElement('button');
     del.className = 'delete';
     del.textContent = '✕';
-    del.title = 'Удалить / Verwijderen';
+    del.title = 'Удалить';
     del.addEventListener('click', function () {
       if (words.length <= 1) return;
       words.splice(i, 1);
@@ -502,7 +501,7 @@ function renderWordList() {
       const c = document.createElement('button');
       c.className = 'chip mini' + (w.stress === ci ? ' set' : '');
       c.textContent = chip;
-      c.title = 'Ударение / Klemtoon';
+      c.title = 'Ударение';
       c.addEventListener('click', function () {
         w.stress = (w.stress === ci ? null : ci);
         saveWords();
@@ -576,7 +575,6 @@ document.getElementById('word-form').addEventListener('submit', function (e) {
   const w = {
     ru: ru,
     emoji: document.getElementById('input-emoji').value.trim(),
-    nl: document.getElementById('input-nl').value.trim(),
     stress: null,
   };
   applyDict(w);
@@ -586,7 +584,7 @@ document.getElementById('word-form').addEventListener('submit', function (e) {
   e.target.reset();
   document.getElementById('input-ru').focus();
   sfxPop();
-  setStatus('Слово добавлено! / Woord toegevoegd!');
+  setStatus('Слово добавлено!');
 });
 
 // Sound toggle
