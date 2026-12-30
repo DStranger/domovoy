@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Домовой — русские игры</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div id="domovoy" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="104" height="104">
+          <ellipse cx="60" cy="72" rx="38" ry="40" fill="#8B5E3C"/>
+          <ellipse cx="60" cy="84" rx="23" ry="24" fill="#A9744F"/>
+          <path d="M28 42 Q60 4 92 42 Z" fill="#C0392B"/>
+          <rect x="24" y="40" width="72" height="9" rx="4.5" fill="#96281B"/>
+          <circle cx="47" cy="57" r="6.5" fill="#FFFFFF"/>
+          <circle cx="73" cy="57" r="6.5" fill="#FFFFFF"/>
+          <circle cx="47" cy="58" r="3.2" fill="#2B1B12"/>
+          <circle cx="73" cy="58" r="3.2" fill="#2B1B12"/>
+          <path d="M39 47 Q47 42 55 47" stroke="#5C3A21" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M65 47 Q73 42 81 47" stroke="#5C3A21" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="60" cy="68" rx="7" ry="6" fill="#D9A066"/>
+          <circle cx="35" cy="70" r="5" fill="#E8A0A0" opacity="0.75"/>
+          <circle cx="85" cy="70" r="5" fill="#E8A0A0" opacity="0.75"/>
+          <path d="M32 76 Q60 128 88 76 Q60 96 32 76 Z" fill="#F2EDE4"/>
+          <path d="M49 74 Q60 82 71 74" stroke="#F2EDE4" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Домовой</h1>
+      <div id="stars" title="Звёзды / Sterren">⭐ <span id="starCount">0</span></div>
+    </header>
+
+    <main>
+      <section id="screen-home" class="screen active">
+        <p class="lead">Привет! Я домовой.<br>Помоги мне говорить по-русски!</p>
+        <p class="lead-nl">Hoi! Ik ben de domovoj.<br>Help me Russisch praten!</p>
+        <button id="btn-play" class="big">Играть<small>Spelen</small></button>
+        <div>
+          <button id="btn-parent" class="small">Для родителей<small>Voor ouders — houd 1,5 sec vast</small></button>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen">
+        <div id="word-card">
+          <div id="word-emoji">🐟</div>
+          <div id="word-ru">рыба</div>
+          <div id="word-nl">vis</div>
+        </div>
+        <p id="game-status">Слушай и повторяй! / Luister en herhaal!</p>
+        <div class="buttons">
+          <button id="btn-listen">🔊 Слушай<small>Luister</small></button>
+          <button id="btn-record">🎤 Запиши<small>Opnemen</small></button>
+          <button id="btn-compare">🔁 Сравни<small>Vergelijk</small></button>
+          <button id="btn-star" class="star-btn">⭐ Звезда!<small>Ster verdiend</small></button>
+          <button id="btn-next">➡️ Ещё<small>Volgende woord</small></button>
+        </div>
+        <button class="back" data-back>← Назад<small>Terug</small></button>
+      </section>
+
+      <section id="screen-parent" class="screen">
+        <h2>Для родителей</h2>
+        <p class="note">Слова и звёзды хранятся только в этом браузере на этом устройстве — ничего не отправляется в интернет.<br>
+        Woorden en sterren worden alleen in deze browser op dit apparaat bewaard — niets wordt verstuurd.</p>
+        <form id="word-form">
+          <input id="input-ru" placeholder="Слово по-русски, напр. рыба" required>
+          <input id="input-emoji" placeholder="Эмодзи, напр. 🐟">
+          <input id="input-nl" placeholder="Nederlandse vertaling, bijv. vis">
+          <button type="submit">Добавить<small>Toevoegen</small></button>
+        </form>
+        <ul id="word-list"></ul>
+        <button class="back" data-back>← Назад<small>Terug</small></button>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
