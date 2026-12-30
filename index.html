@@ -8,54 +8,106 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bg" aria-hidden="true"></div>
+  <div id="confetti-layer" aria-hidden="true"></div>
+
   <div id="app">
     <header>
       <div id="domovoy" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="104" height="104">
-          <ellipse cx="60" cy="72" rx="38" ry="40" fill="#8B5E3C"/>
-          <ellipse cx="60" cy="84" rx="23" ry="24" fill="#A9744F"/>
-          <path d="M28 42 Q60 4 92 42 Z" fill="#C0392B"/>
-          <rect x="24" y="40" width="72" height="9" rx="4.5" fill="#96281B"/>
-          <circle cx="47" cy="57" r="6.5" fill="#FFFFFF"/>
-          <circle cx="73" cy="57" r="6.5" fill="#FFFFFF"/>
-          <circle cx="47" cy="58" r="3.2" fill="#2B1B12"/>
-          <circle cx="73" cy="58" r="3.2" fill="#2B1B12"/>
-          <path d="M39 47 Q47 42 55 47" stroke="#5C3A21" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <path d="M65 47 Q73 42 81 47" stroke="#5C3A21" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="60" cy="68" rx="7" ry="6" fill="#D9A066"/>
-          <circle cx="35" cy="70" r="5" fill="#E8A0A0" opacity="0.75"/>
-          <circle cx="85" cy="70" r="5" fill="#E8A0A0" opacity="0.75"/>
-          <path d="M32 76 Q60 128 88 76 Q60 96 32 76 Z" fill="#F2EDE4"/>
-          <path d="M49 74 Q60 82 71 74" stroke="#F2EDE4" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <svg viewBox="0 0 140 150" width="128" height="137">
+          <g class="waves">
+            <path class="wave w1" d="M114 56 q10 17 0 34"/>
+            <path class="wave w2" d="M122 48 q16 25 0 50"/>
+            <path class="wave w3" d="M130 40 q22 33 0 66"/>
+          </g>
+          <g class="d-all">
+            <g class="arm">
+              <ellipse cx="26" cy="88" rx="9" ry="15" fill="#8B5E3C"/>
+            </g>
+            <ellipse cx="70" cy="84" rx="42" ry="44" fill="#8B5E3C"/>
+            <ellipse cx="70" cy="96" rx="26" ry="26" fill="#A9744F"/>
+            <g class="hat">
+              <path d="M34 50 Q70 8 106 50 Z" fill="#C0392B"/>
+              <rect x="29" y="47" width="82" height="10" rx="5" fill="#96281B"/>
+              <circle cx="70" cy="14" r="6" fill="#F2EDE4"/>
+            </g>
+            <g class="eye eye-l">
+              <circle cx="55" cy="68" r="7.5" fill="#FFFFFF"/>
+              <circle cx="55" cy="69" r="3.6" fill="#2B1B12"/>
+            </g>
+            <g class="eye eye-r">
+              <circle cx="85" cy="68" r="7.5" fill="#FFFFFF"/>
+              <circle cx="85" cy="69" r="3.6" fill="#2B1B12"/>
+            </g>
+            <path d="M46 57 Q55 52 64 57" stroke="#5C3A21" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M76 57 Q85 52 94 57" stroke="#5C3A21" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="70" cy="80" rx="8" ry="7" fill="#D9A066"/>
+            <circle cx="42" cy="82" r="6" fill="#E8A0A0" opacity="0.75"/>
+            <circle cx="98" cy="82" r="6" fill="#E8A0A0" opacity="0.75"/>
+            <path d="M38 88 Q70 144 102 88 Q70 110 38 88 Z" fill="#F2EDE4"/>
+            <path d="M57 86 Q70 95 83 86" stroke="#F2EDE4" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
         </svg>
       </div>
-      <h1>Домовой</h1>
-      <div id="stars" title="Звёзды / Sterren">⭐ <span id="starCount">0</span></div>
+      <div class="header-text">
+        <h1>Домовой</h1>
+        <div id="bubble" class="bubble">Привет! / Hoi!</div>
+      </div>
+      <div class="header-right">
+        <div id="stars" title="Звёзды / Sterren">⭐ <span id="starCount">0</span></div>
+        <button id="btn-sound" class="icon-btn" title="Звук / Geluid">🔊</button>
+      </div>
     </header>
 
     <main>
       <section id="screen-home" class="screen active">
-        <p class="lead">Привет! Я домовой.<br>Помоги мне говорить по-русски!</p>
-        <p class="lead-nl">Hoi! Ik ben de domovoj.<br>Help me Russisch praten!</p>
-        <button id="btn-play" class="big">Играть<small>Spelen</small></button>
+        <p class="lead">Помоги мне говорить по-русски!</p>
+        <p class="lead-nl">Help me Russisch praten!</p>
+        <div class="game-menu">
+          <button id="btn-play" class="big game-btn">🎤 Слушай и повторяй<small>Luister en herhaal</small></button>
+          <button id="btn-stress" class="big alt game-btn">💥 Где ударение?<small>Waar is de klemtoon?</small></button>
+        </div>
         <div>
           <button id="btn-parent" class="small">Для родителей<small>Voor ouders — houd 1,5 sec vast</small></button>
         </div>
       </section>
 
       <section id="screen-game" class="screen">
-        <div id="word-card">
+        <div id="word-card" class="card">
           <div id="word-emoji">🐟</div>
           <div id="word-ru">рыба</div>
           <div id="word-nl">vis</div>
         </div>
-        <p id="game-status">Слушай и повторяй! / Luister en herhaal!</p>
         <div class="buttons">
           <button id="btn-listen">🔊 Слушай<small>Luister</small></button>
           <button id="btn-record">🎤 Запиши<small>Opnemen</small></button>
           <button id="btn-compare">🔁 Сравни<small>Vergelijk</small></button>
           <button id="btn-star" class="star-btn">⭐ Звезда!<small>Ster verdiend</small></button>
           <button id="btn-next">➡️ Ещё<small>Volgende woord</small></button>
+        </div>
+        <button class="back" data-back>← Назад<small>Terug</small></button>
+      </section>
+
+      <section id="screen-stress" class="screen">
+        <div class="tabs">
+          <button id="tab-listen" class="tab active">👂 Слушай<small>Luister en tik</small></button>
+          <button id="tab-read" class="tab">📖 Читай<small>Lees met klemtoonteken</small></button>
+        </div>
+        <div id="stress-card" class="card">
+          <div id="stress-emoji">🐟</div>
+          <div id="stress-chips"></div>
+        </div>
+        <div class="buttons" id="stress-listen-tools">
+          <button id="btn-stress-replay">🔊 Ещё раз<small>Nog eens</small></button>
+        </div>
+        <div class="buttons" id="stress-read-tools" style="display:none">
+          <button id="btn-stress-listen">🔊 Слушай<small>Luister</small></button>
+          <button id="btn-stress-record">🎤 Запиши<small>Opnemen</small></button>
+          <button id="btn-stress-compare">🔁 Сравни<small>Vergelijk</small></button>
+          <button id="btn-stress-star" class="star-btn">⭐ Звезда!<small>Ster verdiend</small></button>
+        </div>
+        <div class="buttons">
+          <button id="btn-stress-next">➡️ Ещё слово<small>Volgend woord</small></button>
         </div>
         <button class="back" data-back>← Назад<small>Terug</small></button>
       </section>
@@ -70,6 +122,8 @@
           <input id="input-nl" placeholder="Nederlandse vertaling, bijv. vis">
           <button type="submit">Добавить<small>Toevoegen</small></button>
         </form>
+        <p class="note">Нажми на слог, чтобы отметить ударение (жёлтый = ударный). Слова без ударения не попадают в игру «Где ударение?».<br>
+        Tik op een lettergreep om de klemtoon te markeren (geel = beklemtoond). Woorden zonder klemtoon verschijnen niet in het klemtoon-spel.</p>
         <ul id="word-list"></ul>
         <button class="back" data-back>← Назад<small>Terug</small></button>
       </section>

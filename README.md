@@ -10,7 +10,15 @@ once the page is loaded.
 - **Pronunciation game** — listen to a word, record yourself, then compare the
   two recordings back to back, and earn a star.
 - **Parent screen** — hold "Для родителей" for 1.5 seconds to open it.
-  Add or delete words (Russian word + emoji + Dutch translation).
+  Add or delete words (Russian word + emoji + Dutch translation), and tap a
+  syllable to mark the word's stress (used by the stress game).
+- **Stress game «Где ударение?»** — two levels: listen and tap the stressed
+  syllable, or read the word with its stress mark aloud and compare with the
+  model voice. Known words get their stress auto-filled from a built-in
+  dictionary; mark others in the parent screen.
+- **Polish** — animated domovoy (blinking, waving, moods), speech bubble,
+  WebAudio sound effects with a mute toggle, confetti, animated background.
+  All vanilla HTML/CSS/JS/SVG — no build step, works offline.
 
 Words and stars are stored only in this browser's localStorage on this device.
 Nothing is uploaded anywhere.
