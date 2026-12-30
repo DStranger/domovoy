@@ -25,18 +25,48 @@ let activeCat = 'все';
 let words = DEFAULT_WORDS.map(w => Object.assign({}, w));
 function saveStats() {}
 
+// Port of rusyll (Avanesov sonority rules) - mirrors app.js splitSyllables.
 function splitSyllables(word) {
-  const syllables = [];
-  let chip = '';
-  for (const ch of String(word)) {
-    chip += ch;
-    if (VOWELS.indexOf(ch.toLowerCase()) !== -1) { syllables.push(chip); chip = ''; }
+  const token = String(word);
+  if (token.includes('-')) {
+    return token.split('-').filter(Boolean).flatMap(function (part) { return splitSyllables(part); });
   }
-  if (chip) {
-    if (syllables.length > 0) syllables[syllables.length - 1] += chip;
-    else syllables.push(chip);
+  if (token.length < 2) return [token];
+  const SONANTS = 'рлмн';
+  const SIGNS = 'ьъ';
+  const isVowel = function (ch) { return VOWELS.includes(ch.toLowerCase()); };
+  const isSonant = function (ch) { return SONANTS.includes(ch.toLowerCase()); };
+  const isSign = function (ch) { return SIGNS.includes(ch.toLowerCase()); };
+  const breaks = [];
+  for (let i = 0; i < token.length; i++) {
+    if (isVowel(token[i])) breaks.push(i + 1);
   }
-  return syllables;
+  if (breaks.length < 2) return [token];
+  for (let k = 0; k < breaks.length - 1; k++) {
+    const indice = breaks[k];
+    const letter = (token[indice] || '').toLowerCase();
+    const next = (token.slice(indice + 1, indice + 2) || '').toLowerCase();
+    if (isSonant(letter) && !isVowel(next) && letter !== next &&
+        !(letter === 'р' && next === 'ж') && !isSign(next)) {
+      breaks[k] += 1;
+    } else if (isSonant(letter) && isSign(next)) {
+      breaks[k] += 2;
+    } else if (letter === 'й' && !isVowel(next)) {
+      breaks[k] += 1;
+    }
+  }
+  breaks.unshift(0);
+  breaks.pop();
+  const chips = [];
+  for (let k = 0; k < breaks.length; k++) {
+    const from = breaks[k];
+    const to = k + 1 < breaks.length ? breaks[k + 1] : undefined;
+    chips.push(token.slice(from, to));
+  }
+  return chips;
+}
+function chipsFor(w) {
+  return Array.isArray(w.split) && w.split.length ? w.split : splitSyllables(w.ru);
 }
 function withMark(chip) {
   for (let i = 0; i < chip.length; i++) {
@@ -229,6 +259,42 @@ check('applyDict strips mark + fills stress + cat', wM.ru === 'молоко' && 
 const wU = { ru: 'незнакомоеслово' };
 applyDict(wU);
 check('applyDict unknown word: stress null, cat другие', wU.stress == null && wU.cat === 'другое');
+
+// --- Golden test: JS port must reproduce rusyll (Python) exactly for every word ---
+const expectedSplits = JSON.parse(fs.readFileSync(__dirname + '/rusyll-expected.json', 'utf8'));
+let goldenOk = true, goldenBad = '';
+for (const w of WORDS_DATA) {
+  const exp = expectedSplits[w.ru];
+  const got = splitSyllables(w.ru);
+  if (!exp || JSON.stringify(got) !== JSON.stringify(exp)) {
+    goldenOk = false;
+    goldenBad = w.ru + ' got=' + JSON.stringify(got) + ' expected=' + JSON.stringify(exp);
+    break;
+  }
+}
+check('golden: JS splitter matches rusyll for all ' + WORDS_DATA.length + ' words', goldenOk, goldenBad);
+
+// --- Stress mapping invariant with the new splitter ---
+let mapOk = true, mapBad = '';
+for (const w of WORDS_DATA) {
+  const chips = splitSyllables(w.ru);
+  let count = -1, found = -1;
+  chips.forEach((ch, ci) => {
+    for (const c of ch) {
+      if (VOWELS.includes(c.toLowerCase())) {
+        count++;
+        if (count === w.stress) found = ci;
+      }
+    }
+  });
+  if (found !== w.stress) { mapOk = false; mapBad = w.ru + ' stressed vowel in chip ' + found + ', expected chip ' + w.stress; break; }
+}
+check('stressed vowel sits in chip == stress index (all words)', mapOk, mapBad);
+
+// --- Curated override mechanism ---
+const wOverride = { ru: 'кошка', emoji: '🐱', cat: 'животные', stress: 0, split: ['кош', 'ка'] };
+check('chipsFor uses curated split override', JSON.stringify(chipsFor(wOverride)) === JSON.stringify(['кош', 'ка']));
+check('chipsFor falls back to algorithm without override', JSON.stringify(chipsFor({ ru: 'молоко', stress: 2 })) === JSON.stringify(splitSyllables('молоко')));
 
 console.log('---');
 console.log('PASS: ' + pass + '  FAIL: ' + fail);

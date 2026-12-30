@@ -249,21 +249,55 @@ function saveStats() {
 
 /* ---------- word helpers ---------- */
 
+// Syllable splitter: port of rusyll (Python), which implements Avanesov's
+// sonority-based rules for Russian phonetic syllabification.
+// Source: https://pypi.org/project/rusyll/ -> rusyll.rusyll.token_to_syllables
+// Invariant kept: every chip contains exactly one vowel, in order, so
+// chip index == vowel index (this is what the stress index means).
+// Verified word-for-word against the Python library in tests/logic.test.js.
 function splitSyllables(word) {
-  const syllables = [];
-  let chip = '';
-  for (const ch of String(word)) {
-    chip += ch;
-    if (VOWELS.indexOf(ch.toLowerCase()) !== -1) {
-      syllables.push(chip);
-      chip = '';
+  const token = String(word);
+  if (token.includes('-')) {
+    return token.split('-').filter(Boolean).flatMap(function (part) { return splitSyllables(part); });
+  }
+  if (token.length < 2) return [token];
+  const SONANTS = 'рлмн'; // unpaired sonants (rusyll UNPAIRED_SONANTS)
+  const SIGNS = 'ьъ';
+  const isVowel = function (ch) { return VOWELS.includes(ch.toLowerCase()); };
+  const isSonant = function (ch) { return SONANTS.includes(ch.toLowerCase()); };
+  const isSign = function (ch) { return SIGNS.includes(ch.toLowerCase()); };
+  const breaks = [];
+  for (let i = 0; i < token.length; i++) {
+    if (isVowel(token[i])) breaks.push(i + 1);
+  }
+  if (breaks.length < 2) return [token];
+  for (let k = 0; k < breaks.length - 1; k++) {
+    const indice = breaks[k];
+    const letter = (token[indice] || '').toLowerCase();
+    const next = (token.slice(indice + 1, indice + 2) || '').toLowerCase();
+    if (isSonant(letter) && !isVowel(next) && letter !== next &&
+        !(letter === 'р' && next === 'ж') && !isSign(next)) {
+      breaks[k] += 1;
+    } else if (isSonant(letter) && isSign(next)) {
+      breaks[k] += 2;
+    } else if (letter === 'й' && !isVowel(next)) {
+      breaks[k] += 1;
     }
   }
-  if (chip) {
-    if (syllables.length > 0) syllables[syllables.length - 1] += chip;
-    else syllables.push(chip);
+  breaks.unshift(0);
+  breaks.pop();
+  const chips = [];
+  for (let k = 0; k < breaks.length; k++) {
+    const from = breaks[k];
+    const to = k + 1 < breaks.length ? breaks[k + 1] : undefined;
+    chips.push(token.slice(from, to));
   }
-  return syllables;
+  return chips;
+}
+
+// Curated split overrides (parent-reviewed corrections) win over the algorithm.
+function chipsFor(w) {
+  return Array.isArray(w.split) && w.split.length ? w.split : splitSyllables(w.ru);
 }
 
 function withMark(chip) {
@@ -277,7 +311,7 @@ function withMark(chip) {
 
 function markedWord(w) {
   if (w.stress == null) return w.ru;
-  return splitSyllables(w.ru).map(function (chip, i) {
+  return chipsFor(w).map(function (chip, i) {
     return i === w.stress ? withMark(chip) : chip;
   }).join('');
 }
@@ -294,7 +328,7 @@ function applyDict(w) {
 function eligibleStressWords() {
   return words.filter(function (w) {
     if (w.stress == null) return false;
-    const n = splitSyllables(w.ru).length;
+    const n = chipsFor(w).length;
     return n >= 2 && w.stress < n;
   });
 }
@@ -680,7 +714,7 @@ function renderStressWord(w) {
   document.getElementById('stress-read-tools').style.display = stressLevel === 'read' ? 'flex' : 'none';
   pop(document.getElementById('stress-card'));
   document.getElementById('stress-emoji').textContent = w.emoji || '⭐';
-  splitSyllables(w.ru).forEach(function (chip, i) {
+  chipsFor(w).forEach(function (chip, i) {
     const b = document.createElement('button');
     b.className = 'chip';
     b.style.animationDelay = (i * 70) + 'ms';
@@ -817,7 +851,7 @@ function renderWordList() {
     li.appendChild(row);
     const chipsRow = document.createElement('div');
     chipsRow.className = 'chips-row';
-    splitSyllables(w.ru).forEach(function (chip, ci) {
+    chipsFor(w).forEach(function (chip, ci) {
       const c = document.createElement('button');
       c.className = 'chip mini' + (w.stress === ci ? ' set' : '');
       c.textContent = chip;
