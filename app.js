@@ -171,7 +171,7 @@ const DEFAULT_WORDS = WORDS_DATA.map(function (w) {
 // stress validation. Only exact legacy values on built-in word records change.
 // Spelling + emoji matching avoids rewriting a same-spelling custom entry.
 // Records without the built-in emoji (including older/bulk-added records) are
-// deliberately left unchanged for parent review rather than guessed at.
+// deliberately left unchanged for human review rather than guessed at.
 const STRESS_DATA_VERSION = 1;
 const LEGACY_STRESS_CORRECTIONS = {
   'петух': { from: 0, to: 1 },   // пету́х (fixed in the previous release)
@@ -338,7 +338,7 @@ function splitSyllables(word) {
   return chips;
 }
 
-// Curated split overrides (parent-reviewed corrections) win over the algorithm.
+// Curated split overrides (reviewed corrections) win over the algorithm.
 function chipsFor(w) {
   return Array.isArray(w.split) && w.split.length ? w.split : splitSyllables(w.ru);
 }
@@ -607,7 +607,7 @@ function earnStar() {
   setStatus('Отлично!');
 }
 
-/* ---------- judgment (parent decides, app remembers) ---------- */
+/* ---------- judgment (human decides, app remembers) ---------- */
 
 function judgeOk() {
   if (!activeWord) return;
@@ -819,7 +819,7 @@ function openStress() {
   nextStressWord();
 }
 
-/* ---------- parent screen ---------- */
+/* ---------- word management screen ---------- */
 
 function boxOf(w) {
   const st = stats[w.ru];
@@ -937,7 +937,7 @@ document.querySelectorAll('[data-back]').forEach(function (b) {
   b.addEventListener('click', function () { show('home'); });
 });
 
-// Parent gate: hold the button for 1.5 seconds so a child can't open it by accident.
+// Word-management gate: hold the button for 1.5 seconds to prevent accidental opening.
 const parentBtn = document.getElementById('btn-parent');
 parentBtn.addEventListener('pointerdown', function () {
   parentBtn.classList.add('holding');

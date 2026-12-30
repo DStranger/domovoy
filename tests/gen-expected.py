@@ -2,7 +2,7 @@
 """Reads WORDS_DATA JSON from stdin (node tests/dump-words.js).
 Writes:
   tests/rusyll-expected.json  - {word: [chips]} golden data from rusyll
-  tests/review-sheet.txt      - human-readable sheet with stress marks, for parent review
+  tests/review-sheet.txt      - human-readable sheet with stress marks, for human review
 Usage: node tests/dump-words.js | .venv/bin/python tests/gen-expected.py
 """
 import json

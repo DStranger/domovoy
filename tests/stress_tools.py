@@ -285,7 +285,7 @@ def build(source_dir):
         elif len(values) > 1:
             expected = None
             status = "ambiguous"
-            note = "Multiple exact-form stress values; parent must select the intended meaning/form."
+            note = "Multiple exact-form stress values; a reviewer must select the intended meaning/form."
         elif evidence_kind == "monosyllable":
             expected = 0
             status = "inferred-monosyllable"
@@ -293,7 +293,7 @@ def build(source_dir):
         else:
             expected = None
             status = "missing"
-            note = "No marked exact form found; parent/source review required."
+            note = "No marked exact form found; human/source review required."
         if expected is not None and expected >= sum(char in VOWELS for char in ru):
             raise ValueError("Stress out of range for %s: %r" % (ru, expected))
         counts[status] += 1
@@ -335,7 +335,7 @@ def write_review(golden, current):
         "License: " + golden["meta"]["license"] + "; see tests/STRESS-SOURCES.md",
         "Stress is a zero-based vowel ordinal. ´ marks the expected stressed vowel.",
         "Statuses: source-* = dictionary evidence; inferred-monosyllable = one vowel;",
-        "curated = explicit override; ambiguous/missing = requires parent review.",
+        "curated = explicit override; ambiguous/missing = requires human review.",
         "",
         "word            kind     app  expected  status                  marked / evidence",
     ]

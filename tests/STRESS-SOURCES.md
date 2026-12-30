@@ -4,7 +4,7 @@
 
 - `tests/stress-expected.json` is the reviewed offline golden file for all
   147 current entries: 128 `WORDS_DATA` words plus 19 `EXTRA_STRESS` entries.
-- `tests/stress-overrides.json` records the six parent-approved interpretations
+- `tests/stress-overrides.json` records the six reviewed interpretations
   where the same spelling has more than one valid stress pattern.
 - `tests/stress-review-sheet.txt` is the human-readable evidence sheet.
 - `tests/stress_tools.py` rebuilds the golden file and review sheet from pinned
@@ -59,7 +59,7 @@ CC BY-SA 4.0 license notice:
 > Domovoy stress data is derived from OpenRussian / Badestrand
 > `russian-dictionary` (commit `50e210c4803237779cb562bc1abcea529066031c`),
 > licensed under CC BY-SA 4.0. Domovoy parses and selects exact word-form
-> evidence, converts stress notation, and adds parent-reviewed overrides.
+> evidence, converts stress notation, and adds human-reviewed overrides.
 > The derived data is distributed under CC BY-SA 4.0.
 
 ## Secondary derived cross-check (not an independent authority)
@@ -109,7 +109,7 @@ source-other-lemma=3
 source-own-paradigm=21
 ```
 
-## Parent-approved overrides
+## Reviewed overrides
 
 | Word | Stress | Intended reading |
 |---|---:|---|
@@ -121,7 +121,7 @@ source-own-paradigm=21
 | `зимы` | 0 | nominative plural `зи́мы`, not `зимы́` |
 
 The reasons and exact source-form matches are in `stress-overrides.json`.
-Parent review remains final for homographs, inflected forms, and exceptions;
+Human review remains final for homographs, inflected forms, and exceptions;
 a dictionary is evidence, not an infallible authority.
 
 ## Regeneration and validation
@@ -134,8 +134,8 @@ directory passed with `--source-dir`).
 # Rebuild the golden JSON and human review sheet from pinned CSV evidence.
 python3 tests/stress_tools.py build --source-dir .cache
 
-# Inspect the sheet, resolve any ambiguous/missing words with the parent,
-# and record approved interpretations in tests/stress-overrides.json.
+# Inspect the sheet, resolve any ambiguous/missing words with a reviewer,
+# and record reviewed interpretations in tests/stress-overrides.json.
 # Then run the pass/fail check (build itself is intentionally review-friendly
 # and can return success while printing mismatches or unresolved words).
 python3 tests/stress_tools.py check
@@ -159,11 +159,11 @@ is not a runtime dependency of the app.
   invariant is exactly one vowel per chip, so the vowel ordinal and chip index
   coincide; tests enforce this rather than silently changing the data model.
 - Syllable splitting is a separate rusyll/Avanesov-based process. Its review
-  sheet still requires parent review; stress validation does not prove that a
+  sheet still requires human review; stress validation does not prove that a
   syllable split is pedagogically or phonetically correct.
 - The one-time saved-list migration corrects only exact legacy numeric values
   on records whose spelling **and emoji** match a built-in word. Records with a
-  different or missing emoji are left unchanged for parent review. This avoids
+  different or missing emoji are left unchanged for human review. This avoids
   guessing when a custom word reuses a built-in spelling; a custom record
   identical in both fields is indistinguishable from the old built-in record.
 - The migration version is written only after a required word-list write

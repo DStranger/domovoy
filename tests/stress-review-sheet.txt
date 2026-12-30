@@ -3,7 +3,7 @@ Source: OpenRussian, commit 50e210c4803237779cb562bc1abcea529066031c
 License: CC BY-SA 4.0; see tests/STRESS-SOURCES.md
 Stress is a zero-based vowel ordinal. ´ marks the expected stressed vowel.
 Statuses: source-* = dictionary evidence; inferred-monosyllable = one vowel;
-curated = explicit override; ambiguous/missing = requires parent review.
+curated = explicit override; ambiguous/missing = requires human review.
 
 word            kind     app  expected  status                  marked / evidence
 мама            default  0    0         source-headword         ма́ма nouns:мама:accented ма'ма
@@ -212,7 +212,7 @@ word            kind     app  expected  status                  marked / evidenc
 читать          default  1    1         source-headword         чита́ть verbs:читать:accented чита'ть
 писать          default  1    1         curated                 писа́ть verbs:писать:accented писа'ть
   other readings: verbs:писать:accented пи'сать
-  note: Parent confirmed the app meaning is 'to write' (✍️, действия): писа́ть, not the homograph пи́сать ('to pee').
+  note: Reviewed app meaning: 'to write' (✍️, действия): писа́ть, not the homograph пи́сать ('to pee').
 рисовать        default  2    2         source-headword         рисова́ть verbs:рисовать:accented рисова'ть
 петь            default  0    0         inferred-monosyllable   пе́ть
   note: Only one vowel; no external stress mark is needed.
@@ -241,19 +241,19 @@ word            kind     app  expected  status                  marked / evidenc
 столы           extra    1    1         source-other-lemma      столы́ nouns:стол:pl_nom столы'; nouns:стол:pl_acc столы'
 города          extra    2    2         curated                 города́ nouns:город:pl_nom города'
   other readings: nouns:город:sg_gen го'рода; nouns:город:pl_acc города'
-  note: Parent confirmed nominative plural: города́ (not genitive singular го́рода).
+  note: Reviewed interpretation: nominative plural города́ (not genitive singular го́рода).
 руки            extra    0    0         curated                 ру́ки nouns:рука:pl_nom ру'ки
   other readings: nouns:рука:sg_gen руки'; nouns:рука:pl_acc ру'ки
-  note: Parent confirmed nominative plural: ру́ки (not genitive singular руки́).
+  note: Reviewed interpretation: nominative plural ру́ки (not genitive singular руки́).
 воды            extra    0    0         curated                 во́ды nouns:вода:pl_nom во'ды
   other readings: nouns:вода:sg_gen воды'; nouns:вода:pl_acc во'ды; nouns:вод:pl_nom во'ды
-  note: Parent confirmed nominative plural: во́ды (not genitive singular воды́).
+  note: Reviewed interpretation: nominative plural во́ды (not genitive singular воды́).
 земли           extra    0    0         curated                 зе́мли nouns:земля:pl_nom зе'мли
   other readings: nouns:земля:sg_gen земли'; nouns:земля:pl_acc зе'мли
-  note: Parent confirmed nominative plural: зе́мли (not genitive singular земли́).
+  note: Reviewed interpretation: nominative plural зе́мли (not genitive singular земли́).
 зимы            extra    0    0         curated                 зи́мы nouns:зима:pl_nom зи'мы
   other readings: nouns:зима:sg_gen зимы'; nouns:зима:pl_acc зи'мы
-  note: Parent confirmed nominative plural: зи́мы (not genitive singular зимы́).
+  note: Reviewed interpretation: nominative plural зи́мы (not genitive singular зимы́).
 земля           extra    1    1         source-headword         земля́ nouns:земля:accented земля'
   other readings: nouns:земля:sg_nom земля'
 гусь            extra    0    0         source-own-paradigm     гу́сь nouns:гусь:sg_nom гу'сь
