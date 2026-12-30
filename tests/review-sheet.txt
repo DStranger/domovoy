@@ -56,6 +56,7 @@ Please check each line; note corrections as: word -> correct|split
 чай             ->  ча́й                           (stress vowel #1)
 кофе            ->  ко́|фе                         (stress vowel #1)
 сок             ->  со́к                           (stress vowel #1)
+вода            ->  во|да́                         (stress vowel #2)
 торт            ->  то́рт                          (stress vowel #1)
 конфета         ->  кон|фе́|та                     (stress vowel #2)
 мороженое       ->  мо|ро́|же|но|е                 (stress vowel #2)

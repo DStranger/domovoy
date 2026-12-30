@@ -334,6 +334,35 @@
       "status": "source-headword",
       "stress": 0
     },
+    "вода": {
+      "alternatives": [
+        {
+          "form": "вода'",
+          "gloss": "water",
+          "source": "nouns:вода:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "во'да",
+          "gloss": "waters, medicinal waters, watering-place, spa",
+          "source": "nouns:вод:sg_gen",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "вода'",
+          "gloss": "water",
+          "source": "nouns:вода:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "вода́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
     "волк": {
       "alternatives": [],
       "app_stress_at_build": 0,

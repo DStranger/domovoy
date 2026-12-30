@@ -1,4 +1,4 @@
-// Word data: 128 words, categorized, with stress.
+// Word data: 129 words, categorized, with stress.
 // stress = index of the stressed vowel (0-based), cat = category id.
 
 export const WORDS_DATA = [
@@ -60,6 +60,7 @@ export const WORDS_DATA = [
   { ru: 'чай', emoji: '🍵', cat: 'еда', stress: 0 },
   { ru: 'кофе', emoji: '☕', cat: 'еда', stress: 0 },
   { ru: 'сок', emoji: '🧃', cat: 'еда', stress: 0 },
+  { ru: 'вода', emoji: '💧', cat: 'еда', stress: 1 },
   { ru: 'торт', emoji: '🎂', cat: 'еда', stress: 0 },
   { ru: 'конфета', emoji: '🍬', cat: 'еда', stress: 1 },
   { ru: 'мороженое', emoji: '🍦', cat: 'еда', stress: 1 },

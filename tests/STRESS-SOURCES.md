@@ -3,7 +3,7 @@
 ## What is committed
 
 - `tests/stress-expected.json` is the reviewed offline golden file for all
-  128 current entries: the `WORDS_DATA` words in `js/words.js`.
+  129 current entries: the `WORDS_DATA` words in `js/words.js`.
 - `tests/stress-overrides.json` records the one reviewed interpretation
   where the same spelling has more than one valid stress pattern.
 - `tests/stress-review-sheet.txt` is the human-readable evidence sheet.
@@ -97,12 +97,12 @@ Hyphens are retained during tokenization, so a compound such as
 not guessed. `ё` is treated as inherently stressed. Multiple marked values are
 reported as ambiguous rather than silently choosing one.
 
-The current 128 entries have these statuses:
+The current 129 entries have these statuses:
 
 ```text
 curated=1
 inferred-monosyllable=10
-source-headword=97
+source-headword=98
 source-other-lemma=2
 source-own-paradigm=18
 ```

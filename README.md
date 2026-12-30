@@ -34,7 +34,7 @@ The app uses ES modules, so serve it over HTTP as above — opening
 ## Project layout
 
 - `index.html`, `styles.css`, `fonts.css` — markup, styles, self-hosted fonts.
-- `js/words.js` — the built-in word list (128 words, with stress positions) and its categories.
+- `js/words.js` — the built-in word list (129 words, with stress positions) and its categories.
 - `js/cases.js` — the «Выбери слово» case-game sentences and answer checking.
 - `js/syllables.js` — syllable splitter and stress-mark rendering.
 - `js/storage.js` — localStorage persistence (progress, stars, sound setting).

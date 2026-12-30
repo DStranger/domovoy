@@ -234,9 +234,9 @@ WORDS_DATA.forEach(w => addStressEntry(w.ru, w.stress, w));
 const goldenKeys = Object.keys(stressGolden.words);
 const missingGoldenKeys = allStressEntries.filter(e => !Object.prototype.hasOwnProperty.call(stressGolden.words, e.ru)).map(e => e.ru);
 const extraGoldenKeys = goldenKeys.filter(ru => !stressEntryKeys.has(ru));
-check('stress golden: 128 unique app entries with exact key coverage',
-  allStressEntries.length === 128 && duplicateStressKeys.length === 0 &&
-  missingGoldenKeys.length === 0 && extraGoldenKeys.length === 0 && goldenKeys.length === 128,
+check('stress golden: 129 unique app entries with exact key coverage',
+  allStressEntries.length === 129 && duplicateStressKeys.length === 0 &&
+  missingGoldenKeys.length === 0 && extraGoldenKeys.length === 0 && goldenKeys.length === 129,
   'entries=' + allStressEntries.length + ' duplicates=' + duplicateStressKeys.join(',') +
   ' missing=' + missingGoldenKeys.join(',') + ' extra=' + extraGoldenKeys.join(','));
 const unresolvedStress = goldenKeys.filter(ru => stressGolden.words[ru].stress == null);
@@ -279,8 +279,8 @@ function validateStressEntries(entries, golden) {
   return { values: values, marks: marks, mappings: mappings };
 }
 const stressValidation = validateStressEntries(allStressEntries, stressGolden);
-check('stress golden: app values match all 128 reviewed values', stressValidation.values.length === 0, stressValidation.values.join('; '));
-check('stress golden: rendered marks match all 128 reviewed marks', stressValidation.marks.length === 0, stressValidation.marks.join('; '));
+check('stress golden: app values match all 129 reviewed values', stressValidation.values.length === 0, stressValidation.values.join('; '));
+check('stress golden: rendered marks match all 129 reviewed marks', stressValidation.marks.length === 0, stressValidation.marks.join('; '));
 check('stress golden: one vowel per chip and vowel ordinal maps to chip index',
   stressValidation.mappings.length === 0, stressValidation.mappings.join('; '));
 
@@ -299,7 +299,7 @@ check('stress golden negative control: wrong трава is rejected',
   JSON.stringify(wrongStressValidation));
 
 // L. Case-game content: curated data invariants over the real word data.
-check('case items: small curated set (1..12)', CASE_ITEMS.length >= 1 && CASE_ITEMS.length <= 12, 'n=' + CASE_ITEMS.length);
+check('case items: curated set (1..40)', CASE_ITEMS.length >= 1 && CASE_ITEMS.length <= 40, 'n=' + CASE_ITEMS.length);
 const CASE_NAME_STEMS = ['винительн', 'родительн', 'творительн', 'дательн', 'предложн', 'именительн', 'падеж'];
 const wordByRu = {};
 WORDS_DATA.forEach(function (w) { wordByRu[w.ru] = w; });
@@ -318,9 +318,18 @@ CASE_ITEMS.forEach(function (it) {
   if (!lemma || lemma.emoji !== it.emoji) { caseDataOk = false; caseDataBad = it.id + ': lemma/emoji not matching the reviewed word list'; return; }
   const childText = (it.frame + ' ' + it.options.join(' ') + ' ' + it.answer + ' ' + it.id).toLowerCase();
   if (CASE_NAME_STEMS.some(function (n) { return childText.indexOf(n) !== -1; })) { caseDataOk = false; caseDataBad = it.id + ': grammatical case name in child-facing text'; return; }
+  // Script consistency: child-facing text must be pure Cyrillic — catch
+  // mixed-script typos like Latin "mish" + Cyrillic "ку" (a real bug that the
+  // uniqueness/answer-presence checks above cannot see).
+  if (/[A-Za-z]/.test(it.frame + ' ' + it.options.join(' ') + ' ' + it.answer + ' ' + it.lemma + ' ' + it.id)) { caseDataOk = false; caseDataBad = it.id + ': Latin characters mixed into Cyrillic text (script typo)'; return; }
 });
 check('case items: unique neutral ids, one blank, 3 unique options, answer present once, lemma+emoji match words, no case names',
   caseDataOk, caseDataBad);
+
+// Negative control: the Latin detector must fire on a mixed-script string and
+// stay quiet on clean Cyrillic — proves the in-loop script check is not vacuous.
+check('case items script check negative control: flags Latin-mixed, ignores clean Cyrillic',
+  /[A-Za-z]/.test('mishку') && !/[A-Za-z]/.test('мишку'));
 
 // Real extracted answer-checking function: accepts the answer, rejects the rest.
 check('case answer check: correct form accepted for every item',

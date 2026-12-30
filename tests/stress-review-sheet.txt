@@ -109,6 +109,8 @@ word            kind     app  expected  status                  marked / evidenc
 кофе            default  0    0         source-headword         ко́фе nouns:кофе:accented ко'фе
 сок             default  0    0         inferred-monosyllable   со́к
   note: Only one vowel; no external stress mark is needed.
+вода            default  1    1         source-headword         вода́ nouns:вода:accented вода'
+  other readings: nouns:вода:sg_nom вода'; nouns:вод:sg_gen во'да
 торт            default  0    0         source-own-paradigm     то́рт nouns:торт:sg_nom то'рт; nouns:торт:sg_acc то'рт
 конфета         default  1    1         source-headword         конфе́та nouns:конфета:accented конфе'та
   other readings: nouns:конфета:sg_nom конфе'та
