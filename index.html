@@ -71,6 +71,7 @@
       </section>
 
       <section id="screen-game" class="screen">
+        <div class="cat-chips" id="cat-chips-game"></div>
         <div id="word-card" class="card">
           <div id="word-emoji">🐟</div>
           <div id="word-ru">рыба</div>
@@ -79,13 +80,15 @@
           <button id="btn-listen">🔊 Слушай</button>
           <button id="btn-record">🎤 Запиши</button>
           <button id="btn-compare">🔁 Сравни</button>
-          <button id="btn-star" class="star-btn">⭐ Звезда!</button>
+          <button id="btn-ok" class="judge-ok">✅ Получилось</button>
+          <button id="btn-hard" class="judge-hard">🔁 Сложно</button>
           <button id="btn-next">➡️ Ещё</button>
         </div>
         <button class="back" data-back>← Назад</button>
       </section>
 
       <section id="screen-stress" class="screen">
+        <div class="cat-chips" id="cat-chips-stress"></div>
         <div class="tabs">
           <button id="tab-listen" class="tab active">👂 Слушай</button>
           <button id="tab-read" class="tab">📖 Читай</button>
@@ -101,7 +104,8 @@
           <button id="btn-stress-listen">🔊 Слушай</button>
           <button id="btn-stress-record">🎤 Запиши</button>
           <button id="btn-stress-compare">🔁 Сравни</button>
-          <button id="btn-stress-star" class="star-btn">⭐ Звезда!</button>
+          <button id="btn-stress-ok" class="judge-ok">✅ Получилось</button>
+          <button id="btn-stress-hard" class="judge-hard">🔁 Сложно</button>
         </div>
         <div class="buttons">
           <button id="btn-stress-next">➡️ Ещё слово</button>
@@ -111,13 +115,22 @@
 
       <section id="screen-parent" class="screen">
         <h2>Для родителей</h2>
+        <div id="stats-summary"></div>
         <p class="note">Слова и звёзды хранятся только в этом браузере на этом устройстве — ничего не отправляется в интернет.</p>
         <form id="word-form">
           <input id="input-ru" placeholder="Слово по-русски, напр. рыба" required>
           <input id="input-emoji" placeholder="Эмодзи, напр. 🐟">
+          <select id="input-cat"></select>
           <button type="submit">Добавить</button>
         </form>
-        <p class="note">Нажми на слог, чтобы отметить ударение (жёлтый = ударный). Слова без ударения не попадают в игру «Где ударение?».</p>
+        <div class="bulk">
+          <textarea id="bulk-input" rows="4" placeholder="Список слов, каждое с новой строки:&#10;кошка&#10;собака&#10;молоко"></textarea>
+          <div class="bulk-row">
+            <select id="bulk-cat"></select>
+            <button id="bulk-add">Добавить список</button>
+          </div>
+        </div>
+        <p class="note">Нажми на слог, чтобы отметить ударение (жёлтый = ударный). Слова без ударения не попадают в игру «Где ударение?». Список ниже отсортирован по сложности: самые трудные слова сверху (● = коробка повторений).</p>
         <ul id="word-list"></ul>
         <button class="back" data-back>← Назад</button>
       </section>

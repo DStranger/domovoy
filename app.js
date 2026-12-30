@@ -1,51 +1,193 @@
 'use strict';
 
 const STORAGE_WORDS = 'domovoy.words';
+const STORAGE_STATS = 'domovoy.stats';
 const STORAGE_STARS = 'domovoy.stars';
 const STORAGE_SOUND = 'domovoy.sound';
 
 const VOWELS = 'аеёиоуыэюя';
 
-// Built-in stress dictionary: plain lowercase word -> index of the stressed
-// vowel (0-based). Auto-fills stress for known words; the parent can override
-// any word by tapping a syllable in the parent screen.
-const STRESS_DICT = {
-  'мама': 0, 'папа': 0, 'кошка': 0, 'рыба': 0, 'девочка': 0, 'мальчик': 0,
-  'книга': 0, 'яблоко': 0, 'солнце': 0, 'небо': 0, 'город': 0, 'стол': 0,
-  'кот': 0, 'суп': 0, 'дом': 0, 'сад': 0, 'мяч': 0, 'малина': 0,
-  'руки': 0, 'воды': 0, 'земли': 0, 'зимы': 0,
-  'зима': 1, 'звезда': 1, 'вода': 1, 'рука': 1, 'окно': 1, 'машина': 1,
-  'спасибо': 1, 'собака': 1, 'корова': 1, 'работа': 1, 'пожалуйста': 1,
-  'тетрадь': 1, 'цветок': 1, 'земля': 1, 'столы': 1,
-  'молоко': 2, 'хорошо': 2, 'карандаш': 2, 'города': 2,
-};
+/* ---------- word data: ~125 words, categorized, with stress ---------- */
+/* stress = index of the stressed vowel (0-based), cat = category id */
 
-const DEFAULT_WORDS = [
-  { ru: 'мама', emoji: '👩', stress: 0 },
-  { ru: 'папа', emoji: '👨', stress: 0 },
-  { ru: 'кошка', emoji: '🐱', stress: 0 },
-  { ru: 'собака', emoji: '🐶', stress: 1 },
-  { ru: 'рыба', emoji: '🐟', stress: 0 },
-  { ru: 'рука', emoji: '✋', stress: 1 },
-  { ru: 'кот', emoji: '🐈', stress: 0 },
-  { ru: 'молоко', emoji: '🥛', stress: 2 },
-  { ru: 'суп', emoji: '🍲', stress: 0 },
-  { ru: 'дом', emoji: '🏠', stress: 0 },
-  { ru: 'вода', emoji: '💧', stress: 1 },
-  { ru: 'окно', emoji: '🪟', stress: 1 },
-  { ru: 'машина', emoji: '🚗', stress: 1 },
-  { ru: 'корова', emoji: '🐄', stress: 1 },
-  { ru: 'яблоко', emoji: '🍎', stress: 0 },
-  { ru: 'книга', emoji: '📖', stress: 0 },
-  { ru: 'солнце', emoji: '☀️', stress: 0 },
-  { ru: 'хорошо', emoji: '👍', stress: 2 },
+const WORDS_DATA = [
+  // семья
+  { ru: 'мама', emoji: '👩', cat: 'семья', stress: 0 },
+  { ru: 'папа', emoji: '👨', cat: 'семья', stress: 0 },
+  { ru: 'бабушка', emoji: '👵', cat: 'семья', stress: 0 },
+  { ru: 'дедушка', emoji: '👴', cat: 'семья', stress: 0 },
+  { ru: 'брат', emoji: '👦', cat: 'семья', stress: 0 },
+  { ru: 'сестра', emoji: '👧', cat: 'семья', stress: 1 },
+  { ru: 'сын', emoji: '🧒', cat: 'семья', stress: 0 },
+  { ru: 'дочь', emoji: '👩‍🦰', cat: 'семья', stress: 0 },
+  // животные
+  { ru: 'кошка', emoji: '🐱', cat: 'животные', stress: 0 },
+  { ru: 'собака', emoji: '🐶', cat: 'животные', stress: 1 },
+  { ru: 'корова', emoji: '🐄', cat: 'животные', stress: 1 },
+  { ru: 'лошадь', emoji: '🐴', cat: 'животные', stress: 0 },
+  { ru: 'свинья', emoji: '🐷', cat: 'животные', stress: 1 },
+  { ru: 'коза', emoji: '🐐', cat: 'животные', stress: 1 },
+  { ru: 'овца', emoji: '🐑', cat: 'животные', stress: 1 },
+  { ru: 'курица', emoji: '🐔', cat: 'животные', stress: 0 },
+  { ru: 'петух', emoji: '🐓', cat: 'животные', stress: 0 },
+  { ru: 'утка', emoji: '🦆', cat: 'животные', stress: 0 },
+  { ru: 'рыбка', emoji: '🐟', cat: 'животные', stress: 0 },
+  { ru: 'заяц', emoji: '🐰', cat: 'животные', stress: 0 },
+  { ru: 'лиса', emoji: '🦊', cat: 'животные', stress: 1 },
+  { ru: 'медведь', emoji: '🐻', cat: 'животные', stress: 1 },
+  { ru: 'ёжик', emoji: '🦔', cat: 'животные', stress: 0 },
+  { ru: 'белка', emoji: '🐿️', cat: 'животные', stress: 0 },
+  { ru: 'мышка', emoji: '🐭', cat: 'животные', stress: 0 },
+  { ru: 'слон', emoji: '🐘', cat: 'животные', stress: 0 },
+  { ru: 'тигр', emoji: '🐯', cat: 'животные', stress: 0 },
+  { ru: 'волк', emoji: '🐺', cat: 'животные', stress: 0 },
+  { ru: 'обезьяна', emoji: '🐵', cat: 'животные', stress: 2 },
+  { ru: 'попугай', emoji: '🦜', cat: 'животные', stress: 2 },
+  // еда
+  { ru: 'молоко', emoji: '🥛', cat: 'еда', stress: 2 },
+  { ru: 'хлеб', emoji: '🍞', cat: 'еда', stress: 0 },
+  { ru: 'сыр', emoji: '🧀', cat: 'еда', stress: 0 },
+  { ru: 'мясо', emoji: '🍖', cat: 'еда', stress: 0 },
+  { ru: 'рыба', emoji: '🐠', cat: 'еда', stress: 0 },
+  { ru: 'суп', emoji: '🍜', cat: 'еда', stress: 0 },
+  { ru: 'каша', emoji: '🍚', cat: 'еда', stress: 0 },
+  { ru: 'яйцо', emoji: '🥚', cat: 'еда', stress: 1 },
+  { ru: 'яблоко', emoji: '🍎', cat: 'еда', stress: 0 },
+  { ru: 'банан', emoji: '🍌', cat: 'еда', stress: 1 },
+  { ru: 'апельсин', emoji: '🍊', cat: 'еда', stress: 2 },
+  { ru: 'виноград', emoji: '🍇', cat: 'еда', stress: 2 },
+  { ru: 'клубника', emoji: '🍓', cat: 'еда', stress: 1 },
+  { ru: 'вишня', emoji: '🍒', cat: 'еда', stress: 0 },
+  { ru: 'арбуз', emoji: '🍉', cat: 'еда', stress: 1 },
+  { ru: 'дыня', emoji: '🍈', cat: 'еда', stress: 0 },
+  { ru: 'морковь', emoji: '🥕', cat: 'еда', stress: 1 },
+  { ru: 'картошка', emoji: '🥔', cat: 'еда', stress: 1 },
+  { ru: 'помидор', emoji: '🍅', cat: 'еда', stress: 2 },
+  { ru: 'огурец', emoji: '🥒', cat: 'еда', stress: 2 },
+  { ru: 'капуста', emoji: '🥬', cat: 'еда', stress: 1 },
+  { ru: 'лук', emoji: '🧅', cat: 'еда', stress: 0 },
+  { ru: 'чай', emoji: '🍵', cat: 'еда', stress: 0 },
+  { ru: 'кофе', emoji: '☕', cat: 'еда', stress: 0 },
+  { ru: 'сок', emoji: '🧃', cat: 'еда', stress: 0 },
+  { ru: 'торт', emoji: '🎂', cat: 'еда', stress: 0 },
+  { ru: 'конфета', emoji: '🍬', cat: 'еда', stress: 1 },
+  { ru: 'мороженое', emoji: '🍦', cat: 'еда', stress: 1 },
+  { ru: 'пельмени', emoji: '🥟', cat: 'еда', stress: 1 },
+  { ru: 'блины', emoji: '🥞', cat: 'еда', stress: 1 },
+  // дом
+  { ru: 'дом', emoji: '🏠', cat: 'дом', stress: 0 },
+  { ru: 'окно', emoji: '🪟', cat: 'дом', stress: 1 },
+  { ru: 'дверь', emoji: '🚪', cat: 'дом', stress: 0 },
+  { ru: 'стол', emoji: '🍽️', cat: 'дом', stress: 0 },
+  { ru: 'стул', emoji: '🪑', cat: 'дом', stress: 0 },
+  { ru: 'кровать', emoji: '🛏️', cat: 'дом', stress: 1 },
+  { ru: 'лампа', emoji: '💡', cat: 'дом', stress: 0 },
+  { ru: 'картина', emoji: '🖼️', cat: 'дом', stress: 1 },
+  { ru: 'зеркало', emoji: '🪞', cat: 'дом', stress: 1 },
+  { ru: 'чайник', emoji: '🫖', cat: 'дом', stress: 0 },
+  { ru: 'кастрюля', emoji: '🍲', cat: 'дом', stress: 1 },
+  { ru: 'тарелка', emoji: '🥣', cat: 'дом', stress: 1 },
+  { ru: 'ложка', emoji: '🥄', cat: 'дом', stress: 0 },
+  { ru: 'вилка', emoji: '🍴', cat: 'дом', stress: 0 },
+  { ru: 'нож', emoji: '🔪', cat: 'дом', stress: 0 },
+  { ru: 'книга', emoji: '📖', cat: 'дом', stress: 0 },
+  { ru: 'ручка', emoji: '🖊️', cat: 'дом', stress: 0 },
+  { ru: 'карандаш', emoji: '✏️', cat: 'дом', stress: 2 },
+  { ru: 'тетрадь', emoji: '📓', cat: 'дом', stress: 1 },
+  { ru: 'сумка', emoji: '👜', cat: 'дом', stress: 0 },
+  { ru: 'ключ', emoji: '🔑', cat: 'дом', stress: 0 },
+  { ru: 'лестница', emoji: '🪜', cat: 'дом', stress: 0 },
+  // природа
+  { ru: 'солнце', emoji: '☀️', cat: 'природа', stress: 0 },
+  { ru: 'небо', emoji: '🌌', cat: 'природа', stress: 0 },
+  { ru: 'звезда', emoji: '⭐', cat: 'природа', stress: 1 },
+  { ru: 'луна', emoji: '🌙', cat: 'природа', stress: 0 },
+  { ru: 'облако', emoji: '☁️', cat: 'природа', stress: 0 },
+  { ru: 'дождь', emoji: '🌧️', cat: 'природа', stress: 0 },
+  { ru: 'снег', emoji: '❄️', cat: 'природа', stress: 0 },
+  { ru: 'ветер', emoji: '💨', cat: 'природа', stress: 0 },
+  { ru: 'река', emoji: '🏞️', cat: 'природа', stress: 1 },
+  { ru: 'море', emoji: '🌊', cat: 'природа', stress: 0 },
+  { ru: 'лес', emoji: '🌲', cat: 'природа', stress: 0 },
+  { ru: 'дерево', emoji: '🌳', cat: 'природа', stress: 0 },
+  { ru: 'цветок', emoji: '🌸', cat: 'природа', stress: 1 },
+  { ru: 'трава', emoji: '🌿', cat: 'природа', stress: 0 },
+  { ru: 'лист', emoji: '🍃', cat: 'природа', stress: 0 },
+  { ru: 'гора', emoji: '⛰️', cat: 'природа', stress: 1 },
+  { ru: 'радуга', emoji: '🌈', cat: 'природа', stress: 0 },
+  { ru: 'сад', emoji: '🌷', cat: 'природа', stress: 0 },
+  // игрушки
+  { ru: 'мяч', emoji: '⚽', cat: 'игрушки', stress: 0 },
+  { ru: 'кукла', emoji: '🪆', cat: 'игрушки', stress: 0 },
+  { ru: 'машинка', emoji: '🚗', cat: 'игрушки', stress: 1 },
+  { ru: 'мишка', emoji: '🧸', cat: 'игрушки', stress: 0 },
+  { ru: 'кубик', emoji: '🧱', cat: 'игрушки', stress: 0 },
+  { ru: 'пирамида', emoji: '🔺', cat: 'игрушки', stress: 2 },
+  { ru: 'велосипед', emoji: '🚲', cat: 'игрушки', stress: 3 },
+  { ru: 'самолёт', emoji: '✈️', cat: 'игрушки', stress: 2 },
+  { ru: 'поезд', emoji: '🚂', cat: 'игрушки', stress: 0 },
+  { ru: 'ракета', emoji: '🚀', cat: 'игрушки', stress: 1 },
+  // действия
+  { ru: 'играть', emoji: '🎮', cat: 'действия', stress: 1 },
+  { ru: 'читать', emoji: '📚', cat: 'действия', stress: 0 },
+  { ru: 'писать', emoji: '✍️', cat: 'действия', stress: 1 },
+  { ru: 'рисовать', emoji: '🎨', cat: 'действия', stress: 2 },
+  { ru: 'петь', emoji: '🎤', cat: 'действия', stress: 0 },
+  { ru: 'танцевать', emoji: '💃', cat: 'действия', stress: 2 },
+  { ru: 'бегать', emoji: '🏃', cat: 'действия', stress: 0 },
+  { ru: 'прыгать', emoji: '🤸', cat: 'действия', stress: 0 },
+  { ru: 'спать', emoji: '😴', cat: 'действия', stress: 0 },
+  { ru: 'пить', emoji: '🥤', cat: 'действия', stress: 0 },
+  { ru: 'говорить', emoji: '🗣️', cat: 'действия', stress: 2 },
+  { ru: 'слушать', emoji: '👂', cat: 'действия', stress: 0 },
+  { ru: 'смотреть', emoji: '👀', cat: 'действия', stress: 1 },
+  // другое
+  { ru: 'хорошо', emoji: '👍', cat: 'другое', stress: 2 },
+  { ru: 'спасибо', emoji: '😊', cat: 'другое', stress: 1 },
+  { ru: 'пожалуйста', emoji: '🙏', cat: 'другое', stress: 1 },
+  { ru: 'работа', emoji: '💼', cat: 'другое', stress: 1 },
+  { ru: 'город', emoji: '🏙️', cat: 'другое', stress: 0 },
 ];
 
+// Extra known words for bulk-add auto-fill (not in the default list).
+const EXTRA_STRESS = {
+  'девочка': 0, 'мальчик': 0, 'столы': 1, 'города': 2, 'руки': 0, 'воды': 0,
+  'земли': 0, 'зимы': 0, 'земля': 1, 'гусь': 0, 'конь': 0, 'котёнок': 1,
+  'щенок': 1, 'внук': 0, 'внучка': 0, 'тётя': 0, 'дядя': 0, 'друг': 0, 'подруга': 1,
+};
+
+const STRESS_DICT = Object.assign(
+  {},
+  ...WORDS_DATA.map(function (w) { return { [w.ru]: w.stress }; }),
+  EXTRA_STRESS
+);
+
+const DEFAULT_WORDS = WORDS_DATA.map(function (w) {
+  return { ru: w.ru, emoji: w.emoji, cat: w.cat, stress: w.stress };
+});
+
+const CATEGORIES = [
+  { id: 'семья', icon: '👨‍👩‍👧' },
+  { id: 'животные', icon: '🐾' },
+  { id: 'еда', icon: '🍎' },
+  { id: 'дом', icon: '🏠' },
+  { id: 'природа', icon: '🌳' },
+  { id: 'игрушки', icon: '🧸' },
+  { id: 'действия', icon: '🏃' },
+  { id: 'другое', icon: '📦' },
+];
+
+// Leitner box intervals (ms): box 1 = retry now, then growing intervals.
+const BOX_INTERVALS = { 1: 0, 2: 86400000, 3: 259200000, 4: 604800000, 5: 2592000000 };
+
+/* ---------- state ---------- */
+
 let words = loadWords();
+let stats = loadStats();
 let stars = parseInt(localStorage.getItem(STORAGE_STARS) || '0', 10) || 0;
 let soundOn = localStorage.getItem(STORAGE_SOUND) !== 'off';
-let current = 0;
 let activeWord = null;
+let pronWord = null;
 let recorder = null;
 let chunks = [];
 let recordingUrl = null;
@@ -54,12 +196,16 @@ let holdTimer = null;
 let moodTimer = null;
 let audioCtx = null;
 
+let activeCat = 'все';
+let retryQueue = [];
+let stepCount = 0;
+let lastServedRu = null;
+
 let stressLevel = 'listen';
 let stressList = [];
-let stressPos = 0;
 let stressAnswered = false;
 
-/* ---------- word data ---------- */
+/* ---------- storage ---------- */
 
 function loadWords() {
   let list = null;
@@ -72,6 +218,7 @@ function loadWords() {
   list.forEach(function (w) {
     const plain = String(w.ru || '').replace(/\u0301/g, '');
     if (plain !== w.ru) { w.ru = plain; changed = true; }
+    if (!w.cat) { w.cat = 'другое'; changed = true; }
     if (w.stress == null) {
       const key = w.ru.toLowerCase();
       if (Object.prototype.hasOwnProperty.call(STRESS_DICT, key)) {
@@ -90,9 +237,18 @@ function saveWords() {
   localStorage.setItem(STORAGE_WORDS, JSON.stringify(words));
 }
 
-// Split a Russian word into syllable chips. Each chip contains exactly one
-// vowel, so chip index == vowel index (this is what the stress index means).
-// Consonants attach to the following vowel; trailing consonants to the last chip.
+function loadStats() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_STATS)) || {};
+  } catch (e) { return {}; }
+}
+
+function saveStats() {
+  try { localStorage.setItem(STORAGE_STATS, JSON.stringify(stats)); } catch (e) {}
+}
+
+/* ---------- word helpers ---------- */
+
 function splitSyllables(word) {
   const syllables = [];
   let chip = '';
@@ -110,7 +266,6 @@ function splitSyllables(word) {
   return syllables;
 }
 
-// Insert the combining stress mark after the vowel of a chip.
 function withMark(chip) {
   for (let i = 0; i < chip.length; i++) {
     if (VOWELS.indexOf(chip[i].toLowerCase()) !== -1) {
@@ -133,6 +288,7 @@ function applyDict(w) {
     const key = w.ru.toLowerCase();
     if (Object.prototype.hasOwnProperty.call(STRESS_DICT, key)) w.stress = STRESS_DICT[key];
   }
+  if (!w.cat) w.cat = 'другое';
 }
 
 function eligibleStressWords() {
@@ -141,6 +297,102 @@ function eligibleStressWords() {
     const n = splitSyllables(w.ru).length;
     return n >= 2 && w.stress < n;
   });
+}
+
+function catIcon(id) {
+  const c = CATEGORIES.find(function (x) { return x.id === id; });
+  return c ? c.icon : '📦';
+}
+
+/* ---------- categories ---------- */
+
+function filterByCategory(list) {
+  if (activeCat === 'все') return list.slice();
+  return list.filter(function (w) { return (w.cat || 'другое') === activeCat; });
+}
+
+function renderCatChips(containerId) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  box.innerHTML = '';
+  const present = CATEGORIES.map(function (c) { return c.id; }).filter(function (id) {
+    return words.some(function (w) { return (w.cat || 'другое') === id; });
+  });
+  ['все'].concat(present).forEach(function (id) {
+    const b = document.createElement('button');
+    b.className = 'cat-chip' + (activeCat === id ? ' set' : '');
+    b.textContent = (id === 'все' ? '✨' : catIcon(id)) + ' ' + id;
+    b.addEventListener('click', function () {
+      activeCat = id;
+      sfxPop();
+      onCategoryChange();
+    });
+    box.appendChild(b);
+  });
+}
+
+function onCategoryChange() {
+  renderCatChips('cat-chips-game');
+  renderCatChips('cat-chips-stress');
+  if (document.getElementById('screen-game').classList.contains('active')) nextPronWord();
+  if (document.getElementById('screen-stress').classList.contains('active')) nextStressWord();
+}
+
+/* ---------- Leitner tracking & word selection ---------- */
+
+function recordResult(w, ok) {
+  const st = stats[w.ru] || { box: 1, due: 0, seen: 0, ok: 0, fail: 0 };
+  st.seen += 1;
+  if (ok) {
+    st.ok += 1;
+    st.box = Math.min(st.box + 1, 5);
+    st.due = Date.now() + BOX_INTERVALS[st.box];
+  } else {
+    st.fail += 1;
+    st.box = Math.max(st.box - 1, 1);
+    st.due = Date.now();
+    enqueueRetry(w);
+  }
+  stats[w.ru] = st;
+  saveStats();
+}
+
+function enqueueRetry(w) {
+  if (!retryQueue.some(function (x) { return x.ru === w.ru; })) {
+    retryQueue.push({ ru: w.ru, emoji: w.emoji, cat: w.cat, stress: w.stress });
+  }
+}
+
+function pickDueWord(list) {
+  const now = Date.now();
+  let pool = list.filter(function (w) { return w.ru !== lastServedRu; });
+  if (!pool.length) pool = list;
+  const withSt = pool.map(function (w) { return { w: w, st: stats[w.ru] || null }; });
+  const due = withSt.filter(function (x) { return x.st && x.st.due <= now; })
+    .sort(function (a, b) { return (a.st.box - b.st.box) || (a.st.due - b.st.due); });
+  if (due.length) return due[0].w;
+  const unseen = withSt.filter(function (x) { return !x.st; });
+  if (unseen.length) return unseen[Math.floor(Math.random() * unseen.length)].w;
+  const rest = withSt.slice().sort(function (a, b) { return a.st.due - b.st.due; });
+  return rest[0].w;
+}
+
+function pickNextWord(list) {
+  stepCount += 1;
+  if (retryQueue.length > 0 && stepCount % 3 === 0) {
+    for (let i = 0; i < retryQueue.length; i++) {
+      const q = retryQueue[i];
+      const real = list.find(function (x) { return x.ru === q.ru; });
+      if (real && real.ru !== lastServedRu) {
+        retryQueue.splice(i, 1);
+        lastServedRu = real.ru;
+        return real;
+      }
+    }
+  }
+  const w = pickDueWord(list);
+  lastServedRu = w.ru;
+  return w;
 }
 
 /* ---------- UI helpers ---------- */
@@ -187,10 +439,6 @@ function setMood(name, ms) {
   }
 }
 
-function currentWord() {
-  return words[current % words.length];
-}
-
 /* ---------- sound effects (WebAudio, no files needed) ---------- */
 
 function ensureAudio() {
@@ -223,6 +471,7 @@ function tone(freq, startOffset, dur, type, vol) {
 function sfxPop() { tone(520, 0, 0.08, 'sine', 0.07); }
 function sfxCorrect() { tone(660, 0, 0.12, 'sine', 0.12); tone(990, 0.1, 0.16, 'sine', 0.12); }
 function sfxWrong() { tone(196, 0, 0.28, 'triangle', 0.1); }
+function sfxSoft() { tone(392, 0, 0.15, 'sine', 0.08); tone(294, 0.12, 0.22, 'sine', 0.08); }
 function sfxStar() { tone(880, 0, 0.1, 'sine', 0.1); tone(1175, 0.09, 0.1, 'sine', 0.1); tone(1568, 0.18, 0.22, 'sine', 0.1); }
 
 function spawnConfetti(n) {
@@ -288,7 +537,7 @@ function speak(text, onend, rate) {
   speechSynthesis.speak(u);
 }
 
-/* ---------- stars ---------- */
+/* ---------- stars (sound + confetti only, no spoken praise) ---------- */
 
 function earnStar() {
   stars += 1;
@@ -298,20 +547,52 @@ function earnStar() {
   setMood('happy', 900);
   sfxStar();
   spawnConfetti();
-  speak('Молодец!');
-  setStatus('Молодец! ⭐');
+  setStatus('⭐ Отлично!');
+}
+
+/* ---------- judgment (parent decides, app remembers) ---------- */
+
+function judgeOk() {
+  if (!activeWord) return;
+  recordResult(activeWord, true);
+  earnStar();
+}
+
+function judgeHard() {
+  if (!activeWord) return;
+  recordResult(activeWord, false);
+  sfxSoft();
+  setStatus('Запомним это слово. Попробуем ещё!');
 }
 
 /* ---------- pronunciation game ---------- */
 
-function renderWord() {
-  const w = currentWord();
-  activeWord = w;
-  recordingUrl = null;
+function renderPronWord() {
+  const w = pronWord;
   document.getElementById('word-emoji').textContent = w.emoji || '⭐';
   document.getElementById('word-ru').textContent = markedWord(w);
   pop(document.getElementById('word-card'));
   setStatus('Слушай и повторяй!');
+}
+
+function nextPronWord() {
+  const list = filterByCategory(words);
+  if (!list.length) {
+    activeWord = null;
+    pronWord = null;
+    setStatus('Нет слов в этой категории.');
+    return;
+  }
+  pronWord = pickNextWord(list);
+  activeWord = pronWord;
+  recordingUrl = null;
+  renderPronWord();
+}
+
+function openPron() {
+  show('game');
+  renderCatChips('cat-chips-game');
+  nextPronWord();
 }
 
 /* ---------- recording (shared by both games) ---------- */
@@ -348,7 +629,7 @@ async function toggleRecord(btn) {
       btn.classList.remove('recording');
       btn.innerHTML = btn.dataset.idle;
       sfxPop();
-      setStatus('Отлично! Теперь нажми «Сравни».');
+      setStatus('Отлично! Теперь нажми «Сравни», потом оцени.');
     };
     recorder.start();
     isRecording = true;
@@ -380,7 +661,7 @@ function compare() {
   speak(activeWord.ru, function () {
     setTimeout(function () {
       new Audio(url).play();
-      setStatus('Как ты думаешь?');
+      setStatus('Как ты думаешь? ✅ или 🔁');
     }, 500);
   });
 }
@@ -392,23 +673,12 @@ function syncStressTabs() {
   document.getElementById('tab-read').classList.toggle('active', stressLevel === 'read');
 }
 
-function renderStressWord() {
-  stressList = eligibleStressWords();
+function renderStressWord(w) {
   const chipsBox = document.getElementById('stress-chips');
   chipsBox.innerHTML = '';
   document.getElementById('stress-listen-tools').style.display = stressLevel === 'listen' ? 'flex' : 'none';
   document.getElementById('stress-read-tools').style.display = stressLevel === 'read' ? 'flex' : 'none';
   pop(document.getElementById('stress-card'));
-  if (stressList.length === 0) {
-    activeWord = null;
-    document.getElementById('stress-emoji').textContent = '❓';
-    setStatus('Сначала отметь ударение в словах (родительский экран).');
-    return;
-  }
-  const w = stressList[stressPos % stressList.length];
-  activeWord = w;
-  stressAnswered = false;
-  recordingUrl = null;
   document.getElementById('stress-emoji').textContent = w.emoji || '⭐';
   splitSyllables(w.ru).forEach(function (chip, i) {
     const b = document.createElement('button');
@@ -437,14 +707,33 @@ function renderStressWord() {
   }
 }
 
+function nextStressWord() {
+  stressList = filterByCategory(eligibleStressWords());
+  if (!stressList.length) {
+    activeWord = null;
+    document.getElementById('stress-chips').innerHTML = '';
+    document.getElementById('stress-emoji').textContent = '❓';
+    pop(document.getElementById('stress-card'));
+    setStatus('Сначала отметь ударение в словах (родительский экран).');
+    return;
+  }
+  const w = pickNextWord(stressList);
+  activeWord = w;
+  stressAnswered = false;
+  recordingUrl = null;
+  renderStressWord(w);
+}
+
 function onStressChip(i, btn) {
   if (stressAnswered || !activeWord || stressLevel !== 'listen') return;
   if (i === activeWord.stress) {
     stressAnswered = true;
+    recordResult(activeWord, true);
     btn.classList.add('correct');
     sfxCorrect();
     earnStar();
   } else {
+    recordResult(activeWord, false);
     btn.classList.add('wrong');
     sfxWrong();
     setMood('sad', 800);
@@ -457,42 +746,73 @@ function onStressChip(i, btn) {
 function setStressLevel(level) {
   stressLevel = level;
   syncStressTabs();
-  renderStressWord();
+  if (activeWord && stressList.some(function (x) { return x.ru === activeWord.ru; })) {
+    stressAnswered = false;
+    recordingUrl = null;
+    renderStressWord(activeWord);
+  } else {
+    nextStressWord();
+  }
 }
 
 function openStress() {
-  stressPos = 0;
   show('stress');
-  setStressLevel(stressLevel);
-}
-
-function nextStressWord() {
-  stressPos += 1;
-  renderStressWord();
+  renderCatChips('cat-chips-stress');
+  syncStressTabs();
+  nextStressWord();
 }
 
 /* ---------- parent screen ---------- */
 
+function boxOf(w) {
+  const st = stats[w.ru];
+  return st ? st.box : 6; // new words sort after mastered ones
+}
+
+function renderStatsSummary() {
+  let mastered = 0, progress = 0, fresh = 0;
+  words.forEach(function (w) {
+    const st = stats[w.ru];
+    if (!st) fresh += 1;
+    else if (st.box >= 5) mastered += 1;
+    else progress += 1;
+  });
+  document.getElementById('stats-summary').textContent =
+    '⭐ Выучено: ' + mastered + ' · 📖 В процессе: ' + progress + ' · ✨ Новых: ' + fresh;
+}
+
 function renderWordList() {
   const ul = document.getElementById('word-list');
   ul.innerHTML = '';
-  words.forEach(function (w, i) {
+  renderStatsSummary();
+  const sorted = words.slice().sort(function (a, b) {
+    return (boxOf(a) - boxOf(b)) || a.ru.localeCompare(b.ru);
+  });
+  sorted.forEach(function (w) {
     const li = document.createElement('li');
     const row = document.createElement('div');
     row.className = 'word-row';
-    const label = document.createElement('span');
-    label.textContent = (w.emoji ? w.emoji + ' ' : '') + markedWord(w);
+    const labelWrap = document.createElement('span');
+    labelWrap.textContent = catIcon(w.cat) + ' ' + (w.emoji ? w.emoji + ' ' : '') + markedWord(w);
+    const st = stats[w.ru];
+    const dots = document.createElement('span');
+    dots.className = 'dots' + (st && st.box >= 5 ? ' mastered' : '');
+    dots.textContent = st ? '●'.repeat(st.box) + '○'.repeat(5 - st.box) : '○○○○○';
+    dots.title = st
+      ? ('Коробка ' + st.box + ' · раз: ' + st.seen + ' · верно: ' + st.ok + ' · сложно: ' + st.fail)
+      : 'Новое слово';
+    labelWrap.appendChild(dots);
     const del = document.createElement('button');
     del.className = 'delete';
     del.textContent = '✕';
     del.title = 'Удалить';
     del.addEventListener('click', function () {
       if (words.length <= 1) return;
-      words.splice(i, 1);
+      words.splice(words.indexOf(w), 1);
       saveWords();
       renderWordList();
     });
-    row.appendChild(label);
+    row.appendChild(labelWrap);
     row.appendChild(del);
     li.appendChild(row);
     const chipsRow = document.createElement('div');
@@ -513,26 +833,32 @@ function renderWordList() {
     li.appendChild(chipsRow);
     ul.appendChild(li);
   });
+  renderCatChips('cat-chips-game');
+  renderCatChips('cat-chips-stress');
+}
+
+function fillCatSelect(sel) {
+  CATEGORIES.forEach(function (c) {
+    const o = document.createElement('option');
+    o.value = c.id;
+    o.textContent = c.icon + ' ' + c.id;
+    sel.appendChild(o);
+  });
 }
 
 /* ---------- wiring ---------- */
 
-document.getElementById('btn-play').addEventListener('click', function () {
-  show('game');
-  renderWord();
-});
+document.getElementById('btn-play').addEventListener('click', openPron);
 document.getElementById('btn-stress').addEventListener('click', openStress);
 
 document.getElementById('btn-listen').addEventListener('click', function () {
-  speak(currentWord().ru);
+  if (activeWord) speak(activeWord.ru);
 });
 wireRecord(document.getElementById('btn-record'));
 document.getElementById('btn-compare').addEventListener('click', compare);
-document.getElementById('btn-star').addEventListener('click', earnStar);
-document.getElementById('btn-next').addEventListener('click', function () {
-  current = (current + 1) % words.length;
-  renderWord();
-});
+document.getElementById('btn-ok').addEventListener('click', judgeOk);
+document.getElementById('btn-hard').addEventListener('click', judgeHard);
+document.getElementById('btn-next').addEventListener('click', nextPronWord);
 
 document.getElementById('tab-listen').addEventListener('click', function () { setStressLevel('listen'); });
 document.getElementById('tab-read').addEventListener('click', function () { setStressLevel('read'); });
@@ -544,7 +870,8 @@ document.getElementById('btn-stress-listen').addEventListener('click', function 
 });
 wireRecord(document.getElementById('btn-stress-record'));
 document.getElementById('btn-stress-compare').addEventListener('click', compare);
-document.getElementById('btn-stress-star').addEventListener('click', earnStar);
+document.getElementById('btn-stress-ok').addEventListener('click', judgeOk);
+document.getElementById('btn-stress-hard').addEventListener('click', judgeHard);
 document.getElementById('btn-stress-next').addEventListener('click', nextStressWord);
 
 document.querySelectorAll('[data-back]').forEach(function (b) {
@@ -575,6 +902,7 @@ document.getElementById('word-form').addEventListener('submit', function (e) {
   const w = {
     ru: ru,
     emoji: document.getElementById('input-emoji').value.trim(),
+    cat: document.getElementById('input-cat').value,
     stress: null,
   };
   applyDict(w);
@@ -585,6 +913,29 @@ document.getElementById('word-form').addEventListener('submit', function (e) {
   document.getElementById('input-ru').focus();
   sfxPop();
   setStatus('Слово добавлено!');
+});
+
+document.getElementById('bulk-add').addEventListener('click', function () {
+  const ta = document.getElementById('bulk-input');
+  const cat = document.getElementById('bulk-cat').value;
+  const lines = ta.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  let added = 0;
+  lines.forEach(function (line) {
+    const ru = line.replace(/\u0301/g, '').trim();
+    if (!ru) return;
+    if (words.some(function (w) { return w.ru.toLowerCase() === ru.toLowerCase(); })) return;
+    const w = { ru: ru, emoji: '', cat: cat, stress: null };
+    applyDict(w);
+    words.push(w);
+    added += 1;
+  });
+  if (added) {
+    saveWords();
+    renderWordList();
+    sfxPop();
+  }
+  ta.value = '';
+  setStatus(added ? ('Добавлено слов: ' + added) : 'Нечего добавлять — слова уже есть.');
 });
 
 // Sound toggle
@@ -600,6 +951,12 @@ soundBtn.addEventListener('click', function () {
 /* ---------- init ---------- */
 
 initBackground();
+fillCatSelect(document.getElementById('input-cat'));
+fillCatSelect(document.getElementById('bulk-cat'));
+document.getElementById('input-cat').value = 'другое';
+document.getElementById('bulk-cat').value = 'другое';
+renderCatChips('cat-chips-game');
+renderCatChips('cat-chips-stress');
 document.getElementById('starCount').textContent = stars;
 if ('speechSynthesis' in window) {
   speechSynthesis.getVoices();

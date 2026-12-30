@@ -182,3 +182,22 @@ Design consequences:
 - Parent screen stores the stressed-syllable index per word.
 - **Case game** stays priority #2 (documented heritage-Russian weakness,
   section 2); start with high-frequency accusative and genitive patterns.
+
+## 11. Vocabulary size, categories and spaced repetition (v3, parent request)
+
+Parent request: more words, categories, success tracking, difficult-word
+retry — with the parent judging pronunciation, not a machine (section 4).
+
+Design: **Leitner box system** (Leitner 1972, the classic SRS mechanism behind
+Anki): each word lives in a box 1–5 with intervals now / +1 day / +3 days /
++7 days / +30 days. Correct judgment moves a word up a box (longer interval);
+"дifficult" moves it down and re-queues it within the session. Games serve
+due words first, lowest box first — difficult words automatically return more
+often, across days. Evidence: distributed practice with growing intervals
+beats massed practice (Cepeda et al. 2006, section 3).
+
+Also in v3: ~125 categorized words (семья, животные, еда, дом, природа,
+игрушки, действия, другое) with stress + emoji, bulk add, category filters,
+parent overview sorted by difficulty (box dots + summary counts). All progress
+data (stars, boxes, seen/ok/fail) stays in localStorage on the device.
+Spoken "Молодец!" praise removed per parent request — sound/confetti only.

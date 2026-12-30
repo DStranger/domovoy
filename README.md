@@ -16,6 +16,13 @@ once the page is loaded.
   syllable, or read the word with its stress mark aloud and compare with the
   model voice. Known words get their stress auto-filled from a built-in
   dictionary; mark others in the parent screen.
+- **v3 — words & tracking**: ~125 categorized words (семья, животные, еда,
+  дом, природа, игрушки, действия, другое) with stress + emoji, bulk add,
+  category filter chips in games; Leitner box tracking (boxes 1–5, intervals
+  now/+1d/+3d/+7d/+30d) with due-first word selection; ✅ Получилось /
+  🔁 Сложно parent judgment buttons; in-session retry queue for difficult
+  words; parent overview sorted by difficulty with box dots and summary
+  counts. Spoken praise removed — sound and confetti only.
 - **Polish** — animated domovoy (blinking, waving, moods), speech bubble,
   WebAudio sound effects with a mute toggle, confetti, animated background.
   All vanilla HTML/CSS/JS/SVG — no build step, works offline.
@@ -45,6 +52,13 @@ that is needed for the recording game.
    then Share → Add to Home Screen.
 
 Served over https, the microphone will work on the iPad too.
+
+## Run the logic tests
+
+    node tests/logic.test.js
+
+Validates the word data (stress indices, syllable chips, dictionary) and the
+tracking logic (Leitner boxes, due-first selection, retry queue, filters).
 
 ## Ideas for v2+
 
