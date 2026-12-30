@@ -54,14 +54,12 @@ def is_cyrillic(char):
 
 
 def load_current():
-    """Extract the real data block through the same Node helper as the app tests."""
+    """Load the real word data through the same Node helper as the app tests."""
     raw = subprocess.check_output(["node", str(DUMP)], cwd=str(ROOT), text=True)
     data = json.loads(raw)
     entries = []
     for word in data["words"]:
         entries.append(("default", word["ru"], word.get("stress")))
-    for ru, stress in data.get("extraStress", {}).items():
-        entries.append(("extra", ru, stress))
     return entries
 
 
@@ -371,8 +369,6 @@ def check():
     current_map = {}
     errors = []
     for kind, ru, app in current:
-        if ru in current_map and current_map[ru] != app:
-            errors.append("%s has conflicting default/extra values" % ru)
         current_map[ru] = app
         value = golden["words"].get(ru)
         if value is None:

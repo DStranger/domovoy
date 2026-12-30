@@ -3,18 +3,16 @@
 ## What is committed
 
 - `tests/stress-expected.json` is the reviewed offline golden file for all
-  147 current entries: 128 `WORDS_DATA` words plus 19 `EXTRA_STRESS` entries.
-- `tests/stress-overrides.json` records the six reviewed interpretations
+  128 current entries: the `WORDS_DATA` words in `js/words.js`.
+- `tests/stress-overrides.json` records the one reviewed interpretation
   where the same spelling has more than one valid stress pattern.
 - `tests/stress-review-sheet.txt` is the human-readable evidence sheet.
 - `tests/stress_tools.py` rebuilds the golden file and review sheet from pinned
   source tables, or checks the app against the committed golden file.
 - `tests/logic.test.js` checks exact key coverage, app values, rendered stress
-  marks, the vowel/chip invariant, and the real `loadWords()` migration.
+  marks, and the vowel/chip invariant.
 
-The app does not download or query any of these sources at runtime. Custom
-words stored only in a browser's `localStorage` are not covered by the committed
-golden file.
+The app does not download or query any of these sources at runtime.
 
 ## Primary source: OpenRussian CSV tables
 
@@ -50,7 +48,7 @@ citations needed to audit it.
 The source apostrophe stress notation is parsed into a zero-based stressed
 vowel ordinal. The app renders that ordinal with a combining acute accent
 (U+0301). Exact headword and inflected-form evidence is selected, ambiguous
-readings are exposed for review, and six interpretations are explicitly
+readings are exposed for review, and one interpretation is explicitly
 curated in `stress-overrides.json`. These are modifications to the source data.
 
 When redistributing the derived stress data, retain this attribution and the
@@ -99,14 +97,14 @@ Hyphens are retained during tokenization, so a compound such as
 not guessed. `ё` is treated as inherently stressed. Multiple marked values are
 reported as ambiguous rather than silently choosing one.
 
-The current 147 entries have these statuses:
+The current 128 entries have these statuses:
 
 ```text
-curated=6
-inferred-monosyllable=11
-source-headword=106
-source-other-lemma=3
-source-own-paradigm=21
+curated=1
+inferred-monosyllable=10
+source-headword=97
+source-other-lemma=2
+source-own-paradigm=18
 ```
 
 ## Reviewed overrides
@@ -114,11 +112,6 @@ source-own-paradigm=21
 | Word | Stress | Intended reading |
 |---|---:|---|
 | `писать` | 1 | `писа́ть` — to write, not `пи́сать` — to pee |
-| `города` | 2 | nominative plural `города́`, not genitive singular `го́рода` |
-| `руки` | 0 | nominative plural `ру́ки`, not `руки́` |
-| `воды` | 0 | nominative plural `во́ды`, not `воды́` |
-| `земли` | 0 | nominative plural `зе́мли`, not `земли́` |
-| `зимы` | 0 | nominative plural `зи́мы`, not `зимы́` |
 
 The reasons and exact source-form matches are in `stress-overrides.json`.
 Human review remains final for homographs, inflected forms, and exceptions;
@@ -140,7 +133,7 @@ python3 tests/stress_tools.py build --source-dir .cache
 # and can return success while printing mismatches or unresolved words).
 python3 tests/stress_tools.py check
 
-# Run the app data, rendering, migration, and tracking tests.
+# Run the app data, rendering, and tracking tests.
 node tests/logic.test.js
 ```
 
@@ -153,7 +146,7 @@ node tests/dump-words.js | .venv/bin/python tests/gen-expected.py
 That command requires the development virtualenv with `rusyll` installed; it
 is not a runtime dependency of the app.
 
-## Limitations and saved-list migration
+## Limitations
 
 - Stress is stored as a zero-based vowel ordinal. The current syllable-chip
   invariant is exactly one vowel per chip, so the vowel ordinal and chip index
@@ -161,11 +154,3 @@ is not a runtime dependency of the app.
 - Syllable splitting is a separate rusyll/Avanesov-based process. Its review
   sheet still requires human review; stress validation does not prove that a
   syllable split is pedagogically or phonetically correct.
-- The one-time saved-list migration corrects only exact legacy numeric values
-  on records whose spelling **and emoji** match a built-in word. Records with a
-  different or missing emoji are left unchanged for human review. This avoids
-  guessing when a custom word reuses a built-in spelling; a custom record
-  identical in both fields is indistinguishable from the old built-in record.
-- The migration version is written only after a required word-list write
-  succeeds, so a failed write can be retried. Fresh defaults are already
-  current and are not migrated.

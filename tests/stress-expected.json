@@ -334,104 +334,6 @@
       "status": "source-headword",
       "stress": 0
     },
-    "внук": {
-      "alternatives": [],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "вну'к",
-          "gloss": "grandson, grandchild; descendant",
-          "source": "nouns:внук:sg_nom",
-          "stress": 0
-        }
-      ],
-      "marked": "вну́к",
-      "note": "",
-      "status": "source-own-paradigm",
-      "stress": 0
-    },
-    "внучка": {
-      "alternatives": [
-        {
-          "form": "вну'чка",
-          "gloss": "",
-          "source": "nouns:внучек:sg_gen",
-          "stress": 0
-        },
-        {
-          "form": "вну'чка",
-          "gloss": "",
-          "source": "nouns:внучек:sg_acc",
-          "stress": 0
-        },
-        {
-          "form": "внучка'",
-          "gloss": "",
-          "source": "nouns:внучок:sg_gen",
-          "stress": 1
-        },
-        {
-          "form": "вну'чка",
-          "gloss": "granddaughter, grandchild",
-          "source": "nouns:внучка:sg_nom",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "вну'чка",
-          "gloss": "granddaughter, grandchild",
-          "source": "nouns:внучка:accented",
-          "stress": 0
-        }
-      ],
-      "marked": "вну́чка",
-      "note": "",
-      "status": "source-headword",
-      "stress": 0
-    },
-    "воды": {
-      "alternatives": [
-        {
-          "form": "воды'",
-          "gloss": "water",
-          "source": "nouns:вода:sg_gen",
-          "stress": 1
-        },
-        {
-          "form": "во'ды",
-          "gloss": "water",
-          "source": "nouns:вода:pl_acc",
-          "stress": 0
-        },
-        {
-          "form": "во'ды",
-          "gloss": "waters, medicinal waters, watering-place, spa",
-          "source": "nouns:вод:pl_nom",
-          "stress": 0
-        },
-        {
-          "form": "во'ды",
-          "gloss": "waters, medicinal waters, watering-place, spa",
-          "source": "nouns:вод:pl_acc",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "во'ды",
-          "gloss": "water",
-          "source": "nouns:вода:pl_nom",
-          "stress": 0
-        }
-      ],
-      "marked": "во́ды",
-      "note": "Reviewed interpretation: nominative plural во́ды (not genitive singular воды́).",
-      "status": "curated",
-      "stress": 0
-    },
     "волк": {
       "alternatives": [],
       "app_stress_at_build": 0,
@@ -516,51 +418,6 @@
       "status": "source-headword",
       "stress": 0
     },
-    "города": {
-      "alternatives": [
-        {
-          "form": "го'рода",
-          "gloss": "town",
-          "source": "nouns:город:sg_gen",
-          "stress": 0
-        },
-        {
-          "form": "города'",
-          "gloss": "town",
-          "source": "nouns:город:pl_acc",
-          "stress": 2
-        }
-      ],
-      "app_stress_at_build": 2,
-      "evidence": [
-        {
-          "form": "города'",
-          "gloss": "town",
-          "source": "nouns:город:pl_nom",
-          "stress": 2
-        }
-      ],
-      "marked": "города́",
-      "note": "Reviewed interpretation: nominative plural города́ (not genitive singular го́рода).",
-      "status": "curated",
-      "stress": 2
-    },
-    "гусь": {
-      "alternatives": [],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "гу'сь",
-          "gloss": "goose",
-          "source": "nouns:гусь:sg_nom",
-          "stress": 0
-        }
-      ],
-      "marked": "гу́сь",
-      "note": "",
-      "status": "source-own-paradigm",
-      "stress": 0
-    },
     "дверь": {
       "alternatives": [],
       "app_stress_at_build": 0,
@@ -568,29 +425,6 @@
       "marked": "две́рь",
       "note": "Only one vowel; no external stress mark is needed.",
       "status": "inferred-monosyllable",
-      "stress": 0
-    },
-    "девочка": {
-      "alternatives": [
-        {
-          "form": "де'вочка",
-          "gloss": "girl, little girl, girlie",
-          "source": "nouns:девочка:sg_nom",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "де'вочка",
-          "gloss": "girl, little girl, girlie",
-          "source": "nouns:девочка:accented",
-          "stress": 0
-        }
-      ],
-      "marked": "де́вочка",
-      "note": "",
-      "status": "source-headword",
       "stress": 0
     },
     "дедушка": {
@@ -711,15 +545,6 @@
       "status": "source-own-paradigm",
       "stress": 0
     },
-    "друг": {
-      "alternatives": [],
-      "app_stress_at_build": 0,
-      "evidence": [],
-      "marked": "дру́г",
-      "note": "Only one vowel; no external stress mark is needed.",
-      "status": "inferred-monosyllable",
-      "stress": 0
-    },
     "дыня": {
       "alternatives": [
         {
@@ -739,29 +564,6 @@
         }
       ],
       "marked": "ды́ня",
-      "note": "",
-      "status": "source-headword",
-      "stress": 0
-    },
-    "дядя": {
-      "alternatives": [
-        {
-          "form": "дя'дя",
-          "gloss": "uncle, Mister, man, fellow",
-          "source": "nouns:дядя:sg_nom",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "дя'дя",
-          "gloss": "uncle, Mister, man, fellow",
-          "source": "nouns:дядя:accented",
-          "stress": 0
-        }
-      ],
-      "marked": "дя́дя",
       "note": "",
       "status": "source-headword",
       "stress": 0
@@ -812,58 +614,6 @@
       "status": "source-headword",
       "stress": 1
     },
-    "земли": {
-      "alternatives": [
-        {
-          "form": "земли'",
-          "gloss": "earth, ground, the Earth, land, soil",
-          "source": "nouns:земля:sg_gen",
-          "stress": 1
-        },
-        {
-          "form": "зе'мли",
-          "gloss": "earth, ground, the Earth, land, soil",
-          "source": "nouns:земля:pl_acc",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "зе'мли",
-          "gloss": "earth, ground, the Earth, land, soil",
-          "source": "nouns:земля:pl_nom",
-          "stress": 0
-        }
-      ],
-      "marked": "зе́мли",
-      "note": "Reviewed interpretation: nominative plural зе́мли (not genitive singular земли́).",
-      "status": "curated",
-      "stress": 0
-    },
-    "земля": {
-      "alternatives": [
-        {
-          "form": "земля'",
-          "gloss": "earth, ground, the Earth, land, soil",
-          "source": "nouns:земля:sg_nom",
-          "stress": 1
-        }
-      ],
-      "app_stress_at_build": 1,
-      "evidence": [
-        {
-          "form": "земля'",
-          "gloss": "earth, ground, the Earth, land, soil",
-          "source": "nouns:земля:accented",
-          "stress": 1
-        }
-      ],
-      "marked": "земля́",
-      "note": "",
-      "status": "source-headword",
-      "stress": 1
-    },
     "зеркало": {
       "alternatives": [
         {
@@ -891,35 +641,6 @@
       "marked": "зе́ркало",
       "note": "",
       "status": "source-headword",
-      "stress": 0
-    },
-    "зимы": {
-      "alternatives": [
-        {
-          "form": "зимы'",
-          "gloss": "winter",
-          "source": "nouns:зима:sg_gen",
-          "stress": 1
-        },
-        {
-          "form": "зи'мы",
-          "gloss": "winter",
-          "source": "nouns:зима:pl_acc",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "зи'мы",
-          "gloss": "winter",
-          "source": "nouns:зима:pl_nom",
-          "stress": 0
-        }
-      ],
-      "marked": "зи́мы",
-      "note": "Reviewed interpretation: nominative plural зи́мы (not genitive singular зимы́).",
-      "status": "curated",
       "stress": 0
     },
     "играть": {
@@ -1196,22 +917,6 @@
       "status": "source-headword",
       "stress": 1
     },
-    "конь": {
-      "alternatives": [],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "ко'нь",
-          "gloss": "horse, steed, vaulting horse; knight (chess piece)",
-          "source": "nouns:конь:sg_nom",
-          "stress": 0
-        }
-      ],
-      "marked": "ко́нь",
-      "note": "",
-      "status": "source-own-paradigm",
-      "stress": 0
-    },
     "корова": {
       "alternatives": [
         {
@@ -1231,29 +936,6 @@
         }
       ],
       "marked": "коро́ва",
-      "note": "",
-      "status": "source-headword",
-      "stress": 1
-    },
-    "котёнок": {
-      "alternatives": [
-        {
-          "form": "котёнок",
-          "gloss": "kitten",
-          "source": "nouns:котёнок:sg_nom",
-          "stress": 1
-        }
-      ],
-      "app_stress_at_build": 1,
-      "evidence": [
-        {
-          "form": "котёнок",
-          "gloss": "kitten",
-          "source": "nouns:котёнок:accented",
-          "stress": 1
-        }
-      ],
-      "marked": "котё́нок",
       "note": "",
       "status": "source-headword",
       "stress": 1
@@ -1622,29 +1304,6 @@
       "note": "",
       "status": "source-headword",
       "stress": 1
-    },
-    "мальчик": {
-      "alternatives": [
-        {
-          "form": "ма'льчик",
-          "gloss": "boy, lad, apprentice",
-          "source": "nouns:мальчик:sg_nom",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "ма'льчик",
-          "gloss": "boy, lad, apprentice",
-          "source": "nouns:мальчик:accented",
-          "stress": 0
-        }
-      ],
-      "marked": "ма́льчик",
-      "note": "",
-      "status": "source-headword",
-      "stress": 0
     },
     "мама": {
       "alternatives": [
@@ -2243,29 +1902,6 @@
       "status": "inferred-monosyllable",
       "stress": 0
     },
-    "подруга": {
-      "alternatives": [
-        {
-          "form": "подру'га",
-          "gloss": "friend (female); girlfriend",
-          "source": "nouns:подруга:sg_nom",
-          "stress": 1
-        }
-      ],
-      "app_stress_at_build": 1,
-      "evidence": [
-        {
-          "form": "подру'га",
-          "gloss": "friend (female); girlfriend",
-          "source": "nouns:подруга:accented",
-          "stress": 1
-        }
-      ],
-      "marked": "подру́га",
-      "note": "",
-      "status": "source-headword",
-      "stress": 1
-    },
     "поезд": {
       "alternatives": [
         {
@@ -2492,35 +2128,6 @@
       "note": "",
       "status": "source-headword",
       "stress": 2
-    },
-    "руки": {
-      "alternatives": [
-        {
-          "form": "руки'",
-          "gloss": "hand; arm; handwriting",
-          "source": "nouns:рука:sg_gen",
-          "stress": 1
-        },
-        {
-          "form": "ру'ки",
-          "gloss": "hand; arm; handwriting",
-          "source": "nouns:рука:pl_acc",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "ру'ки",
-          "gloss": "hand; arm; handwriting",
-          "source": "nouns:рука:pl_nom",
-          "stress": 0
-        }
-      ],
-      "marked": "ру́ки",
-      "note": "Reviewed interpretation: nominative plural ру́ки (not genitive singular руки́).",
-      "status": "curated",
-      "stress": 0
     },
     "ручка": {
       "alternatives": [
@@ -2852,28 +2459,6 @@
       "status": "source-own-paradigm",
       "stress": 0
     },
-    "столы": {
-      "alternatives": [],
-      "app_stress_at_build": 1,
-      "evidence": [
-        {
-          "form": "столы'",
-          "gloss": "table, desk, board; diet, cooking, cuisine; department, section",
-          "source": "nouns:стол:pl_nom",
-          "stress": 1
-        },
-        {
-          "form": "столы'",
-          "gloss": "table, desk, board; diet, cooking, cuisine; department, section",
-          "source": "nouns:стол:pl_acc",
-          "stress": 1
-        }
-      ],
-      "marked": "столы́",
-      "note": "",
-      "status": "source-other-lemma",
-      "stress": 1
-    },
     "стул": {
       "alternatives": [],
       "app_stress_at_build": 0,
@@ -3115,29 +2700,6 @@
       "status": "source-headword",
       "stress": 1
     },
-    "тётя": {
-      "alternatives": [
-        {
-          "form": "тётя",
-          "gloss": "aunt, aunty, woman, lady",
-          "source": "nouns:тётя:sg_nom",
-          "stress": 0
-        }
-      ],
-      "app_stress_at_build": 0,
-      "evidence": [
-        {
-          "form": "тётя",
-          "gloss": "aunt, aunty, woman, lady",
-          "source": "nouns:тётя:accented",
-          "stress": 0
-        }
-      ],
-      "marked": "тё́тя",
-      "note": "",
-      "status": "source-headword",
-      "stress": 0
-    },
     "утка": {
       "alternatives": [
         {
@@ -3305,29 +2867,6 @@
         }
       ],
       "marked": "чита́ть",
-      "note": "",
-      "status": "source-headword",
-      "stress": 1
-    },
-    "щенок": {
-      "alternatives": [
-        {
-          "form": "щено'к",
-          "gloss": "puppy, cub, whelp",
-          "source": "nouns:щенок:sg_nom",
-          "stress": 1
-        }
-      ],
-      "app_stress_at_build": 1,
-      "evidence": [
-        {
-          "form": "щено'к",
-          "gloss": "puppy, cub, whelp",
-          "source": "nouns:щенок:accented",
-          "stress": 1
-        }
-      ],
-      "marked": "щено́к",
       "note": "",
       "status": "source-headword",
       "stress": 1

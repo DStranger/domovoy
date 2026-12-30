@@ -1,142 +1,27 @@
-'use strict';
-// Test script for the sibling app.js.
-// Extracts the real data/storage/rendering blocks and tests them plus pure logic.
-const fs = require('fs');
-const path = require('path');
-const src = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+// Test script for the ES modules in js/.
+// Imports the real data and syllable modules directly instead of extracting
+// them from a monolithic app.js. The Leitner selection logic below mirrors
+// js/app.js, which is DOM-bound and not importable in Node.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { WORDS_DATA, CATEGORIES } from '../js/words.js';
+import { CASE_ITEMS, caseAnswerIsCorrect } from '../js/cases.js';
+import { VOWELS, splitSyllables, chipsFor, markedWord } from '../js/syllables.js';
 
-// --- extract pure data block (consts only, no DOM) ---
-const start = src.indexOf('const VOWELS');
-const end = src.indexOf('/* ---------- state ----------');
-if (start < 0 || end < 0) { console.error('DATA BLOCK NOT FOUND'); process.exit(1); }
-const dataCode = src.slice(start, end);
-const sandbox = {};
-new Function('exports', dataCode +
-  '\nexports.VOWELS=VOWELS; exports.WORDS_DATA=WORDS_DATA; exports.EXTRA_STRESS=EXTRA_STRESS;' +
-  'exports.STRESS_DICT=STRESS_DICT; exports.DEFAULT_WORDS=DEFAULT_WORDS;' +
-  'exports.STRESS_DATA_VERSION=STRESS_DATA_VERSION;' +
-  'exports.LEGACY_STRESS_CORRECTIONS=LEGACY_STRESS_CORRECTIONS;' +
-  'exports.migrateLegacyStress=migrateLegacyStress;' +
-  'exports.CATEGORIES=CATEGORIES; exports.BOX_INTERVALS=BOX_INTERVALS;')(sandbox);
-const { VOWELS, WORDS_DATA, EXTRA_STRESS, STRESS_DICT, DEFAULT_WORDS, CATEGORIES, BOX_INTERVALS,
-  STRESS_DATA_VERSION, LEGACY_STRESS_CORRECTIONS, migrateLegacyStress } = sandbox;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Extract the real pure word helpers as well, so golden rendering tests do not
-// merely compare two copies of the same handwritten logic.
-const pureStart = src.indexOf('function splitSyllables');
-const pureEnd = src.indexOf('function eligibleStressWords', pureStart);
-if (pureStart < 0 || pureEnd < 0) { console.error('PURE HELPERS NOT FOUND'); process.exit(1); }
-const pureSandbox = {};
-new Function('exports', dataCode + '\n' + src.slice(pureStart, pureEnd) +
-  '\nexports.splitSyllables=splitSyllables; exports.chipsFor=chipsFor;' +
-  'exports.markedWord=markedWord;')(pureSandbox);
-const appSplitSyllables = pureSandbox.splitSyllables;
-const appChipsFor = pureSandbox.chipsFor;
-const appMarkedWord = pureSandbox.markedWord;
-
-// Extract the real storage function with its actual constants and data. The
-// state/DOM part of app.js is intentionally excluded.
-const storageStart = src.indexOf('const STORAGE_WORDS');
-const storageEnd = src.indexOf('const VOWELS');
-const loadStart = src.indexOf('function loadWords()');
-const loadEnd = src.indexOf('\nfunction saveWords()', loadStart);
-if (storageStart < 0 || storageEnd < 0 || loadStart < 0 || loadEnd < 0) {
-  console.error('STORAGE BLOCK NOT FOUND'); process.exit(1);
-}
-const storageCode = src.slice(storageStart, storageEnd) + dataCode + src.slice(loadStart, loadEnd);
-function makeLoadWordsHarness(initial, options) {
-  const values = Object.assign({}, initial);
-  const opts = options || {};
-  const localStorage = {
-    getItem(key) {
-      return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : null;
-    },
-    setItem(key, value) {
-      if (key === 'domovoy.words' && opts.failWordsWrites > 0) {
-        opts.failWordsWrites -= 1;
-        throw new Error('simulated storage failure');
-      }
-      values[key] = String(value);
-    },
-  };
-  const box = {};
-  new Function('localStorage', 'exports', storageCode +
-    '\nexports.loadWords=loadWords; exports.DEFAULT_WORDS=DEFAULT_WORDS;')(localStorage, box);
-  return { loadWords: box.loadWords, defaults: box.DEFAULT_WORDS, values: values };
-}
-
-// --- copied pure logic (mirrors app.js) ---
+// --- copied pure logic (mirrors js/app.js) ---
 let stats = {};
 let retryQueue = [];
 let stepCount = 0;
 let lastServedRu = null;
 let activeCat = 'все';
-let words = DEFAULT_WORDS.map(w => Object.assign({}, w));
+let words = WORDS_DATA.map(w => Object.assign({}, w));
 function saveStats() {}
+// Leitner box intervals (ms) — mirrors js/app.js.
+const BOX_INTERVALS = { 1: 0, 2: 86400000, 3: 259200000, 4: 604800000, 5: 2592000000 };
 
-// Port of rusyll (Avanesov sonority rules) - mirrors app.js splitSyllables.
-function splitSyllables(word) {
-  const token = String(word);
-  if (token.includes('-')) {
-    return token.split('-').filter(Boolean).flatMap(function (part) { return splitSyllables(part); });
-  }
-  if (token.length < 2) return [token];
-  const SONANTS = 'рлмн';
-  const SIGNS = 'ьъ';
-  const isVowel = function (ch) { return VOWELS.includes(ch.toLowerCase()); };
-  const isSonant = function (ch) { return SONANTS.includes(ch.toLowerCase()); };
-  const isSign = function (ch) { return SIGNS.includes(ch.toLowerCase()); };
-  const breaks = [];
-  for (let i = 0; i < token.length; i++) {
-    if (isVowel(token[i])) breaks.push(i + 1);
-  }
-  if (breaks.length < 2) return [token];
-  for (let k = 0; k < breaks.length - 1; k++) {
-    const indice = breaks[k];
-    const letter = (token[indice] || '').toLowerCase();
-    const next = (token.slice(indice + 1, indice + 2) || '').toLowerCase();
-    if (isSonant(letter) && !isVowel(next) && letter !== next &&
-        !(letter === 'р' && next === 'ж') && !isSign(next)) {
-      breaks[k] += 1;
-    } else if (isSonant(letter) && isSign(next)) {
-      breaks[k] += 2;
-    } else if (letter === 'й' && !isVowel(next)) {
-      breaks[k] += 1;
-    }
-  }
-  breaks.unshift(0);
-  breaks.pop();
-  const chips = [];
-  for (let k = 0; k < breaks.length; k++) {
-    const from = breaks[k];
-    const to = k + 1 < breaks.length ? breaks[k + 1] : undefined;
-    chips.push(token.slice(from, to));
-  }
-  return chips;
-}
-function chipsFor(w) {
-  return Array.isArray(w.split) && w.split.length ? w.split : splitSyllables(w.ru);
-}
-function withMark(chip) {
-  for (let i = 0; i < chip.length; i++) {
-    if (VOWELS.indexOf(chip[i].toLowerCase()) !== -1) {
-      return chip.slice(0, i + 1) + '\u0301' + chip.slice(i + 1);
-    }
-  }
-  return chip;
-}
-function markedWord(w) {
-  if (w.stress == null) return w.ru;
-  return chipsFor(w).map((chip, i) => (i === w.stress ? withMark(chip) : chip)).join('');
-}
-function applyDict(w) {
-  w.ru = String(w.ru || '').replace(/\u0301/g, '').trim();
-  if (w.stress == null) {
-    const key = w.ru.toLowerCase();
-    if (Object.prototype.hasOwnProperty.call(STRESS_DICT, key)) w.stress = STRESS_DICT[key];
-  }
-  if (!w.cat) w.cat = 'другое';
-}
 function eligibleStressWords() {
   return words.filter(function (w) {
     if (w.stress == null) return false;
@@ -223,12 +108,11 @@ for (const w of WORDS_DATA) {
     const vc = [...chip].filter(c => VOWELS.includes(c.toLowerCase())).length;
     if (vc !== 1) { dataOk = false; dataBad = w.ru + ' chip=' + chip + ' vowels=' + vc; break; }
   }
-  if (STRESS_DICT[w.ru] !== w.stress) { dataOk = false; dataBad = w.ru + ' dict mismatch'; break; }
   if (!catIds.includes(w.cat)) { dataOk = false; dataBad = w.ru + ' bad cat=' + w.cat; break; }
   if (seenRu.has(w.ru)) { dataOk = false; dataBad = 'duplicate ' + w.ru; break; }
   seenRu.add(w.ru);
 }
-check('all words: valid stress, one vowel per chip, dict match, valid cat, no dupes', dataOk, dataBad);
+check('all words: valid stress, one vowel per chip, valid cat, no dupes', dataOk, dataBad);
 
 // B. markedWord samples
 check('marked молоко', markedWord({ ru: 'молоко', stress: 2 }) === 'молоко\u0301');
@@ -294,20 +178,11 @@ stats = { X: { box: 3, due: 0, seen: 1, ok: 1, fail: 0 } };
 check('boxOf tracked word = box', boxOf(mk('X')) === 3);
 
 // H. eligibleStressWords on real data
-words = DEFAULT_WORDS.map(w => Object.assign({}, w));
+words = WORDS_DATA.map(w => Object.assign({}, w));
 const elig = eligibleStressWords();
 check('eligible excludes single-syllable words', !elig.some(w => ['брат', 'сын', 'слон', 'суп', 'дом', 'мяч'].includes(w.ru)));
 check('eligible count >= 100', elig.length >= 100, 'n=' + elig.length);
 check('eligible all have stress and >=2 chips', elig.every(w => w.stress != null && splitSyllables(w.ru).length >= 2));
-
-// I. applyDict migration
-stats = {};
-const wM = { ru: 'молоко\u0301' };
-applyDict(wM);
-check('applyDict strips mark + fills stress + cat', wM.ru === 'молоко' && wM.stress === 2 && wM.cat === 'другое', JSON.stringify(wM));
-const wU = { ru: 'незнакомоеслово' };
-applyDict(wU);
-check('applyDict unknown word: stress null, cat другие', wU.stress == null && wU.cat === 'другое');
 
 // --- Golden test: JS port must reproduce rusyll (Python) exactly for every word ---
 const expectedSplits = JSON.parse(fs.readFileSync(__dirname + '/rusyll-expected.json', 'utf8'));
@@ -345,7 +220,7 @@ const wOverride = { ru: 'кошка', emoji: '🐱', cat: 'животные', st
 check('chipsFor uses curated split override', JSON.stringify(chipsFor(wOverride)) === JSON.stringify(['кош', 'ка']));
 check('chipsFor falls back to algorithm without override', JSON.stringify(chipsFor({ ru: 'молоко', stress: 2 })) === JSON.stringify(splitSyllables('молоко')));
 
-// J. Reviewed stress golden: defaults + bulk-add dictionary entries.
+// J. Reviewed stress golden: default word list entries.
 const stressGolden = JSON.parse(fs.readFileSync(path.join(__dirname, 'stress-expected.json'), 'utf8'));
 const allStressEntries = [];
 const stressEntryKeys = new Set();
@@ -356,13 +231,12 @@ function addStressEntry(ru, stress, word) {
   allStressEntries.push({ ru: ru, stress: stress, word: word || { ru: ru, stress: stress } });
 }
 WORDS_DATA.forEach(w => addStressEntry(w.ru, w.stress, w));
-Object.keys(EXTRA_STRESS).forEach(ru => addStressEntry(ru, EXTRA_STRESS[ru], { ru: ru, stress: EXTRA_STRESS[ru] }));
 const goldenKeys = Object.keys(stressGolden.words);
 const missingGoldenKeys = allStressEntries.filter(e => !Object.prototype.hasOwnProperty.call(stressGolden.words, e.ru)).map(e => e.ru);
 const extraGoldenKeys = goldenKeys.filter(ru => !stressEntryKeys.has(ru));
-check('stress golden: 147 unique app entries with exact key coverage',
-  allStressEntries.length === 147 && duplicateStressKeys.length === 0 &&
-  missingGoldenKeys.length === 0 && extraGoldenKeys.length === 0 && goldenKeys.length === 147,
+check('stress golden: 128 unique app entries with exact key coverage',
+  allStressEntries.length === 128 && duplicateStressKeys.length === 0 &&
+  missingGoldenKeys.length === 0 && extraGoldenKeys.length === 0 && goldenKeys.length === 128,
   'entries=' + allStressEntries.length + ' duplicates=' + duplicateStressKeys.join(',') +
   ' missing=' + missingGoldenKeys.join(',') + ' extra=' + extraGoldenKeys.join(','));
 const unresolvedStress = goldenKeys.filter(ru => stressGolden.words[ru].stress == null);
@@ -381,11 +255,11 @@ function validateStressEntries(entries, golden) {
       values.push(entry.ru + ': app=' + entry.stress + ' golden=' + expected.stress);
     }
     const word = { ru: entry.ru, stress: entry.stress, split: entry.word.split };
-    const rendered = appMarkedWord(word);
+    const rendered = markedWord(word);
     if (rendered !== expected.marked) {
       marks.push(entry.ru + ': rendered=' + rendered + ' golden=' + expected.marked);
     }
-    const chips = appChipsFor(word);
+    const chips = chipsFor(word);
     let ordinal = -1, found = -1;
     chips.forEach(function (chip, chipIndex) {
       let chipVowels = 0;
@@ -405,13 +279,10 @@ function validateStressEntries(entries, golden) {
   return { values: values, marks: marks, mappings: mappings };
 }
 const stressValidation = validateStressEntries(allStressEntries, stressGolden);
-check('stress golden: app values match all 147 reviewed values', stressValidation.values.length === 0, stressValidation.values.join('; '));
-check('stress golden: rendered marks match all 147 reviewed marks', stressValidation.marks.length === 0, stressValidation.marks.join('; '));
+check('stress golden: app values match all 128 reviewed values', stressValidation.values.length === 0, stressValidation.values.join('; '));
+check('stress golden: rendered marks match all 128 reviewed marks', stressValidation.marks.length === 0, stressValidation.marks.join('; '));
 check('stress golden: one vowel per chip and vowel ordinal maps to chip index',
   stressValidation.mappings.length === 0, stressValidation.mappings.join('; '));
-check('extracted app splitter agrees with the test port', WORDS_DATA.every(function (w) {
-  return JSON.stringify(appSplitSyllables(w.ru)) === JSON.stringify(splitSyllables(w.ru));
-}));
 
 // A deliberate wrong value must produce errors; otherwise the golden checks
 // above could be vacuous or compared against the wrong data.
@@ -427,84 +298,57 @@ check('stress golden negative control: wrong трава is rejected',
   wrongStressValidation.marks.some(e => e.includes('трава')),
   JSON.stringify(wrongStressValidation));
 
-// K. Real loadWords() migration tests with mocked localStorage.
-function legacyRecord(ru, stress) {
-  const d = DEFAULT_WORDS.find(w => w.ru === ru);
-  return { ru: d.ru, emoji: d.emoji, cat: d.cat, stress: stress };
-}
-const legacyRecords = Object.keys(LEGACY_STRESS_CORRECTIONS).map(function (ru) {
-  return legacyRecord(ru, LEGACY_STRESS_CORRECTIONS[ru].from);
+// L. Case-game content: curated data invariants over the real word data.
+check('case items: small curated set (1..12)', CASE_ITEMS.length >= 1 && CASE_ITEMS.length <= 12, 'n=' + CASE_ITEMS.length);
+const CASE_NAME_STEMS = ['винительн', 'родительн', 'творительн', 'дательн', 'предложн', 'именительн', 'падеж'];
+const wordByRu = {};
+WORDS_DATA.forEach(function (w) { wordByRu[w.ru] = w; });
+let caseDataOk = true, caseDataBad = '';
+const caseIds = new Set();
+CASE_ITEMS.forEach(function (it) {
+  if (!caseDataOk) return;
+  if (!it.id || caseIds.has(it.id)) { caseDataOk = false; caseDataBad = 'missing/duplicate id: ' + it.id; return; }
+  caseIds.add(it.id);
+  if (wordByRu[it.id]) { caseDataOk = false; caseDataBad = 'id collides with a word key: ' + it.id; return; }
+  if (typeof it.frame !== 'string' || it.frame.split('___').length !== 2) { caseDataOk = false; caseDataBad = it.id + ': frame needs exactly one ___ blank'; return; }
+  if (!Array.isArray(it.options) || it.options.length !== 3) { caseDataOk = false; caseDataBad = it.id + ': needs exactly 3 options'; return; }
+  if (new Set(it.options).size !== it.options.length) { caseDataOk = false; caseDataBad = it.id + ': duplicate options'; return; }
+  if (it.options.filter(function (o) { return o === it.answer; }).length !== 1) { caseDataOk = false; caseDataBad = it.id + ': answer must appear exactly once in options'; return; }
+  const lemma = wordByRu[it.lemma];
+  if (!lemma || lemma.emoji !== it.emoji) { caseDataOk = false; caseDataBad = it.id + ': lemma/emoji not matching the reviewed word list'; return; }
+  const childText = (it.frame + ' ' + it.options.join(' ') + ' ' + it.answer + ' ' + it.id).toLowerCase();
+  if (CASE_NAME_STEMS.some(function (n) { return childText.indexOf(n) !== -1; })) { caseDataOk = false; caseDataBad = it.id + ': grammatical case name in child-facing text'; return; }
 });
-const legacyHarness = makeLoadWordsHarness({ 'domovoy.words': JSON.stringify(legacyRecords) });
-const migratedRecords = legacyHarness.loadWords();
-const legacyErrors = [];
-Object.keys(LEGACY_STRESS_CORRECTIONS).forEach(function (ru) {
-  const got = migratedRecords.find(w => w.ru === ru);
-  const expected = LEGACY_STRESS_CORRECTIONS[ru].to;
-  if (!got || got.stress !== expected) legacyErrors.push(ru + ': ' + (got && got.stress) + ' != ' + expected);
-});
-check('loadWords: all five legacy stress corrections migrate', legacyErrors.length === 0, legacyErrors.join('; '));
-const persistedLegacy = JSON.parse(legacyHarness.values['domovoy.words'] || '[]');
-check('loadWords: corrected list and version are persisted',
-  legacyHarness.values['domovoy.stressVersion'] === String(STRESS_DATA_VERSION) &&
-  Object.keys(LEGACY_STRESS_CORRECTIONS).every(function (ru) {
-    const got = persistedLegacy.find(w => w.ru === ru);
-    return got && got.stress === LEGACY_STRESS_CORRECTIONS[ru].to;
+check('case items: unique neutral ids, one blank, 3 unique options, answer present once, lemma+emoji match words, no case names',
+  caseDataOk, caseDataBad);
+
+// Real extracted answer-checking function: accepts the answer, rejects the rest.
+check('case answer check: correct form accepted for every item',
+  CASE_ITEMS.every(function (it) { return caseAnswerIsCorrect(it, it.answer); }));
+check('case answer check: every distractor rejected',
+  CASE_ITEMS.every(function (it) {
+    return it.options.every(function (o) { return o === it.answer || !caseAnswerIsCorrect(it, o); });
   }));
+check('case answer check negative control: a wrong form is rejected and the right one accepted',
+  !caseAnswerIsCorrect({ answer: 'кашу' }, 'каша') && caseAnswerIsCorrect({ answer: 'кашу' }, 'кашу') &&
+  !caseAnswerIsCorrect(null, 'кашу'));
 
-const versionedRecords = [legacyRecord('трава', 0)];
-const versionedHarness = makeLoadWordsHarness({
-  'domovoy.words': JSON.stringify(versionedRecords),
-  'domovoy.stressVersion': String(STRESS_DATA_VERSION),
+// M. Case progress reuses the same Leitner scheduling (integration over the
+// copied selection/result logic, keyed by the frame-based item ids).
+stats = {}; retryQueue = []; stepCount = 0; lastServedRu = null;
+const caseWords = CASE_ITEMS.map(function (it) {
+  return { ru: it.id, emoji: it.emoji, cat: 'другое', stress: null };
 });
-const versionedResult = versionedHarness.loadWords();
-check('loadWords: current version prevents re-migration',
-  versionedResult[0].stress === 0 && versionedHarness.values['domovoy.words'] === JSON.stringify(versionedRecords));
-
-const fallbackHarness = makeLoadWordsHarness({
-  'domovoy.words': JSON.stringify([
-    { ru: 'трава', emoji: '🌿', cat: 'природа', stress: null },
-    { ru: 'незнакомоеслово', emoji: '', cat: 'другое', stress: null },
-  ]),
-  'domovoy.stressVersion': String(STRESS_DATA_VERSION),
-});
-const fallbackResult = fallbackHarness.loadWords();
-check('loadWords: null stress uses corrected dictionary fallback and preserves unknown words',
-  fallbackResult[0].stress === 1 && fallbackResult[1].stress == null && fallbackResult[1].ru === 'незнакомоеслово');
-
-const customRecords = [
-  { ru: 'трава', emoji: '🌱', cat: 'природа', stress: 0 },
-  { ru: 'луна', cat: 'природа', stress: 0 }, // no emoji: deliberately not guessed
-  { ru: 'совсемновое', emoji: '', cat: 'другое', stress: 0 },
-];
-const customHarness = makeLoadWordsHarness({ 'domovoy.words': JSON.stringify(customRecords) });
-const customResult = customHarness.loadWords();
-check('loadWords: same-spelling/different-emoji and emoji-less custom records are preserved',
-  customResult[0].stress === 0 && customResult[0].emoji === '🌱' &&
-  customResult[1].stress === 0 && customResult[2].stress === 0 && customResult[2].ru === 'совсемновое',
-  JSON.stringify(customResult));
-
-const retryHarness = makeLoadWordsHarness(
-  { 'domovoy.words': JSON.stringify([legacyRecord('трава', 0)]) },
-  { failWordsWrites: 1 }
-);
-retryHarness.loadWords();
-const afterFailedWrite = JSON.parse(retryHarness.values['domovoy.words'] || '[]');
-check('loadWords: failed word-list write leaves the version unset',
-  retryHarness.values['domovoy.stressVersion'] == null && afterFailedWrite[0].stress === 0);
-const retriedRecords = retryHarness.loadWords();
-const afterRetry = JSON.parse(retryHarness.values['domovoy.words'] || '[]');
-check('loadWords: migration retry succeeds after a failed write',
-  retriedRecords[0].stress === 1 && afterRetry[0].stress === 1 &&
-  retryHarness.values['domovoy.stressVersion'] === String(STRESS_DATA_VERSION));
-
-const freshHarness = makeLoadWordsHarness({});
-const freshRecords = freshHarness.loadWords();
-check('loadWords: fresh defaults are current and are not migrated',
-  freshRecords.length === freshHarness.defaults.length && freshRecords.every(function (w, i) {
-    return w.ru === freshHarness.defaults[i].ru && w.stress === freshHarness.defaults[i].stress;
-  }) && !Object.prototype.hasOwnProperty.call(freshHarness.values, 'domovoy.words') &&
-  !Object.prototype.hasOwnProperty.call(freshHarness.values, 'domovoy.stressVersion'));
+const firstCase = pickNextWord(caseWords);
+check('case progress: first pick is an unseen case item', !!firstCase && !stats[firstCase.ru], firstCase && firstCase.ru);
+recordResult(firstCase, false);
+check('case progress: wrong answer -> box 1, due now, retry queued',
+  stats[firstCase.ru].box === 1 && stats[firstCase.ru].due <= Date.now() + 1000 &&
+  retryQueue.some(function (q) { return q.ru === firstCase.ru; }), JSON.stringify(stats[firstCase.ru]));
+recordResult(firstCase, true);
+check('case progress: correct answer -> box 2, due +1d',
+  stats[firstCase.ru].box === 2 && near(stats[firstCase.ru].due - Date.now(), BOX_INTERVALS[2]),
+  JSON.stringify(stats[firstCase.ru]));
 
 console.log('---');
 console.log('PASS: ' + pass + '  FAIL: ' + fail);

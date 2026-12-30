@@ -160,6 +160,8 @@ button.big { font-size: var(--text-2xl); font-weight: 800; padding: 20px 34px; b
 button.big:active { box-shadow: 0 2px 0 var(--green-deep-dark); }
 button.big.alt { background: var(--blue-deep); box-shadow: 0 5px 0 var(--blue-deep-dark); }
 button.big.alt:active { box-shadow: 0 2px 0 var(--blue-deep-dark); }
+button.big.alt2 { background: var(--red-dark); box-shadow: 0 5px 0 var(--red-deep-dark); }
+button.big.alt2:active { box-shadow: 0 2px 0 var(--red-deep-dark); }
 
 button.small { font-size: var(--text-base); padding: 10px 16px; background: var(--soft); box-shadow: 0 3px 0 var(--soft-dark); }
 button.small.holding { background: #F5C453; }
@@ -214,6 +216,23 @@ button.recording:active { box-shadow: 0 2px 0 var(--red-deep-dark); }
 .chip.mini { font-size: var(--text-md); padding: 6px 10px; border-width: 2px; box-shadow: 0 2px 0 #D9B96A; border-radius: 8px; animation: none; }
 .chip.mini.set { background: var(--amber); border-color: var(--amber-dark); }
 
+/* ---------- case game: sentence frame with a blank + word-form choices ---------- */
+#case-emoji { font-size: 54px; animation: emojiIn 0.4s ease; }
+#case-frame { font-size: var(--text-3xl); font-weight: 800; line-height: 1.5; margin-top: 10px; }
+#case-frame .blank {
+  display: inline-block; min-width: 2.4em; margin: 0 6px;
+  border-bottom: 4px solid var(--amber-dark); color: var(--ink-soft);
+}
+#case-frame .blank.filled {
+  min-width: 0; /* hug the answered word rather than keeping the empty-slot width */
+  color: var(--green-deep); border-bottom-color: var(--green-deep);
+  animation: correctPop 0.5s ease;
+}
+#case-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 4px 0; }
+.case-option { font-size: var(--text-2xl); transition: transform 0.05s, filter 0.15s, opacity 0.25s ease; }
+/* once answered, the correct form stands out and the rejected ones quiet down */
+#case-options.answered .case-option:not(.correct) { opacity: 0.5; }
+
 /* ---------- parent screen: left-aligned reading column for adults ---------- */
 #screen-parent { text-align: left; }
 #screen-parent h2 { font-size: var(--text-xl); font-weight: 800; margin: 0 0 4px; }
@@ -223,31 +242,15 @@ button.recording:active { box-shadow: 0 2px 0 var(--red-deep-dark); }
 #stats-summary .st-mastered { background: #E3EFC8; }
 #stats-summary .st-progress { background: #FFE9B0; }
 #stats-summary .st-fresh { background: #DCEEFB; }
-#word-form { display: flex; flex-direction: column; gap: 10px; max-width: 380px; margin: 16px 0; }
-#word-form input, .bulk textarea, select {
-  font-family: inherit; font-size: var(--text-md); font-weight: 500; padding: 12px 14px;
-  border: 2px solid var(--card-border); border-radius: var(--r-input); background: var(--card); color: var(--ink);
-}
-#word-form input::placeholder, .bulk textarea::placeholder { color: var(--ink-soft); opacity: 0.85; }
-#word-form input:focus-visible, .bulk textarea:focus-visible, select:focus-visible { border-color: var(--blue-deep); }
-#word-form button { background: var(--green-deep); color: #FFFFFF; box-shadow: 0 4px 0 var(--green-deep-dark); align-self: flex-start; }
-#word-form button:active { box-shadow: 0 2px 0 var(--green-deep-dark); }
 #word-list { list-style: none; padding: 0; max-width: 420px; margin: 0; text-align: left; }
 #word-list li {
   display: block; background: var(--card); border: 2px solid #F0E2C8; border-radius: var(--r-chip);
   padding: 10px 14px; margin: 8px 0; font-size: var(--text-md);
 }
 .word-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-#word-list .delete { background: #F3D9D4; color: var(--ink); box-shadow: 0 3px 0 #D9B3AB; font-size: var(--text-sm); padding: 6px 12px; margin: 0; border-radius: 8px; }
 .dots { letter-spacing: 2px; color: var(--ink-soft); font-size: 15px; margin-left: 8px; white-space: nowrap; }
 .dots.mastered { color: var(--green-deep); }
 .cat-icon { margin-right: 4px; }
-.bulk { max-width: 420px; margin: 14px 0; display: flex; flex-direction: column; gap: 8px; }
-.bulk textarea { resize: vertical; }
-.bulk-row { display: flex; gap: 8px; justify-content: flex-start; align-items: center; flex-wrap: wrap; }
-.bulk-row button { margin: 0; }
-select { padding: 8px 10px; }
 
 /* ---------- accessibility ---------- */
 @media (prefers-reduced-motion: reduce) {

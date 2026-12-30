@@ -56,6 +56,10 @@
       <text x="11" y="20" text-anchor="middle" font-size="18" font-weight="900" fill="currentColor">а</text>
       <path d="M12.5 8 17 2.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
     </symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 4h18v11h-9l-5 5v-5H3z"/>
+      <path d="M7 9.5h3.5M13 9.5H17"/>
+    </g></symbol>
   </svg>
 
   <div id="confetti-layer" aria-hidden="true"></div>
@@ -113,6 +117,7 @@
         <div class="game-menu">
           <button id="btn-play" class="big"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Слушай и повторяй</button>
           <button id="btn-stress" class="big alt"><svg class="icon" aria-hidden="true"><use href="#i-stress"/></svg>Где ударение?</button>
+          <button id="btn-case" class="big alt2"><svg class="icon" aria-hidden="true"><use href="#i-case"/></svg>Выбери слово</button>
         </div>
         <div>
           <button id="btn-parent" class="small">Для родителей<small>удерживай 1,5 сек</small></button>
@@ -162,29 +167,29 @@
         <button class="back" data-back><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Назад</button>
       </section>
 
+      <section id="screen-case" class="screen">
+        <div id="case-card" class="card">
+          <div id="case-emoji">🍚</div>
+          <div id="case-frame"></div>
+        </div>
+        <div id="case-options"></div>
+        <div class="buttons">
+          <button id="btn-case-listen"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Слушай</button>
+          <button id="btn-case-next" style="display:none"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>Ещё</button>
+        </div>
+        <button class="back" data-back><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Назад</button>
+      </section>
+
       <section id="screen-parent" class="screen">
         <h2>Для родителей</h2>
         <div id="stats-summary"></div>
-        <p class="note">Слова и звёзды хранятся только в этом браузере на этом устройстве — ничего не отправляется в интернет.</p>
-        <form id="word-form">
-          <input id="input-ru" placeholder="Слово по-русски, напр. рыба" required>
-          <input id="input-emoji" placeholder="Эмодзи, напр. 🐟">
-          <select id="input-cat"></select>
-          <button type="submit">Добавить</button>
-        </form>
-        <div class="bulk">
-          <textarea id="bulk-input" rows="4" placeholder="Список слов, каждое с новой строки:&#10;кошка&#10;собака&#10;молоко"></textarea>
-          <div class="bulk-row">
-            <select id="bulk-cat"></select>
-            <button id="bulk-add">Добавить список</button>
-          </div>
-        </div>
-        <p class="note">Нажми на слог, чтобы отметить ударение (жёлтый = ударный). Слова без ударения не попадают в игру «Где ударение?». Список ниже отсортирован по сложности: самые трудные слова сверху (● = коробка повторений).</p>
+        <p class="note">Звёзды и прогресс хранятся только в этом браузере на этом устройстве — ничего не отправляется в интернет.</p>
+        <p class="note">Список ниже отсортирован по сложности: самые трудные слова сверху (● = коробка повторений).</p>
         <ul id="word-list"></ul>
         <button class="back" data-back><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Назад</button>
       </section>
     </main>
   </div>
-  <script src="app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

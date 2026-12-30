@@ -46,6 +46,8 @@ claims of equivalent effectiveness.
 - **Listen and repeat:** model audio, local recording, and playback comparison.
 - **Stress: listen:** audio followed by stressed-syllable selection.
 - **Stress: read:** visible stress marks, reading, recording, and comparison.
+- **Choose the word:** short sentence frames with a blank; the child selects
+  the word form that fits and gets immediate automatic feedback.
 - **Word management and progress:** categories, custom words, difficulty-based
   review, and a Leitner-style schedule with intervals of now, +1 day, +3 days,
   +7 days, and +30 days.

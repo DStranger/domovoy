@@ -234,44 +234,5 @@ word            kind     app  expected  status                  marked / evidenc
   other readings: nouns:работа:sg_nom рабо'та
 город           default  0    0         source-headword         го́род nouns:город:accented го'род
   other readings: nouns:город:sg_nom го'род; nouns:город:sg_acc го'род
-девочка         extra    0    0         source-headword         де́вочка nouns:девочка:accented де'вочка
-  other readings: nouns:девочка:sg_nom де'вочка
-мальчик         extra    0    0         source-headword         ма́льчик nouns:мальчик:accented ма'льчик
-  other readings: nouns:мальчик:sg_nom ма'льчик
-столы           extra    1    1         source-other-lemma      столы́ nouns:стол:pl_nom столы'; nouns:стол:pl_acc столы'
-города          extra    2    2         curated                 города́ nouns:город:pl_nom города'
-  other readings: nouns:город:sg_gen го'рода; nouns:город:pl_acc города'
-  note: Reviewed interpretation: nominative plural города́ (not genitive singular го́рода).
-руки            extra    0    0         curated                 ру́ки nouns:рука:pl_nom ру'ки
-  other readings: nouns:рука:sg_gen руки'; nouns:рука:pl_acc ру'ки
-  note: Reviewed interpretation: nominative plural ру́ки (not genitive singular руки́).
-воды            extra    0    0         curated                 во́ды nouns:вода:pl_nom во'ды
-  other readings: nouns:вода:sg_gen воды'; nouns:вода:pl_acc во'ды; nouns:вод:pl_nom во'ды
-  note: Reviewed interpretation: nominative plural во́ды (not genitive singular воды́).
-земли           extra    0    0         curated                 зе́мли nouns:земля:pl_nom зе'мли
-  other readings: nouns:земля:sg_gen земли'; nouns:земля:pl_acc зе'мли
-  note: Reviewed interpretation: nominative plural зе́мли (not genitive singular земли́).
-зимы            extra    0    0         curated                 зи́мы nouns:зима:pl_nom зи'мы
-  other readings: nouns:зима:sg_gen зимы'; nouns:зима:pl_acc зи'мы
-  note: Reviewed interpretation: nominative plural зи́мы (not genitive singular зимы́).
-земля           extra    1    1         source-headword         земля́ nouns:земля:accented земля'
-  other readings: nouns:земля:sg_nom земля'
-гусь            extra    0    0         source-own-paradigm     гу́сь nouns:гусь:sg_nom гу'сь
-конь            extra    0    0         source-own-paradigm     ко́нь nouns:конь:sg_nom ко'нь
-котёнок         extra    1    1         source-headword         котё́нок nouns:котёнок:accented котёнок
-  other readings: nouns:котёнок:sg_nom котёнок
-щенок           extra    1    1         source-headword         щено́к nouns:щенок:accented щено'к
-  other readings: nouns:щенок:sg_nom щено'к
-внук            extra    0    0         source-own-paradigm     вну́к nouns:внук:sg_nom вну'к
-внучка          extra    0    0         source-headword         вну́чка nouns:внучка:accented вну'чка
-  other readings: nouns:внучек:sg_gen вну'чка; nouns:внучек:sg_acc вну'чка; nouns:внучок:sg_gen внучка'
-тётя            extra    0    0         source-headword         тё́тя nouns:тётя:accented тётя
-  other readings: nouns:тётя:sg_nom тётя
-дядя            extra    0    0         source-headword         дя́дя nouns:дядя:accented дя'дя
-  other readings: nouns:дядя:sg_nom дя'дя
-друг            extra    0    0         inferred-monosyllable   дру́г
-  note: Only one vowel; no external stress mark is needed.
-подруга         extra    1    1         source-headword         подру́га nouns:подруга:accented подру'га
-  other readings: nouns:подруга:sg_nom подру'га
 
 Unresolved words: none

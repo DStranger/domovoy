@@ -1,8 +1,8 @@
 # Домовой (Domovoy)
 
 A static Russian-language practice app with a Russian-language interface. It
-uses vanilla HTML/CSS/JS/SVG, self-hosted fonts, and browser local storage.
-There is no build step, account, backend, or runtime CDN.
+uses vanilla HTML/CSS/JS (native ES modules), SVG, self-hosted fonts, and
+browser local storage. There is no build step, account, backend, or runtime CDN.
 
 ## Modes
 
@@ -11,9 +11,12 @@ There is no build step, account, backend, or runtime CDN.
 - **Stress: listen** — hear a word and select the stressed syllable.
 - **Stress: read** — read a stress-marked word, record it, and compare it with
   the model voice.
-- **Word management and progress** — add or remove words, assign categories and
-  emoji, edit stress, filter practice lists, and review spaced-repetition
-  progress and difficult-word retries.
+- **Choose the word** — read a short sentence with a blank and pick the word
+  form that fits; answers are checked automatically, with the same stars and
+  spaced-repetition progress.
+- **Progress overview** (parent-gated) — review spaced-repetition progress:
+  mastered / in-progress / new counts and per-word repetition boxes, sorted so
+  the hardest words come first. Practice lists can be filtered by category.
 
 ## Run locally
 
@@ -25,6 +28,18 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open http://localhost:8000/. Microphone recording requires localhost or HTTPS.
 Speech synthesis depends on the browser and installed system voices.
+The app uses ES modules, so serve it over HTTP as above — opening
+`index.html` directly from `file://` will not work.
+
+## Project layout
+
+- `index.html`, `styles.css`, `fonts.css` — markup, styles, self-hosted fonts.
+- `js/words.js` — the built-in word list (128 words, with stress positions) and its categories.
+- `js/cases.js` — the «Выбери слово» case-game sentences and answer checking.
+- `js/syllables.js` — syllable splitter and stress-mark rendering.
+- `js/storage.js` — localStorage persistence (progress, stars, sound setting).
+- `js/app.js` — game screens and wiring; the module entry point.
+- `tests/` — Node tests, stress-data validation tooling, and golden files.
 
 ## Publish to GitHub Pages
 
@@ -39,21 +54,22 @@ each browser and device.
 ## Checks
 
 ```bash
-node --check app.js
+for f in js/*.js tests/*.js; do node --check "$f" || exit 1; done
 node tests/logic.test.js
 python3 tests/stress_tools.py check
 python3 -m py_compile tests/stress_tools.py
-node --check tests/dump-stress-data.js
 ```
 
-The tests cover word data, stress rendering, syllable splitting, migration,
-category filtering, and spaced-repetition selection. See
+The tests cover word data, stress rendering, syllable splitting, category
+filtering, spaced-repetition selection, and the sentence-game content and
+answer checking. See
 [tests/STRESS-SOURCES.md](tests/STRESS-SOURCES.md) for stress-data provenance,
 license attribution, and regeneration instructions.
 
 ## Data and credits
 
-Words, stars, and progress remain in the current browser's local storage.
-Recordings stay on the device and are not uploaded. Nunito is distributed under
+Stars, progress, and the sound setting remain in the current browser's local
+storage; the word list is built in. Recordings stay on the device and are not
+uploaded. Nunito is distributed under
 the SIL Open Font License 1.1. Stress-data attribution and CC BY-SA 4.0 details are in
 [tests/STRESS-SOURCES.md](tests/STRESS-SOURCES.md).
