@@ -5,10 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Домовой — русские игры</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
+  <!-- icon sprite: hand-drawn stroke style matching the domovoy -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="2" width="6" height="12" rx="3"/>
+      <path d="M5 10v1a7 7 0 0 0 14 0v-1"/>
+      <path d="M12 18v4M8 22h8"/>
+    </g></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H3v6h3l5 4z"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+      <path d="M18 6a9 9 0 0 1 0 12"/>
+    </g></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H3v6h3l5 4z"/>
+      <path d="M16 9l5 6M21 9l-5 6"/>
+    </g></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h13M14 4l3 3-3 3"/>
+      <path d="M20 17H7M10 14l-3 3 3 3"/>
+    </g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12.5l5 5L20 6.5"/>
+    </g></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/>
+      <path d="M3 3v5h5"/>
+    </g></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12h15M13 6l6 6-6 6"/>
+    </g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 12H5M11 6l-6 6 6 6"/>
+    </g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.9l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/>
+    </symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24">
+      <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-stress" viewBox="0 0 24 24">
+      <text x="11" y="20" text-anchor="middle" font-size="18" font-weight="900" fill="currentColor">а</text>
+      <path d="M12.5 8 17 2.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
   <div id="confetti-layer" aria-hidden="true"></div>
 
   <div id="app">
@@ -53,8 +102,8 @@
         <div id="bubble" class="bubble">Привет!</div>
       </div>
       <div class="header-right">
-        <div id="stars" title="Звёзды">⭐ <span id="starCount">0</span></div>
-        <button id="btn-sound" class="icon-btn" title="Звук">🔊</button>
+        <div id="stars" title="Звёзды"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span id="starCount">0</span></div>
+        <button id="btn-sound" class="icon-btn" title="Звук" aria-label="Звук"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
       </div>
     </header>
 
@@ -62,8 +111,8 @@
       <section id="screen-home" class="screen active">
         <p class="lead">Помоги мне говорить по-русски!</p>
         <div class="game-menu">
-          <button id="btn-play" class="big game-btn">🎤 Слушай и повторяй</button>
-          <button id="btn-stress" class="big alt game-btn">💥 Где ударение?</button>
+          <button id="btn-play" class="big"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Слушай и повторяй</button>
+          <button id="btn-stress" class="big alt"><svg class="icon" aria-hidden="true"><use href="#i-stress"/></svg>Где ударение?</button>
         </div>
         <div>
           <button id="btn-parent" class="small">Для родителей<small>удерживай 1,5 сек</small></button>
@@ -77,40 +126,40 @@
           <div id="word-ru">рыба</div>
         </div>
         <div class="buttons">
-          <button id="btn-listen">🔊 Слушай</button>
-          <button id="btn-record">🎤 Запиши</button>
-          <button id="btn-compare">🔁 Сравни</button>
-          <button id="btn-ok" class="judge-ok">✅ Получилось</button>
-          <button id="btn-hard" class="judge-hard">🔁 Сложно</button>
-          <button id="btn-next">➡️ Ещё</button>
+          <button id="btn-listen"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Слушай</button>
+          <button id="btn-record"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Запиши</button>
+          <button id="btn-compare"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>Сравни</button>
+          <button id="btn-ok" class="judge-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Получилось</button>
+          <button id="btn-hard" class="judge-hard"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Сложно</button>
+          <button id="btn-next"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>Ещё слово</button>
         </div>
-        <button class="back" data-back>← Назад</button>
+        <button class="back" data-back><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Назад</button>
       </section>
 
       <section id="screen-stress" class="screen">
         <div class="cat-chips" id="cat-chips-stress"></div>
         <div class="tabs">
-          <button id="tab-listen" class="tab active">👂 Слушай</button>
-          <button id="tab-read" class="tab">📖 Читай</button>
+          <button id="tab-listen" class="tab active"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Слушай</button>
+          <button id="tab-read" class="tab"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Читай</button>
         </div>
         <div id="stress-card" class="card">
           <div id="stress-emoji">🐟</div>
           <div id="stress-chips"></div>
         </div>
         <div class="buttons" id="stress-listen-tools">
-          <button id="btn-stress-replay">🔊 Ещё раз</button>
+          <button id="btn-stress-replay"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Ещё раз</button>
         </div>
         <div class="buttons" id="stress-read-tools" style="display:none">
-          <button id="btn-stress-listen">🔊 Слушай</button>
-          <button id="btn-stress-record">🎤 Запиши</button>
-          <button id="btn-stress-compare">🔁 Сравни</button>
-          <button id="btn-stress-ok" class="judge-ok">✅ Получилось</button>
-          <button id="btn-stress-hard" class="judge-hard">🔁 Сложно</button>
+          <button id="btn-stress-listen"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Слушай</button>
+          <button id="btn-stress-record"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Запиши</button>
+          <button id="btn-stress-compare"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>Сравни</button>
+          <button id="btn-stress-ok" class="judge-ok"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Получилось</button>
+          <button id="btn-stress-hard" class="judge-hard"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg>Сложно</button>
         </div>
         <div class="buttons">
-          <button id="btn-stress-next">➡️ Ещё слово</button>
+          <button id="btn-stress-next"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>Ещё слово</button>
         </div>
-        <button class="back" data-back>← Назад</button>
+        <button class="back" data-back><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Назад</button>
       </section>
 
       <section id="screen-parent" class="screen">
@@ -132,7 +181,7 @@
         </div>
         <p class="note">Нажми на слог, чтобы отметить ударение (жёлтый = ударный). Слова без ударения не попадают в игру «Где ударение?». Список ниже отсортирован по сложности: самые трудные слова сверху (● = коробка повторений).</p>
         <ul id="word-list"></ul>
-        <button class="back" data-back>← Назад</button>
+        <button class="back" data-back><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Назад</button>
       </section>
     </main>
   </div>

@@ -196,8 +196,38 @@ due words first, lowest box first — difficult words automatically return more
 often, across days. Evidence: distributed practice with growing intervals
 beats massed practice (Cepeda et al. 2006, section 3).
 
-Also in v3: ~125 categorized words (семья, животные, еда, дом, природа,
-игрушки, действия, другое) with stress + emoji, bulk add, category filters,
-parent overview sorted by difficulty (box dots + summary counts). All progress
-data (stars, boxes, seen/ok/fail) stays in localStorage on the device.
-Spoken "Молодец!" praise removed per parent request — sound/confetti only.
+Also in v3: 128 categorized default words (семья, животные, еда, дом, природа,
+игрушки, действия, другое) with stress + emoji, plus 19 extra known words for
+bulk-add auto-fill, category filters, and a parent overview sorted by
+difficulty (box dots + summary counts). All progress data (stars, boxes,
+seen/ok/fail) stays in localStorage on the device. Spoken "Молодец!" praise
+removed per parent request — sound/confetti only.
+
+## 12. Dictionary-backed stress validation (current checkpoint)
+
+The hand-entered stress values are now checked against pinned OpenRussian CSV
+tables (Badestrand `russian-dictionary`, commit
+`50e210c4803237779cb562bc1abcea529066031c`, CC BY-SA 4.0). The matcher prefers
+exact marked headwords, then the word's own paradigm, then exact inflected
+forms from other lemmas only when necessary; one-vowel words can be inferred.
+It does not treat the derived `stress-db.json` cross-check as an independent
+authority. OpenCorpora's inspected XML export did not contain usable stress
+marks and is not used.
+
+All 147 current entries (128 defaults + 19 extras) have reviewed golden values
+and rendered marks. The validation corrected `зеркало` → `зе́ркало`, `луна` →
+`луна́`, `трава` → `трава́`, and `читать` → `чита́ть`; `петух` → `пету́х` was
+fixed in the previous commit. Six homograph/inflection choices are explicit
+parent-approved overrides: `писать`, `города`, `руки`, `воды`, `земли`, and
+`зимы`. Dictionary evidence remains subject to parent review, especially for
+custom words and inflected forms.
+
+The offline commands are `python3 tests/stress_tools.py check` and
+`node tests/logic.test.js`. The latter checks exact golden coverage, rendered
+marks, the vowel-ordinal/chip-index invariant, a deliberate wrong-`трава`
+negative control, and the real `loadWords()` migration with mocked storage.
+The migration is versioned and requires spelling + emoji to match a built-in
+record; emoji-less or different-emoji custom records are not guessed at, and a
+failed word-list write leaves the version unset for retry. Full provenance,
+hashes, regeneration steps, and license attribution are in
+`tests/STRESS-SOURCES.md`.

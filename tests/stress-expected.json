@@ -1,0 +1,3417 @@
+{
+  "meta": {
+    "convention": "stress is the zero-based ordinal of the stressed vowel; ё is inherently stressed",
+    "evidence": "exact headword or inflected form in pinned OpenRussian CSV tables",
+    "license": "CC BY-SA 4.0",
+    "overrides": "tests/stress-overrides.json",
+    "source": "OpenRussian / Badestrand russian-dictionary",
+    "source_commit": "50e210c4803237779cb562bc1abcea529066031c",
+    "source_url": "https://github.com/Badestrand/russian-dictionary"
+  },
+  "words": {
+    "апельсин": {
+      "alternatives": [
+        {
+          "form": "апельси'н",
+          "gloss": "orange, orange-tree",
+          "source": "nouns:апельсин:sg_nom",
+          "stress": 2
+        },
+        {
+          "form": "апельси'н",
+          "gloss": "orange, orange-tree",
+          "source": "nouns:апельсин:sg_acc",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "апельси'н",
+          "gloss": "orange, orange-tree",
+          "source": "nouns:апельсин:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "апельси́н",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "арбуз": {
+      "alternatives": [
+        {
+          "form": "арбу'з",
+          "gloss": "water-melon",
+          "source": "nouns:арбуз:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "арбу'з",
+          "gloss": "water-melon",
+          "source": "nouns:арбуз:sg_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "арбу'з",
+          "gloss": "water-melon",
+          "source": "nouns:арбуз:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "арбу́з",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "бабушка": {
+      "alternatives": [
+        {
+          "form": "ба'бушка",
+          "gloss": "grandmother, grandmamma, grandma, granny",
+          "source": "nouns:бабушка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ба'бушка",
+          "gloss": "grandmother, grandmamma, grandma, granny",
+          "source": "nouns:бабушка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ба́бушка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "банан": {
+      "alternatives": [
+        {
+          "form": "бана'н",
+          "gloss": "banana",
+          "source": "nouns:банан:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "бана'н",
+          "gloss": "banana",
+          "source": "nouns:банан:sg_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "бана'н",
+          "gloss": "banana",
+          "source": "nouns:банан:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "бана́н",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "бегать": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "бе'гать",
+          "gloss": "run, run about, be shifty, rove",
+          "source": "verbs:бегать:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "бе́гать",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "белка": {
+      "alternatives": [
+        {
+          "form": "белка'",
+          "gloss": "white, egg-white, albumen, protein",
+          "source": "nouns:белок:sg_gen",
+          "stress": 1
+        },
+        {
+          "form": "бе'лка",
+          "gloss": "squirrel",
+          "source": "nouns:белка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "бе'лка",
+          "gloss": "squirrel",
+          "source": "nouns:белка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "бе́лка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "блины": {
+      "alternatives": [],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "блины'",
+          "gloss": "pancake",
+          "source": "nouns:блин:pl_nom",
+          "stress": 1
+        },
+        {
+          "form": "блины'",
+          "gloss": "pancake",
+          "source": "nouns:блин:pl_acc",
+          "stress": 1
+        }
+      ],
+      "marked": "блины́",
+      "note": "",
+      "status": "source-other-lemma",
+      "stress": 1
+    },
+    "брат": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "бра́т",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "велосипед": {
+      "alternatives": [
+        {
+          "form": "велосипе'д",
+          "gloss": "bicycle, cycle, bike, tricycle",
+          "source": "nouns:велосипед:sg_nom",
+          "stress": 3
+        },
+        {
+          "form": "велосипе'д",
+          "gloss": "bicycle, cycle, bike, tricycle",
+          "source": "nouns:велосипед:sg_acc",
+          "stress": 3
+        }
+      ],
+      "app_stress_at_build": 3,
+      "evidence": [
+        {
+          "form": "велосипе'д",
+          "gloss": "bicycle, cycle, bike, tricycle",
+          "source": "nouns:велосипед:accented",
+          "stress": 3
+        }
+      ],
+      "marked": "велосипе́д",
+      "note": "",
+      "status": "source-headword",
+      "stress": 3
+    },
+    "ветер": {
+      "alternatives": [
+        {
+          "form": "ве'тер",
+          "gloss": "wind, breeze",
+          "source": "nouns:ветер:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "ве'тер",
+          "gloss": "wind, breeze",
+          "source": "nouns:ветер:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ве'тер",
+          "gloss": "wind, breeze",
+          "source": "nouns:ветер:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ве́тер",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "вилка": {
+      "alternatives": [
+        {
+          "form": "вилка'",
+          "gloss": "head of cabbage",
+          "source": "nouns:вилок:sg_gen",
+          "stress": 1
+        },
+        {
+          "form": "ви'лка",
+          "gloss": "fork, bracket",
+          "source": "nouns:вилка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ви'лка",
+          "gloss": "fork, bracket",
+          "source": "nouns:вилка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ви́лка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "виноград": {
+      "alternatives": [
+        {
+          "form": "виногра'д",
+          "gloss": "grapes, vine",
+          "source": "nouns:виноград:sg_nom",
+          "stress": 2
+        },
+        {
+          "form": "виногра'д",
+          "gloss": "grapes, vine",
+          "source": "nouns:виноград:sg_acc",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "виногра'д",
+          "gloss": "grapes, vine",
+          "source": "nouns:виноград:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "виногра́д",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "вишня": {
+      "alternatives": [
+        {
+          "form": "ви'шня",
+          "gloss": "cherries, cherry",
+          "source": "nouns:вишня:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ви'шня",
+          "gloss": "cherries, cherry",
+          "source": "nouns:вишня:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ви́шня",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "внук": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "вну'к",
+          "gloss": "grandson, grandchild; descendant",
+          "source": "nouns:внук:sg_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "вну́к",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "внучка": {
+      "alternatives": [
+        {
+          "form": "вну'чка",
+          "gloss": "",
+          "source": "nouns:внучек:sg_gen",
+          "stress": 0
+        },
+        {
+          "form": "вну'чка",
+          "gloss": "",
+          "source": "nouns:внучек:sg_acc",
+          "stress": 0
+        },
+        {
+          "form": "внучка'",
+          "gloss": "",
+          "source": "nouns:внучок:sg_gen",
+          "stress": 1
+        },
+        {
+          "form": "вну'чка",
+          "gloss": "granddaughter, grandchild",
+          "source": "nouns:внучка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "вну'чка",
+          "gloss": "granddaughter, grandchild",
+          "source": "nouns:внучка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "вну́чка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "воды": {
+      "alternatives": [
+        {
+          "form": "воды'",
+          "gloss": "water",
+          "source": "nouns:вода:sg_gen",
+          "stress": 1
+        },
+        {
+          "form": "во'ды",
+          "gloss": "water",
+          "source": "nouns:вода:pl_acc",
+          "stress": 0
+        },
+        {
+          "form": "во'ды",
+          "gloss": "waters, medicinal waters, watering-place, spa",
+          "source": "nouns:вод:pl_nom",
+          "stress": 0
+        },
+        {
+          "form": "во'ды",
+          "gloss": "waters, medicinal waters, watering-place, spa",
+          "source": "nouns:вод:pl_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "во'ды",
+          "gloss": "water",
+          "source": "nouns:вода:pl_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "во́ды",
+      "note": "Parent confirmed nominative plural: во́ды (not genitive singular воды́).",
+      "status": "curated",
+      "stress": 0
+    },
+    "волк": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "во'лк",
+          "gloss": "wolf",
+          "source": "nouns:волк:sg_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "во́лк",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "говорить": {
+      "alternatives": [],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "говори'ть",
+          "gloss": "speak, talk gapirish",
+          "source": "verbs:говорить:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "говори́ть",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "гора": {
+      "alternatives": [
+        {
+          "form": "гора'",
+          "gloss": "mountain, hill",
+          "source": "nouns:гора:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "гора'",
+          "gloss": "mountain, hill",
+          "source": "nouns:гора:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "гора́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "город": {
+      "alternatives": [
+        {
+          "form": "го'род",
+          "gloss": "town",
+          "source": "nouns:город:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "го'род",
+          "gloss": "town",
+          "source": "nouns:город:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "го'род",
+          "gloss": "town",
+          "source": "nouns:город:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "го́род",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "города": {
+      "alternatives": [
+        {
+          "form": "го'рода",
+          "gloss": "town",
+          "source": "nouns:город:sg_gen",
+          "stress": 0
+        },
+        {
+          "form": "города'",
+          "gloss": "town",
+          "source": "nouns:город:pl_acc",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "города'",
+          "gloss": "town",
+          "source": "nouns:город:pl_nom",
+          "stress": 2
+        }
+      ],
+      "marked": "города́",
+      "note": "Parent confirmed nominative plural: города́ (not genitive singular го́рода).",
+      "status": "curated",
+      "stress": 2
+    },
+    "гусь": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "гу'сь",
+          "gloss": "goose",
+          "source": "nouns:гусь:sg_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "гу́сь",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "дверь": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "две́рь",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "девочка": {
+      "alternatives": [
+        {
+          "form": "де'вочка",
+          "gloss": "girl, little girl, girlie",
+          "source": "nouns:девочка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "де'вочка",
+          "gloss": "girl, little girl, girlie",
+          "source": "nouns:девочка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "де́вочка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "дедушка": {
+      "alternatives": [
+        {
+          "form": "де'душка",
+          "gloss": "grandfather, grandad, grand-dad, grandpa, old man",
+          "source": "nouns:дедушка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "де'душка",
+          "gloss": "grandfather, grandad, grand-dad, grandpa, old man",
+          "source": "nouns:дедушка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "де́душка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "дерево": {
+      "alternatives": [
+        {
+          "form": "де'рево",
+          "gloss": "tree, wood",
+          "source": "nouns:дерево:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "де'рево",
+          "gloss": "tree, wood",
+          "source": "nouns:дерево:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "де'рево",
+          "gloss": "tree, wood",
+          "source": "nouns:дерево:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "де́рево",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "дождь": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "до'ждь",
+          "gloss": "rain",
+          "source": "nouns:дождь:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "до'ждь",
+          "gloss": "rain",
+          "source": "nouns:дождь:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "до́ждь",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "дом": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "до'м",
+          "gloss": "house, home, house-hold",
+          "source": "nouns:дом:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "до'м",
+          "gloss": "house, home, house-hold",
+          "source": "nouns:дом:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "до́м",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "дочь": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "до'чь",
+          "gloss": "daughter",
+          "source": "nouns:дочь:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "до'чь",
+          "gloss": "daughter",
+          "source": "nouns:дочь:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "до́чь",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "друг": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "дру́г",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "дыня": {
+      "alternatives": [
+        {
+          "form": "ды'ня",
+          "gloss": "melon, musk-melon",
+          "source": "nouns:дыня:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ды'ня",
+          "gloss": "melon, musk-melon",
+          "source": "nouns:дыня:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ды́ня",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "дядя": {
+      "alternatives": [
+        {
+          "form": "дя'дя",
+          "gloss": "uncle, Mister, man, fellow",
+          "source": "nouns:дядя:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "дя'дя",
+          "gloss": "uncle, Mister, man, fellow",
+          "source": "nouns:дядя:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "дя́дя",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "заяц": {
+      "alternatives": [
+        {
+          "form": "за'яц",
+          "gloss": "hare, hare fur, stowaway, gate-crasher",
+          "source": "nouns:заяц:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "за'яц",
+          "gloss": "hare, hare fur, stowaway, gate-crasher",
+          "source": "nouns:заяц:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "за́яц",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "звезда": {
+      "alternatives": [
+        {
+          "form": "звезда'",
+          "gloss": "star; famous person; name of service module on the International Space Station",
+          "source": "nouns:звезда:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "звезда'",
+          "gloss": "star; famous person; name of service module on the International Space Station",
+          "source": "nouns:звезда:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "звезда́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "земли": {
+      "alternatives": [
+        {
+          "form": "земли'",
+          "gloss": "earth, ground, the Earth, land, soil",
+          "source": "nouns:земля:sg_gen",
+          "stress": 1
+        },
+        {
+          "form": "зе'мли",
+          "gloss": "earth, ground, the Earth, land, soil",
+          "source": "nouns:земля:pl_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "зе'мли",
+          "gloss": "earth, ground, the Earth, land, soil",
+          "source": "nouns:земля:pl_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "зе́мли",
+      "note": "Parent confirmed nominative plural: зе́мли (not genitive singular земли́).",
+      "status": "curated",
+      "stress": 0
+    },
+    "земля": {
+      "alternatives": [
+        {
+          "form": "земля'",
+          "gloss": "earth, ground, the Earth, land, soil",
+          "source": "nouns:земля:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "земля'",
+          "gloss": "earth, ground, the Earth, land, soil",
+          "source": "nouns:земля:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "земля́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "зеркало": {
+      "alternatives": [
+        {
+          "form": "зе'ркало",
+          "gloss": "looking-glass, glass, mirror, speculum",
+          "source": "nouns:зеркало:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "зе'ркало",
+          "gloss": "looking-glass, glass, mirror, speculum",
+          "source": "nouns:зеркало:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "зе'ркало",
+          "gloss": "looking-glass, glass, mirror, speculum",
+          "source": "nouns:зеркало:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "зе́ркало",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "зимы": {
+      "alternatives": [
+        {
+          "form": "зимы'",
+          "gloss": "winter",
+          "source": "nouns:зима:sg_gen",
+          "stress": 1
+        },
+        {
+          "form": "зи'мы",
+          "gloss": "winter",
+          "source": "nouns:зима:pl_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "зи'мы",
+          "gloss": "winter",
+          "source": "nouns:зима:pl_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "зи́мы",
+      "note": "Parent confirmed nominative plural: зи́мы (not genitive singular зимы́).",
+      "status": "curated",
+      "stress": 0
+    },
+    "играть": {
+      "alternatives": [],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "игра'ть",
+          "gloss": "play, act, perform, sparkle, toy, trifle",
+          "source": "verbs:играть:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "игра́ть",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "капуста": {
+      "alternatives": [
+        {
+          "form": "капу'ста",
+          "gloss": "cabbage",
+          "source": "nouns:капуста:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "капу'ста",
+          "gloss": "cabbage",
+          "source": "nouns:капуста:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "капу́ста",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "карандаш": {
+      "alternatives": [
+        {
+          "form": "каранда'ш",
+          "gloss": "pencil",
+          "source": "nouns:карандаш:sg_nom",
+          "stress": 2
+        },
+        {
+          "form": "каранда'ш",
+          "gloss": "pencil",
+          "source": "nouns:карандаш:sg_acc",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "каранда'ш",
+          "gloss": "pencil",
+          "source": "nouns:карандаш:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "каранда́ш",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "картина": {
+      "alternatives": [
+        {
+          "form": "карти'на",
+          "gloss": "picture, painting, canvas, scene",
+          "source": "nouns:картина:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "карти'на",
+          "gloss": "picture, painting, canvas, scene",
+          "source": "nouns:картина:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "карти́на",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "картошка": {
+      "alternatives": [
+        {
+          "form": "карто'шка",
+          "gloss": "potatoes",
+          "source": "nouns:картошка:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "карто'шка",
+          "gloss": "potatoes",
+          "source": "nouns:картошка:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "карто́шка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "кастрюля": {
+      "alternatives": [
+        {
+          "form": "кастрю'ля",
+          "gloss": "pan, stew-pan, saucepan, pot",
+          "source": "nouns:кастрюля:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "кастрю'ля",
+          "gloss": "pan, stew-pan, saucepan, pot",
+          "source": "nouns:кастрюля:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "кастрю́ля",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "каша": {
+      "alternatives": [
+        {
+          "form": "ка'ша",
+          "gloss": "kasha, porridge, jumble, mess",
+          "source": "nouns:каша:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ка'ша",
+          "gloss": "kasha, porridge, jumble, mess",
+          "source": "nouns:каша:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ка́ша",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "клубника": {
+      "alternatives": [
+        {
+          "form": "клубни'ка",
+          "gloss": "strawberries, strawberry",
+          "source": "nouns:клубника:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "клубни'ка",
+          "gloss": "strawberries, strawberry",
+          "source": "nouns:клубника:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "клубни́ка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "ключ": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "клю'ч",
+          "gloss": "key, clue, clef, source, spring",
+          "source": "nouns:ключ:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "клю'ч",
+          "gloss": "key, clue, clef, source, spring",
+          "source": "nouns:ключ:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "клю́ч",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "книга": {
+      "alternatives": [
+        {
+          "form": "кни'га",
+          "gloss": "book, volume",
+          "source": "nouns:книга:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "кни'га",
+          "gloss": "book, volume",
+          "source": "nouns:книга:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "кни́га",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "коза": {
+      "alternatives": [
+        {
+          "form": "коза'",
+          "gloss": "goat, she-goat, nanny-goat",
+          "source": "nouns:коза:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "коза'",
+          "gloss": "goat, she-goat, nanny-goat",
+          "source": "nouns:коза:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "коза́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "конфета": {
+      "alternatives": [
+        {
+          "form": "конфе'та",
+          "gloss": "sweet, bon-bon, sweetmeats, candy",
+          "source": "nouns:конфета:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "конфе'та",
+          "gloss": "sweet, bon-bon, sweetmeats, candy",
+          "source": "nouns:конфета:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "конфе́та",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "конь": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ко'нь",
+          "gloss": "horse, steed, vaulting horse; knight (chess piece)",
+          "source": "nouns:конь:sg_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "ко́нь",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "корова": {
+      "alternatives": [
+        {
+          "form": "коро'ва",
+          "gloss": "cow",
+          "source": "nouns:корова:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "коро'ва",
+          "gloss": "cow",
+          "source": "nouns:корова:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "коро́ва",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "котёнок": {
+      "alternatives": [
+        {
+          "form": "котёнок",
+          "gloss": "kitten",
+          "source": "nouns:котёнок:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "котёнок",
+          "gloss": "kitten",
+          "source": "nouns:котёнок:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "котё́нок",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "кофе": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ко'фе",
+          "gloss": "coffee",
+          "source": "nouns:кофе:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ко́фе",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "кошка": {
+      "alternatives": [
+        {
+          "form": "ко'шка",
+          "gloss": "cat, grapnel, drag, climbing-irons",
+          "source": "nouns:кошка:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "ко'шка",
+          "gloss": "cat-of-nine-tails",
+          "source": "nouns:кошки:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ко'шка",
+          "gloss": "cat, grapnel, drag, climbing-irons",
+          "source": "nouns:кошка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ко́шка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "кровать": {
+      "alternatives": [
+        {
+          "form": "крова'ть",
+          "gloss": "bed; bedstead",
+          "source": "nouns:кровать:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "крова'ть",
+          "gloss": "bed; bedstead",
+          "source": "nouns:кровать:sg_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "крова'ть",
+          "gloss": "bed; bedstead",
+          "source": "nouns:кровать:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "крова́ть",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "кубик": {
+      "alternatives": [
+        {
+          "form": "ку'бик",
+          "gloss": "block, brick, cubic centimetre",
+          "source": "nouns:кубик:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "ку'бик",
+          "gloss": "block, brick, cubic centimetre",
+          "source": "nouns:кубик:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ку'бик",
+          "gloss": "block, brick, cubic centimetre",
+          "source": "nouns:кубик:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ку́бик",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "кукла": {
+      "alternatives": [
+        {
+          "form": "ку'кла",
+          "gloss": "doll",
+          "source": "nouns:кукла:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ку'кла",
+          "gloss": "doll",
+          "source": "nouns:кукла:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ку́кла",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "курица": {
+      "alternatives": [
+        {
+          "form": "ку'рица",
+          "gloss": "hen, chicken",
+          "source": "nouns:курица:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ку'рица",
+          "gloss": "hen, chicken",
+          "source": "nouns:курица:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ку́рица",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "лампа": {
+      "alternatives": [
+        {
+          "form": "ла'мпа",
+          "gloss": "lamp, valve, tube",
+          "source": "nouns:лампа:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ла'мпа",
+          "gloss": "lamp, valve, tube",
+          "source": "nouns:лампа:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ла́мпа",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "лес": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "ле́с",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "лестница": {
+      "alternatives": [
+        {
+          "form": "ле'стница",
+          "gloss": "stairs, staircase, ladder",
+          "source": "nouns:лестница:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ле'стница",
+          "gloss": "stairs, staircase, ladder",
+          "source": "nouns:лестница:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ле́стница",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "лиса": {
+      "alternatives": [
+        {
+          "form": "лиса'",
+          "gloss": "fox, foxy fellow",
+          "source": "nouns:лиса:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "ли'са",
+          "gloss": "dog-fox",
+          "source": "nouns:лис:sg_gen",
+          "stress": 0
+        },
+        {
+          "form": "ли'са",
+          "gloss": "dog-fox",
+          "source": "nouns:лис:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "лиса'",
+          "gloss": "fox, foxy fellow",
+          "source": "nouns:лиса:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "лиса́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "лист": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ли'ст",
+          "gloss": "leaf",
+          "source": "nouns:лист:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "ли'ст",
+          "gloss": "leaf",
+          "source": "nouns:лист:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "ли́ст",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "ложка": {
+      "alternatives": [
+        {
+          "form": "ло'жка",
+          "gloss": "spoon",
+          "source": "nouns:ложка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ло'жка",
+          "gloss": "spoon",
+          "source": "nouns:ложка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ло́жка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "лошадь": {
+      "alternatives": [
+        {
+          "form": "ло'шадь",
+          "gloss": "horse",
+          "source": "nouns:лошадь:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "ло'шадь",
+          "gloss": "horse",
+          "source": "nouns:лошадь:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ло'шадь",
+          "gloss": "horse",
+          "source": "nouns:лошадь:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ло́шадь",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "лук": {
+      "alternatives": [
+        {
+          "form": "лу'к",
+          "gloss": "pommel, bend",
+          "source": "nouns:лука:pl_gen",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "лу'к",
+          "gloss": "onion, bow",
+          "source": "nouns:лук:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "лу'к",
+          "gloss": "onion, bow",
+          "source": "nouns:лук:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "лу́к",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "луна": {
+      "alternatives": [
+        {
+          "form": "луна'",
+          "gloss": "moon",
+          "source": "nouns:луна:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "луна'",
+          "gloss": "moon",
+          "source": "nouns:луна:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "луна́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "мальчик": {
+      "alternatives": [
+        {
+          "form": "ма'льчик",
+          "gloss": "boy, lad, apprentice",
+          "source": "nouns:мальчик:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ма'льчик",
+          "gloss": "boy, lad, apprentice",
+          "source": "nouns:мальчик:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ма́льчик",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "мама": {
+      "alternatives": [
+        {
+          "form": "ма'ма",
+          "gloss": "mom, mama, mommy, mummy",
+          "source": "nouns:мама:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ма'ма",
+          "gloss": "mom, mama, mommy, mummy",
+          "source": "nouns:мама:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ма́ма",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "машинка": {
+      "alternatives": [
+        {
+          "form": "маши'нка",
+          "gloss": "typewriter, sewing-machine, clipper",
+          "source": "nouns:машинка:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "маши'нка",
+          "gloss": "typewriter, sewing-machine, clipper",
+          "source": "nouns:машинка:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "маши́нка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "медведь": {
+      "alternatives": [
+        {
+          "form": "медве'дь",
+          "gloss": "bear",
+          "source": "nouns:медведь:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "медве'дь",
+          "gloss": "bear",
+          "source": "nouns:медведь:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "медве́дь",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "мишка": {
+      "alternatives": [
+        {
+          "form": "ми'шка",
+          "gloss": "bear, Teddy bear",
+          "source": "nouns:мишка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ми'шка",
+          "gloss": "bear, Teddy bear",
+          "source": "nouns:мишка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ми́шка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "молоко": {
+      "alternatives": [
+        {
+          "form": "молоко'",
+          "gloss": "milk",
+          "source": "nouns:молоко:sg_nom",
+          "stress": 2
+        },
+        {
+          "form": "молоко'",
+          "gloss": "milk",
+          "source": "nouns:молоко:sg_acc",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "молоко'",
+          "gloss": "milk",
+          "source": "nouns:молоко:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "молоко́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "море": {
+      "alternatives": [
+        {
+          "form": "мо'ре",
+          "gloss": "sea, ocean",
+          "source": "nouns:море:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "мо'ре",
+          "gloss": "sea, ocean",
+          "source": "nouns:море:sg_acc",
+          "stress": 0
+        },
+        {
+          "form": "мо'ре",
+          "gloss": "sea, ocean",
+          "source": "nouns:море:sg_prep",
+          "stress": 0
+        },
+        {
+          "form": "мо'ре",
+          "gloss": "pestilence, wholesale deaths",
+          "source": "nouns:мор:sg_prep",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "мо'ре",
+          "gloss": "sea, ocean",
+          "source": "nouns:море:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "мо́ре",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "морковь": {
+      "alternatives": [
+        {
+          "form": "морко'вь",
+          "gloss": "carrot, carrots",
+          "source": "nouns:морковь:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "морко'вь",
+          "gloss": "carrot, carrots",
+          "source": "nouns:морковь:sg_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "морко'вь",
+          "gloss": "carrot, carrots",
+          "source": "nouns:морковь:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "морко́вь",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "мороженое": {
+      "alternatives": [
+        {
+          "form": "моро'женое",
+          "gloss": "frozen, chilled",
+          "source": "adjectives:мороженый:decl_n_nom",
+          "stress": 1
+        },
+        {
+          "form": "моро'женое",
+          "gloss": "frozen, chilled",
+          "source": "adjectives:мороженый:decl_n_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "моро'женое",
+          "gloss": "ice-cream",
+          "source": "nouns:мороженое:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "моро́женое",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "мышка": {
+      "alternatives": [
+        {
+          "form": "мы'шка",
+          "gloss": "mouse",
+          "source": "nouns:мышка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "мы'шка",
+          "gloss": "mouse",
+          "source": "nouns:мышка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "мы́шка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "мясо": {
+      "alternatives": [
+        {
+          "form": "мя'со",
+          "gloss": "flesh, meat",
+          "source": "nouns:мясо:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "мя'со",
+          "gloss": "flesh, meat",
+          "source": "nouns:мясо:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "мя'со",
+          "gloss": "flesh, meat",
+          "source": "nouns:мясо:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "мя́со",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "мяч": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "мя́ч",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "небо": {
+      "alternatives": [
+        {
+          "form": "не'бо",
+          "gloss": "sky, heaven",
+          "source": "nouns:небо:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "не'бо",
+          "gloss": "sky, heaven",
+          "source": "nouns:небо:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "не'бо",
+          "gloss": "sky, heaven",
+          "source": "nouns:небо:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "не́бо",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "нож": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "но'ж",
+          "gloss": "knife, table-knife, penknife, clasp-knife",
+          "source": "nouns:нож:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "но'ж",
+          "gloss": "knife, table-knife, penknife, clasp-knife",
+          "source": "nouns:нож:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "но́ж",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "обезьяна": {
+      "alternatives": [
+        {
+          "form": "обезья'на",
+          "gloss": "monkey, ape",
+          "source": "nouns:обезьяна:sg_nom",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "обезья'на",
+          "gloss": "monkey, ape",
+          "source": "nouns:обезьяна:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "обезья́на",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "облако": {
+      "alternatives": [
+        {
+          "form": "о'блако",
+          "gloss": "cloud",
+          "source": "nouns:облако:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "о'блако",
+          "gloss": "cloud",
+          "source": "nouns:облако:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "о'блако",
+          "gloss": "cloud",
+          "source": "nouns:облако:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "о́блако",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "овца": {
+      "alternatives": [
+        {
+          "form": "овца'",
+          "gloss": "sheep, ewe",
+          "source": "nouns:овца:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "овца'",
+          "gloss": "sheep, ewe",
+          "source": "nouns:овца:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "овца́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "огурец": {
+      "alternatives": [
+        {
+          "form": "огуре'ц",
+          "gloss": "cucumber",
+          "source": "nouns:огурец:sg_nom",
+          "stress": 2
+        },
+        {
+          "form": "огуре'ц",
+          "gloss": "cucumber",
+          "source": "nouns:огурец:sg_acc",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "огуре'ц",
+          "gloss": "cucumber",
+          "source": "nouns:огурец:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "огуре́ц",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "окно": {
+      "alternatives": [
+        {
+          "form": "окно'",
+          "gloss": "window, casement-window, window-sill, gap, opening, port, slot, free period, break",
+          "source": "nouns:окно:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "окно'",
+          "gloss": "window, casement-window, window-sill, gap, opening, port, slot, free period, break",
+          "source": "nouns:окно:sg_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "окно'",
+          "gloss": "window, casement-window, window-sill, gap, opening, port, slot, free period, break",
+          "source": "nouns:окно:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "окно́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "папа": {
+      "alternatives": [
+        {
+          "form": "па'па",
+          "gloss": "dad; Pope",
+          "source": "nouns:папа:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "па'па",
+          "gloss": "dad; Pope",
+          "source": "nouns:папа:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "па́па",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "пельмени": {
+      "alternatives": [],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "пельме'ни",
+          "gloss": "meat pockets, meat dumplings; ravioli",
+          "source": "nouns:пельмень:pl_nom",
+          "stress": 1
+        },
+        {
+          "form": "пельме'ни",
+          "gloss": "meat pockets, meat dumplings; ravioli",
+          "source": "nouns:пельмень:pl_acc",
+          "stress": 1
+        }
+      ],
+      "marked": "пельме́ни",
+      "note": "",
+      "status": "source-other-lemma",
+      "stress": 1
+    },
+    "петух": {
+      "alternatives": [
+        {
+          "form": "пету'х",
+          "gloss": "cock, rooster",
+          "source": "nouns:петух:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "пету'х",
+          "gloss": "cock, rooster",
+          "source": "nouns:петух:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "пету́х",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "петь": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "пе́ть",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "пирамида": {
+      "alternatives": [
+        {
+          "form": "пирами'да",
+          "gloss": "pyramid",
+          "source": "nouns:пирамида:sg_nom",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "пирами'да",
+          "gloss": "pyramid",
+          "source": "nouns:пирамида:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "пирами́да",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "писать": {
+      "alternatives": [
+        {
+          "form": "пи'сать",
+          "gloss": "pee, piss",
+          "source": "verbs:писать:accented",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "писа'ть",
+          "gloss": "write; paint",
+          "source": "verbs:писать:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "писа́ть",
+      "note": "Parent confirmed the app meaning is 'to write' (✍️, действия): писа́ть, not the homograph пи́сать ('to pee').",
+      "status": "curated",
+      "stress": 1
+    },
+    "пить": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "пи́ть",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "подруга": {
+      "alternatives": [
+        {
+          "form": "подру'га",
+          "gloss": "friend (female); girlfriend",
+          "source": "nouns:подруга:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "подру'га",
+          "gloss": "friend (female); girlfriend",
+          "source": "nouns:подруга:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "подру́га",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "поезд": {
+      "alternatives": [
+        {
+          "form": "по'езд",
+          "gloss": "train",
+          "source": "nouns:поезд:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "по'езд",
+          "gloss": "train",
+          "source": "nouns:поезд:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "по'езд",
+          "gloss": "train",
+          "source": "nouns:поезд:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "по́езд",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "пожалуйста": {
+      "alternatives": [],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "пожа'луйста",
+          "gloss": "please; you are welcome; here you go",
+          "source": "others:пожалуйста:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "пожа́луйста",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "помидор": {
+      "alternatives": [
+        {
+          "form": "помидо'р",
+          "gloss": "tomato",
+          "source": "nouns:помидор:sg_nom",
+          "stress": 2
+        },
+        {
+          "form": "помидо'р",
+          "gloss": "tomato",
+          "source": "nouns:помидор:sg_acc",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "помидо'р",
+          "gloss": "tomato",
+          "source": "nouns:помидор:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "помидо́р",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "попугай": {
+      "alternatives": [
+        {
+          "form": "попуга'й",
+          "gloss": "parrot",
+          "source": "nouns:попугай:sg_nom",
+          "stress": 2
+        },
+        {
+          "form": "попуга'й",
+          "gloss": "scare, frighten a little",
+          "source": "verbs:попугать:imperative_sg",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "попуга'й",
+          "gloss": "parrot",
+          "source": "nouns:попугай:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "попуга́й",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "прыгать": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "пры'гать",
+          "gloss": "spring, jump, leap, bound, bounce",
+          "source": "verbs:прыгать:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "пры́гать",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "работа": {
+      "alternatives": [
+        {
+          "form": "рабо'та",
+          "gloss": "work, working, job",
+          "source": "nouns:работа:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "рабо'та",
+          "gloss": "work, working, job",
+          "source": "nouns:работа:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "рабо́та",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "радуга": {
+      "alternatives": [
+        {
+          "form": "ра'дуга",
+          "gloss": "rainbow",
+          "source": "nouns:радуга:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ра'дуга",
+          "gloss": "rainbow",
+          "source": "nouns:радуга:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ра́дуга",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "ракета": {
+      "alternatives": [
+        {
+          "form": "раке'та",
+          "gloss": "rocket, missile, flare, hydrofoil",
+          "source": "nouns:ракета:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "раке'та",
+          "gloss": "rocket, missile, flare, hydrofoil",
+          "source": "nouns:ракета:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "раке́та",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "река": {
+      "alternatives": [
+        {
+          "form": "река'",
+          "gloss": "river, stream",
+          "source": "nouns:река:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "река'",
+          "gloss": "river, stream",
+          "source": "nouns:река:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "река́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "рисовать": {
+      "alternatives": [],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "рисова'ть",
+          "gloss": "draw, paint, picture, depict",
+          "source": "verbs:рисовать:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "рисова́ть",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "руки": {
+      "alternatives": [
+        {
+          "form": "руки'",
+          "gloss": "hand; arm; handwriting",
+          "source": "nouns:рука:sg_gen",
+          "stress": 1
+        },
+        {
+          "form": "ру'ки",
+          "gloss": "hand; arm; handwriting",
+          "source": "nouns:рука:pl_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ру'ки",
+          "gloss": "hand; arm; handwriting",
+          "source": "nouns:рука:pl_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "ру́ки",
+      "note": "Parent confirmed nominative plural: ру́ки (not genitive singular руки́).",
+      "status": "curated",
+      "stress": 0
+    },
+    "ручка": {
+      "alternatives": [
+        {
+          "form": "ру'чка",
+          "gloss": "pen, ballpoint; handle, knob, grip",
+          "source": "nouns:ручка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ру'чка",
+          "gloss": "pen, ballpoint; handle, knob, grip",
+          "source": "nouns:ручка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ру́чка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "рыба": {
+      "alternatives": [
+        {
+          "form": "ры'ба",
+          "gloss": "fish",
+          "source": "nouns:рыба:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ры'ба",
+          "gloss": "fish",
+          "source": "nouns:рыба:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ры́ба",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "рыбка": {
+      "alternatives": [
+        {
+          "form": "ры'бка",
+          "gloss": "small fish",
+          "source": "nouns:рыбка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ры'бка",
+          "gloss": "small fish",
+          "source": "nouns:рыбка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ры́бка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "сад": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "са́д",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "самолёт": {
+      "alternatives": [
+        {
+          "form": "самолёт",
+          "gloss": "aircraft, aeroplane, airplane, plane, air-liner",
+          "source": "nouns:самолёт:sg_nom",
+          "stress": 2
+        },
+        {
+          "form": "самолёт",
+          "gloss": "aircraft, aeroplane, airplane, plane, air-liner",
+          "source": "nouns:самолёт:sg_acc",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "самолёт",
+          "gloss": "aircraft, aeroplane, airplane, plane, air-liner",
+          "source": "nouns:самолёт:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "самолё́т",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "свинья": {
+      "alternatives": [
+        {
+          "form": "свинья'",
+          "gloss": "pig, swine, hog, sow, boar",
+          "source": "nouns:свинья:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "свинья'",
+          "gloss": "pig, swine, hog, sow, boar",
+          "source": "nouns:свинья:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "свинья́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "сестра": {
+      "alternatives": [
+        {
+          "form": "сестра'",
+          "gloss": "sister; nurse",
+          "source": "nouns:сестра:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "сестра'",
+          "gloss": "sister; nurse",
+          "source": "nouns:сестра:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "сестра́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "слон": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "сло́н",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "слушать": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "слу'шать",
+          "gloss": "listen, hear, attend, examine chest, auscultate, obey",
+          "source": "verbs:слушать:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "слу́шать",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "смотреть": {
+      "alternatives": [],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "смотре'ть",
+          "gloss": "look, watch",
+          "source": "verbs:смотреть:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "смотре́ть",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "снег": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "сне'г",
+          "gloss": "snow",
+          "source": "nouns:снег:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "сне'г",
+          "gloss": "snow",
+          "source": "nouns:снег:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "сне́г",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "собака": {
+      "alternatives": [
+        {
+          "form": "соба'ка",
+          "gloss": "dog",
+          "source": "nouns:собака:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "соба'ка",
+          "gloss": "dog",
+          "source": "nouns:собака:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "соба́ка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "сок": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "со́к",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "солнце": {
+      "alternatives": [
+        {
+          "form": "со'лнце",
+          "gloss": "sun",
+          "source": "nouns:солнце:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "со'лнце",
+          "gloss": "sun",
+          "source": "nouns:солнце:sg_acc",
+          "stress": 0
+        },
+        {
+          "form": "со'лнце",
+          "gloss": "sun",
+          "source": "nouns:солнце:sg_prep",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "со'лнце",
+          "gloss": "sun",
+          "source": "nouns:солнце:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "со́лнце",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "спасибо": {
+      "alternatives": [],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "спаси'бо",
+          "gloss": "thanks, thank you",
+          "source": "others:спасибо:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "спаси́бо",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "спать": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [],
+      "marked": "спа́ть",
+      "note": "Only one vowel; no external stress mark is needed.",
+      "status": "inferred-monosyllable",
+      "stress": 0
+    },
+    "стол": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "сто'л",
+          "gloss": "table, desk, board; diet, cooking, cuisine; department, section",
+          "source": "nouns:стол:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "сто'л",
+          "gloss": "table, desk, board; diet, cooking, cuisine; department, section",
+          "source": "nouns:стол:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "сто́л",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "столы": {
+      "alternatives": [],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "столы'",
+          "gloss": "table, desk, board; diet, cooking, cuisine; department, section",
+          "source": "nouns:стол:pl_nom",
+          "stress": 1
+        },
+        {
+          "form": "столы'",
+          "gloss": "table, desk, board; diet, cooking, cuisine; department, section",
+          "source": "nouns:стол:pl_acc",
+          "stress": 1
+        }
+      ],
+      "marked": "столы́",
+      "note": "",
+      "status": "source-other-lemma",
+      "stress": 1
+    },
+    "стул": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "сту'л",
+          "gloss": "chair, stool",
+          "source": "nouns:стул:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "сту'л",
+          "gloss": "chair, stool",
+          "source": "nouns:стул:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "сту́л",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "сумка": {
+      "alternatives": [
+        {
+          "form": "су'мка",
+          "gloss": "bag, pouch",
+          "source": "nouns:сумка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "су'мка",
+          "gloss": "bag, pouch",
+          "source": "nouns:сумка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "су́мка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "суп": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "су'п",
+          "gloss": "soup",
+          "source": "nouns:суп:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "су'п",
+          "gloss": "soup",
+          "source": "nouns:суп:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "су́п",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "сын": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "сы'н",
+          "gloss": "son",
+          "source": "nouns:сын:sg_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "сы́н",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "сыр": {
+      "alternatives": [
+        {
+          "form": "сы'р",
+          "gloss": "raw, uncooked, half-done, unripe",
+          "source": "adjectives:сырой:short_m",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "сы'р",
+          "gloss": "cheese",
+          "source": "nouns:сыр:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "сы'р",
+          "gloss": "cheese",
+          "source": "nouns:сыр:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "сы́р",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "танцевать": {
+      "alternatives": [],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "танцева'ть",
+          "gloss": "dance",
+          "source": "verbs:танцевать:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "танцева́ть",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "тарелка": {
+      "alternatives": [
+        {
+          "form": "таре'лка",
+          "gloss": "plate, cymbals, disc",
+          "source": "nouns:тарелка:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "таре'лка",
+          "gloss": "plate, cymbals, disc",
+          "source": "nouns:тарелка:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "таре́лка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "тетрадь": {
+      "alternatives": [
+        {
+          "form": "тетра'дь",
+          "gloss": "notebook, writing-book, exercise-book, copy-book, part",
+          "source": "nouns:тетрадь:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "тетра'дь",
+          "gloss": "notebook, writing-book, exercise-book, copy-book, part",
+          "source": "nouns:тетрадь:sg_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "тетра'дь",
+          "gloss": "notebook, writing-book, exercise-book, copy-book, part",
+          "source": "nouns:тетрадь:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "тетра́дь",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "тигр": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ти'гр",
+          "gloss": "tiger",
+          "source": "nouns:тигр:sg_nom",
+          "stress": 0
+        }
+      ],
+      "marked": "ти́гр",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "торт": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "то'рт",
+          "gloss": "cake",
+          "source": "nouns:торт:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "то'рт",
+          "gloss": "cake",
+          "source": "nouns:торт:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "то́рт",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "трава": {
+      "alternatives": [
+        {
+          "form": "трава'",
+          "gloss": "grass; weed; herb",
+          "source": "nouns:трава:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "трава'",
+          "gloss": "grass; weed; herb",
+          "source": "nouns:трава:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "трава́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "тётя": {
+      "alternatives": [
+        {
+          "form": "тётя",
+          "gloss": "aunt, aunty, woman, lady",
+          "source": "nouns:тётя:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "тётя",
+          "gloss": "aunt, aunty, woman, lady",
+          "source": "nouns:тётя:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "тё́тя",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "утка": {
+      "alternatives": [
+        {
+          "form": "у'тка",
+          "gloss": "duck, canard, false report, bedpan",
+          "source": "nouns:утка:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "у'тка",
+          "gloss": "duck, canard, false report, bedpan",
+          "source": "nouns:утка:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "у́тка",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "хлеб": {
+      "alternatives": [],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "хле'б",
+          "gloss": "bread, loaf, corn, crops, cereals, grain, living, means of subsistence, daily bread",
+          "source": "nouns:хлеб:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "хле'б",
+          "gloss": "bread, loaf, corn, crops, cereals, grain, living, means of subsistence, daily bread",
+          "source": "nouns:хлеб:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "хле́б",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "хорошо": {
+      "alternatives": [
+        {
+          "form": "хорошо'",
+          "gloss": "good, beautiful, handsome",
+          "source": "adjectives:хороший:short_n",
+          "stress": 2
+        }
+      ],
+      "app_stress_at_build": 2,
+      "evidence": [
+        {
+          "form": "хорошо'",
+          "gloss": "it is good, it is pleasant, well, good",
+          "source": "others:хорошо:accented",
+          "stress": 2
+        }
+      ],
+      "marked": "хорошо́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 2
+    },
+    "цветок": {
+      "alternatives": [
+        {
+          "form": "цвето'к",
+          "gloss": "flower, blossom",
+          "source": "nouns:цветок:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "цвето'к",
+          "gloss": "flower, blossom",
+          "source": "nouns:цветок:sg_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "цвето'к",
+          "gloss": "flower, blossom",
+          "source": "nouns:цветок:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "цвето́к",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "чай": {
+      "alternatives": [
+        {
+          "form": "ча'й",
+          "gloss": "expect, hope",
+          "source": "verbs:чаять:imperative_sg",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ча'й",
+          "gloss": "tea, tea-party, methinks, maybe",
+          "source": "nouns:чай:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "ча'й",
+          "gloss": "tea, tea-party, methinks, maybe",
+          "source": "nouns:чай:sg_acc",
+          "stress": 0
+        }
+      ],
+      "marked": "ча́й",
+      "note": "",
+      "status": "source-own-paradigm",
+      "stress": 0
+    },
+    "чайник": {
+      "alternatives": [
+        {
+          "form": "ча'йник",
+          "gloss": "teapot, kettle",
+          "source": "nouns:чайник:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "ча'йник",
+          "gloss": "teapot, kettle",
+          "source": "nouns:чайник:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ча'йник",
+          "gloss": "teapot, kettle",
+          "source": "nouns:чайник:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ча́йник",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "читать": {
+      "alternatives": [],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "чита'ть",
+          "gloss": "read",
+          "source": "verbs:читать:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "чита́ть",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "щенок": {
+      "alternatives": [
+        {
+          "form": "щено'к",
+          "gloss": "puppy, cub, whelp",
+          "source": "nouns:щенок:sg_nom",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "щено'к",
+          "gloss": "puppy, cub, whelp",
+          "source": "nouns:щенок:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "щено́к",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "яблоко": {
+      "alternatives": [
+        {
+          "form": "я'блоко",
+          "gloss": "apple",
+          "source": "nouns:яблоко:sg_nom",
+          "stress": 0
+        },
+        {
+          "form": "я'блоко",
+          "gloss": "apple",
+          "source": "nouns:яблоко:sg_acc",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "я'блоко",
+          "gloss": "apple",
+          "source": "nouns:яблоко:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "я́блоко",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    },
+    "яйцо": {
+      "alternatives": [
+        {
+          "form": "яйцо'",
+          "gloss": "egg, ovum",
+          "source": "nouns:яйцо:sg_nom",
+          "stress": 1
+        },
+        {
+          "form": "яйцо'",
+          "gloss": "egg, ovum",
+          "source": "nouns:яйцо:sg_acc",
+          "stress": 1
+        }
+      ],
+      "app_stress_at_build": 1,
+      "evidence": [
+        {
+          "form": "яйцо'",
+          "gloss": "egg, ovum",
+          "source": "nouns:яйцо:accented",
+          "stress": 1
+        }
+      ],
+      "marked": "яйцо́",
+      "note": "",
+      "status": "source-headword",
+      "stress": 1
+    },
+    "ёжик": {
+      "alternatives": [
+        {
+          "form": "ёжик",
+          "gloss": "crew-cut, en brosse; hedgehog",
+          "source": "nouns:ёжик:sg_nom",
+          "stress": 0
+        }
+      ],
+      "app_stress_at_build": 0,
+      "evidence": [
+        {
+          "form": "ёжик",
+          "gloss": "crew-cut, en brosse; hedgehog",
+          "source": "nouns:ёжик:accented",
+          "stress": 0
+        }
+      ],
+      "marked": "ё́жик",
+      "note": "",
+      "status": "source-headword",
+      "stress": 0
+    }
+  }
+}

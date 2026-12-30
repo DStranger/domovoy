@@ -4,6 +4,7 @@ const STORAGE_WORDS = 'domovoy.words';
 const STORAGE_STATS = 'domovoy.stats';
 const STORAGE_STARS = 'domovoy.stars';
 const STORAGE_SOUND = 'domovoy.sound';
+const STORAGE_STRESS_VERSION = 'domovoy.stressVersion';
 
 const VOWELS = 'аеёиоуыэюя';
 
@@ -83,7 +84,7 @@ const WORDS_DATA = [
   { ru: 'кровать', emoji: '🛏️', cat: 'дом', stress: 1 },
   { ru: 'лампа', emoji: '💡', cat: 'дом', stress: 0 },
   { ru: 'картина', emoji: '🖼️', cat: 'дом', stress: 1 },
-  { ru: 'зеркало', emoji: '🪞', cat: 'дом', stress: 1 },
+  { ru: 'зеркало', emoji: '🪞', cat: 'дом', stress: 0 },
   { ru: 'чайник', emoji: '🫖', cat: 'дом', stress: 0 },
   { ru: 'кастрюля', emoji: '🍲', cat: 'дом', stress: 1 },
   { ru: 'тарелка', emoji: '🥣', cat: 'дом', stress: 1 },
@@ -101,7 +102,7 @@ const WORDS_DATA = [
   { ru: 'солнце', emoji: '☀️', cat: 'природа', stress: 0 },
   { ru: 'небо', emoji: '🌌', cat: 'природа', stress: 0 },
   { ru: 'звезда', emoji: '⭐', cat: 'природа', stress: 1 },
-  { ru: 'луна', emoji: '🌙', cat: 'природа', stress: 0 },
+  { ru: 'луна', emoji: '🌙', cat: 'природа', stress: 1 },
   { ru: 'облако', emoji: '☁️', cat: 'природа', stress: 0 },
   { ru: 'дождь', emoji: '🌧️', cat: 'природа', stress: 0 },
   { ru: 'снег', emoji: '❄️', cat: 'природа', stress: 0 },
@@ -111,7 +112,7 @@ const WORDS_DATA = [
   { ru: 'лес', emoji: '🌲', cat: 'природа', stress: 0 },
   { ru: 'дерево', emoji: '🌳', cat: 'природа', stress: 0 },
   { ru: 'цветок', emoji: '🌸', cat: 'природа', stress: 1 },
-  { ru: 'трава', emoji: '🌿', cat: 'природа', stress: 0 },
+  { ru: 'трава', emoji: '🌿', cat: 'природа', stress: 1 },
   { ru: 'лист', emoji: '🍃', cat: 'природа', stress: 0 },
   { ru: 'гора', emoji: '⛰️', cat: 'природа', stress: 1 },
   { ru: 'радуга', emoji: '🌈', cat: 'природа', stress: 0 },
@@ -129,7 +130,7 @@ const WORDS_DATA = [
   { ru: 'ракета', emoji: '🚀', cat: 'игрушки', stress: 1 },
   // действия
   { ru: 'играть', emoji: '🎮', cat: 'действия', stress: 1 },
-  { ru: 'читать', emoji: '📚', cat: 'действия', stress: 0 },
+  { ru: 'читать', emoji: '📚', cat: 'действия', stress: 1 },
   { ru: 'писать', emoji: '✍️', cat: 'действия', stress: 1 },
   { ru: 'рисовать', emoji: '🎨', cat: 'действия', stress: 2 },
   { ru: 'петь', emoji: '🎤', cat: 'действия', stress: 0 },
@@ -165,6 +166,37 @@ const STRESS_DICT = Object.assign(
 const DEFAULT_WORDS = WORDS_DATA.map(function (w) {
   return { ru: w.ru, emoji: w.emoji, cat: w.cat, stress: w.stress };
 });
+
+// Versioned, one-time corrections for saved lists created before external
+// stress validation. Only exact legacy values on built-in word records change.
+// Spelling + emoji matching avoids rewriting a same-spelling custom entry.
+// Records without the built-in emoji (including older/bulk-added records) are
+// deliberately left unchanged for parent review rather than guessed at.
+const STRESS_DATA_VERSION = 1;
+const LEGACY_STRESS_CORRECTIONS = {
+  'петух': { from: 0, to: 1 },   // пету́х (fixed in the previous release)
+  'зеркало': { from: 1, to: 0 }, // зе́ркало
+  'луна': { from: 0, to: 1 },    // луна́
+  'трава': { from: 0, to: 1 },   // трава́
+  'читать': { from: 0, to: 1 },  // чита́ть
+};
+
+function migrateLegacyStress(list, fromVersion) {
+  if (fromVersion >= STRESS_DATA_VERSION) return false;
+  let changed = false;
+  list.forEach(function (w) {
+    const key = String(w.ru || '').toLowerCase();
+    const correction = LEGACY_STRESS_CORRECTIONS[key];
+    const builtIn = DEFAULT_WORDS.some(function (d) {
+      return d.ru === key && d.emoji === w.emoji;
+    });
+    if (correction && builtIn && w.stress === correction.from) {
+      w.stress = correction.to;
+      changed = true;
+    }
+  });
+  return changed;
+}
 
 const CATEGORIES = [
   { id: 'семья', icon: '👨‍👩‍👧' },
@@ -209,10 +241,13 @@ let stressAnswered = false;
 
 function loadWords() {
   let list = null;
+  let savedVersion = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_WORDS));
     if (Array.isArray(saved) && saved.length > 0) list = saved;
+    savedVersion = parseInt(localStorage.getItem(STORAGE_STRESS_VERSION) || '0', 10) || 0;
   } catch (e) { /* fall back to defaults */ }
+  const hasSavedList = !!list;
   if (!list) list = DEFAULT_WORDS.map(function (w) { return Object.assign({}, w); });
   let changed = false;
   list.forEach(function (w) {
@@ -227,8 +262,16 @@ function loadWords() {
       }
     }
   });
-  if (changed) {
-    try { localStorage.setItem(STORAGE_WORDS, JSON.stringify(list)); } catch (e) {}
+  // Only saved lists need legacy correction; fresh defaults are already current.
+  if (hasSavedList && migrateLegacyStress(list, savedVersion)) changed = true;
+  if (changed || (hasSavedList && savedVersion < STRESS_DATA_VERSION)) {
+    try {
+      if (changed) localStorage.setItem(STORAGE_WORDS, JSON.stringify(list));
+      if (hasSavedList && savedVersion < STRESS_DATA_VERSION) {
+        // Write the version only after the corrected list was saved successfully.
+        localStorage.setItem(STORAGE_STRESS_VERSION, String(STRESS_DATA_VERSION));
+      }
+    } catch (e) { /* keep the old version so migration can be retried */ }
   }
   return list;
 }
@@ -525,30 +568,10 @@ function spawnConfetti(n) {
   }
 }
 
-function initBackground() {
-  const bg = document.querySelector('.bg');
-  for (let i = 0; i < 12; i++) {
-    const m = document.createElement('span');
-    m.className = 'mote';
-    const size = 4 + Math.random() * 7;
-    m.style.left = (Math.random() * 100) + 'vw';
-    m.style.width = size + 'px';
-    m.style.height = size + 'px';
-    m.style.animationDuration = (9 + Math.random() * 10) + 's';
-    m.style.animationDelay = (-Math.random() * 15) + 's';
-    bg.appendChild(m);
-  }
-  for (let i = 0; i < 7; i++) {
-    const t = document.createElement('span');
-    t.className = 'twinkle';
-    t.textContent = '✦';
-    t.style.left = (Math.random() * 100) + 'vw';
-    t.style.top = (Math.random() * 70) + 'vh';
-    t.style.fontSize = (10 + Math.random() * 14) + 'px';
-    t.style.animationDelay = (Math.random() * 4) + 's';
-    t.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
-    bg.appendChild(t);
-  }
+/* ---------- icons (references the sprite in index.html) ---------- */
+
+function icon(id) {
+  return '<svg class="icon" aria-hidden="true"><use href="#' + id + '"/></svg>';
 }
 
 /* ---------- speech (model voice) ---------- */
@@ -581,7 +604,7 @@ function earnStar() {
   setMood('happy', 900);
   sfxStar();
   spawnConfetti();
-  setStatus('⭐ Отлично!');
+  setStatus('Отлично!');
 }
 
 /* ---------- judgment (parent decides, app remembers) ---------- */
@@ -668,7 +691,7 @@ async function toggleRecord(btn) {
     recorder.start();
     isRecording = true;
     btn.classList.add('recording');
-    btn.innerHTML = '⏹ Стоп';
+    btn.innerHTML = icon('i-stop') + 'Стоп';
     sfxPop();
     setStatus('Говори!');
   } catch (e) {
@@ -695,7 +718,7 @@ function compare() {
   speak(activeWord.ru, function () {
     setTimeout(function () {
       new Audio(url).play();
-      setStatus('Как ты думаешь? ✅ или 🔁');
+      setStatus('Как ты думаешь? «Получилось» или «Сложно»?');
     }, 500);
   });
 }
@@ -811,8 +834,10 @@ function renderStatsSummary() {
     else if (st.box >= 5) mastered += 1;
     else progress += 1;
   });
-  document.getElementById('stats-summary').textContent =
-    '⭐ Выучено: ' + mastered + ' · 📖 В процессе: ' + progress + ' · ✨ Новых: ' + fresh;
+  document.getElementById('stats-summary').innerHTML =
+    '<span class="st-mastered">Выучено: ' + mastered + '</span>' +
+    '<span class="st-progress">В процессе: ' + progress + '</span>' +
+    '<span class="st-fresh">Новых: ' + fresh + '</span>';
 }
 
 function renderWordList() {
@@ -974,17 +999,22 @@ document.getElementById('bulk-add').addEventListener('click', function () {
 
 // Sound toggle
 const soundBtn = document.getElementById('btn-sound');
-soundBtn.textContent = soundOn ? '🔊' : '🔇';
+function renderSoundBtn() {
+  soundBtn.innerHTML = icon(soundOn ? 'i-sound' : 'i-muted');
+  soundBtn.title = soundOn ? 'Выключить звук' : 'Включить звук';
+  soundBtn.setAttribute('aria-label', soundBtn.title);
+  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+}
+renderSoundBtn();
 soundBtn.addEventListener('click', function () {
   soundOn = !soundOn;
   localStorage.setItem(STORAGE_SOUND, soundOn ? 'on' : 'off');
-  soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  renderSoundBtn();
   if (soundOn) sfxPop();
 });
 
 /* ---------- init ---------- */
 
-initBackground();
 fillCatSelect(document.getElementById('input-cat'));
 fillCatSelect(document.getElementById('bulk-cat'));
 document.getElementById('input-cat').value = 'другое';

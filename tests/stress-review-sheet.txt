@@ -1,0 +1,277 @@
+Domovoy stress review sheet
+Source: OpenRussian, commit 50e210c4803237779cb562bc1abcea529066031c
+License: CC BY-SA 4.0; see tests/STRESS-SOURCES.md
+Stress is a zero-based vowel ordinal. ´ marks the expected stressed vowel.
+Statuses: source-* = dictionary evidence; inferred-monosyllable = one vowel;
+curated = explicit override; ambiguous/missing = requires parent review.
+
+word            kind     app  expected  status                  marked / evidence
+мама            default  0    0         source-headword         ма́ма nouns:мама:accented ма'ма
+  other readings: nouns:мама:sg_nom ма'ма
+папа            default  0    0         source-headword         па́па nouns:папа:accented па'па
+  other readings: nouns:папа:sg_nom па'па
+бабушка         default  0    0         source-headword         ба́бушка nouns:бабушка:accented ба'бушка
+  other readings: nouns:бабушка:sg_nom ба'бушка
+дедушка         default  0    0         source-headword         де́душка nouns:дедушка:accented де'душка
+  other readings: nouns:дедушка:sg_nom де'душка
+брат            default  0    0         inferred-monosyllable   бра́т
+  note: Only one vowel; no external stress mark is needed.
+сестра          default  1    1         source-headword         сестра́ nouns:сестра:accented сестра'
+  other readings: nouns:сестра:sg_nom сестра'
+сын             default  0    0         source-own-paradigm     сы́н nouns:сын:sg_nom сы'н
+дочь            default  0    0         source-own-paradigm     до́чь nouns:дочь:sg_nom до'чь; nouns:дочь:sg_acc до'чь
+кошка           default  0    0         source-headword         ко́шка nouns:кошка:accented ко'шка
+  other readings: nouns:кошка:sg_nom ко'шка; nouns:кошки:sg_nom ко'шка
+собака          default  1    1         source-headword         соба́ка nouns:собака:accented соба'ка
+  other readings: nouns:собака:sg_nom соба'ка
+корова          default  1    1         source-headword         коро́ва nouns:корова:accented коро'ва
+  other readings: nouns:корова:sg_nom коро'ва
+лошадь          default  0    0         source-headword         ло́шадь nouns:лошадь:accented ло'шадь
+  other readings: nouns:лошадь:sg_nom ло'шадь; nouns:лошадь:sg_acc ло'шадь
+свинья          default  1    1         source-headword         свинья́ nouns:свинья:accented свинья'
+  other readings: nouns:свинья:sg_nom свинья'
+коза            default  1    1         source-headword         коза́ nouns:коза:accented коза'
+  other readings: nouns:коза:sg_nom коза'
+овца            default  1    1         source-headword         овца́ nouns:овца:accented овца'
+  other readings: nouns:овца:sg_nom овца'
+курица          default  0    0         source-headword         ку́рица nouns:курица:accented ку'рица
+  other readings: nouns:курица:sg_nom ку'рица
+петух           default  1    1         source-headword         пету́х nouns:петух:accented пету'х
+  other readings: nouns:петух:sg_nom пету'х
+утка            default  0    0         source-headword         у́тка nouns:утка:accented у'тка
+  other readings: nouns:утка:sg_nom у'тка
+рыбка           default  0    0         source-headword         ры́бка nouns:рыбка:accented ры'бка
+  other readings: nouns:рыбка:sg_nom ры'бка
+заяц            default  0    0         source-headword         за́яц nouns:заяц:accented за'яц
+  other readings: nouns:заяц:sg_nom за'яц
+лиса            default  1    1         source-headword         лиса́ nouns:лиса:accented лиса'
+  other readings: nouns:лиса:sg_nom лиса'; nouns:лис:sg_gen ли'са; nouns:лис:sg_acc ли'са
+медведь         default  1    1         source-headword         медве́дь nouns:медведь:accented медве'дь
+  other readings: nouns:медведь:sg_nom медве'дь
+ёжик            default  0    0         source-headword         ё́жик nouns:ёжик:accented ёжик
+  other readings: nouns:ёжик:sg_nom ёжик
+белка           default  0    0         source-headword         бе́лка nouns:белка:accented бе'лка
+  other readings: nouns:белок:sg_gen белка'; nouns:белка:sg_nom бе'лка
+мышка           default  0    0         source-headword         мы́шка nouns:мышка:accented мы'шка
+  other readings: nouns:мышка:sg_nom мы'шка
+слон            default  0    0         inferred-monosyllable   сло́н
+  note: Only one vowel; no external stress mark is needed.
+тигр            default  0    0         source-own-paradigm     ти́гр nouns:тигр:sg_nom ти'гр
+волк            default  0    0         source-own-paradigm     во́лк nouns:волк:sg_nom во'лк
+обезьяна        default  2    2         source-headword         обезья́на nouns:обезьяна:accented обезья'на
+  other readings: nouns:обезьяна:sg_nom обезья'на
+попугай         default  2    2         source-headword         попуга́й nouns:попугай:accented попуга'й
+  other readings: nouns:попугай:sg_nom попуга'й; verbs:попугать:imperative_sg попуга'й
+молоко          default  2    2         source-headword         молоко́ nouns:молоко:accented молоко'
+  other readings: nouns:молоко:sg_nom молоко'; nouns:молоко:sg_acc молоко'
+хлеб            default  0    0         source-own-paradigm     хле́б nouns:хлеб:sg_nom хле'б; nouns:хлеб:sg_acc хле'б
+сыр             default  0    0         source-own-paradigm     сы́р nouns:сыр:sg_nom сы'р; nouns:сыр:sg_acc сы'р
+  other readings: adjectives:сырой:short_m сы'р
+мясо            default  0    0         source-headword         мя́со nouns:мясо:accented мя'со
+  other readings: nouns:мясо:sg_nom мя'со; nouns:мясо:sg_acc мя'со
+рыба            default  0    0         source-headword         ры́ба nouns:рыба:accented ры'ба
+  other readings: nouns:рыба:sg_nom ры'ба
+суп             default  0    0         source-own-paradigm     су́п nouns:суп:sg_nom су'п; nouns:суп:sg_acc су'п
+каша            default  0    0         source-headword         ка́ша nouns:каша:accented ка'ша
+  other readings: nouns:каша:sg_nom ка'ша
+яйцо            default  1    1         source-headword         яйцо́ nouns:яйцо:accented яйцо'
+  other readings: nouns:яйцо:sg_nom яйцо'; nouns:яйцо:sg_acc яйцо'
+яблоко          default  0    0         source-headword         я́блоко nouns:яблоко:accented я'блоко
+  other readings: nouns:яблоко:sg_nom я'блоко; nouns:яблоко:sg_acc я'блоко
+банан           default  1    1         source-headword         бана́н nouns:банан:accented бана'н
+  other readings: nouns:банан:sg_nom бана'н; nouns:банан:sg_acc бана'н
+апельсин        default  2    2         source-headword         апельси́н nouns:апельсин:accented апельси'н
+  other readings: nouns:апельсин:sg_nom апельси'н; nouns:апельсин:sg_acc апельси'н
+виноград        default  2    2         source-headword         виногра́д nouns:виноград:accented виногра'д
+  other readings: nouns:виноград:sg_nom виногра'д; nouns:виноград:sg_acc виногра'д
+клубника        default  1    1         source-headword         клубни́ка nouns:клубника:accented клубни'ка
+  other readings: nouns:клубника:sg_nom клубни'ка
+вишня           default  0    0         source-headword         ви́шня nouns:вишня:accented ви'шня
+  other readings: nouns:вишня:sg_nom ви'шня
+арбуз           default  1    1         source-headword         арбу́з nouns:арбуз:accented арбу'з
+  other readings: nouns:арбуз:sg_nom арбу'з; nouns:арбуз:sg_acc арбу'з
+дыня            default  0    0         source-headword         ды́ня nouns:дыня:accented ды'ня
+  other readings: nouns:дыня:sg_nom ды'ня
+морковь         default  1    1         source-headword         морко́вь nouns:морковь:accented морко'вь
+  other readings: nouns:морковь:sg_nom морко'вь; nouns:морковь:sg_acc морко'вь
+картошка        default  1    1         source-headword         карто́шка nouns:картошка:accented карто'шка
+  other readings: nouns:картошка:sg_nom карто'шка
+помидор         default  2    2         source-headword         помидо́р nouns:помидор:accented помидо'р
+  other readings: nouns:помидор:sg_nom помидо'р; nouns:помидор:sg_acc помидо'р
+огурец          default  2    2         source-headword         огуре́ц nouns:огурец:accented огуре'ц
+  other readings: nouns:огурец:sg_nom огуре'ц; nouns:огурец:sg_acc огуре'ц
+капуста         default  1    1         source-headword         капу́ста nouns:капуста:accented капу'ста
+  other readings: nouns:капуста:sg_nom капу'ста
+лук             default  0    0         source-own-paradigm     лу́к nouns:лук:sg_nom лу'к; nouns:лук:sg_acc лу'к
+  other readings: nouns:лука:pl_gen лу'к
+чай             default  0    0         source-own-paradigm     ча́й nouns:чай:sg_nom ча'й; nouns:чай:sg_acc ча'й
+  other readings: verbs:чаять:imperative_sg ча'й
+кофе            default  0    0         source-headword         ко́фе nouns:кофе:accented ко'фе
+сок             default  0    0         inferred-monosyllable   со́к
+  note: Only one vowel; no external stress mark is needed.
+торт            default  0    0         source-own-paradigm     то́рт nouns:торт:sg_nom то'рт; nouns:торт:sg_acc то'рт
+конфета         default  1    1         source-headword         конфе́та nouns:конфета:accented конфе'та
+  other readings: nouns:конфета:sg_nom конфе'та
+мороженое       default  1    1         source-headword         моро́женое nouns:мороженое:accented моро'женое
+  other readings: adjectives:мороженый:decl_n_nom моро'женое; adjectives:мороженый:decl_n_acc моро'женое
+пельмени        default  1    1         source-other-lemma      пельме́ни nouns:пельмень:pl_nom пельме'ни; nouns:пельмень:pl_acc пельме'ни
+блины           default  1    1         source-other-lemma      блины́ nouns:блин:pl_nom блины'; nouns:блин:pl_acc блины'
+дом             default  0    0         source-own-paradigm     до́м nouns:дом:sg_nom до'м; nouns:дом:sg_acc до'м
+окно            default  1    1         source-headword         окно́ nouns:окно:accented окно'
+  other readings: nouns:окно:sg_nom окно'; nouns:окно:sg_acc окно'
+дверь           default  0    0         inferred-monosyllable   две́рь
+  note: Only one vowel; no external stress mark is needed.
+стол            default  0    0         source-own-paradigm     сто́л nouns:стол:sg_nom сто'л; nouns:стол:sg_acc сто'л
+стул            default  0    0         source-own-paradigm     сту́л nouns:стул:sg_nom сту'л; nouns:стул:sg_acc сту'л
+кровать         default  1    1         source-headword         крова́ть nouns:кровать:accented крова'ть
+  other readings: nouns:кровать:sg_nom крова'ть; nouns:кровать:sg_acc крова'ть
+лампа           default  0    0         source-headword         ла́мпа nouns:лампа:accented ла'мпа
+  other readings: nouns:лампа:sg_nom ла'мпа
+картина         default  1    1         source-headword         карти́на nouns:картина:accented карти'на
+  other readings: nouns:картина:sg_nom карти'на
+зеркало         default  0    0         source-headword         зе́ркало nouns:зеркало:accented зе'ркало
+  other readings: nouns:зеркало:sg_nom зе'ркало; nouns:зеркало:sg_acc зе'ркало
+чайник          default  0    0         source-headword         ча́йник nouns:чайник:accented ча'йник
+  other readings: nouns:чайник:sg_nom ча'йник; nouns:чайник:sg_acc ча'йник
+кастрюля        default  1    1         source-headword         кастрю́ля nouns:кастрюля:accented кастрю'ля
+  other readings: nouns:кастрюля:sg_nom кастрю'ля
+тарелка         default  1    1         source-headword         таре́лка nouns:тарелка:accented таре'лка
+  other readings: nouns:тарелка:sg_nom таре'лка
+ложка           default  0    0         source-headword         ло́жка nouns:ложка:accented ло'жка
+  other readings: nouns:ложка:sg_nom ло'жка
+вилка           default  0    0         source-headword         ви́лка nouns:вилка:accented ви'лка
+  other readings: nouns:вилок:sg_gen вилка'; nouns:вилка:sg_nom ви'лка
+нож             default  0    0         source-own-paradigm     но́ж nouns:нож:sg_nom но'ж; nouns:нож:sg_acc но'ж
+книга           default  0    0         source-headword         кни́га nouns:книга:accented кни'га
+  other readings: nouns:книга:sg_nom кни'га
+ручка           default  0    0         source-headword         ру́чка nouns:ручка:accented ру'чка
+  other readings: nouns:ручка:sg_nom ру'чка
+карандаш        default  2    2         source-headword         каранда́ш nouns:карандаш:accented каранда'ш
+  other readings: nouns:карандаш:sg_nom каранда'ш; nouns:карандаш:sg_acc каранда'ш
+тетрадь         default  1    1         source-headword         тетра́дь nouns:тетрадь:accented тетра'дь
+  other readings: nouns:тетрадь:sg_nom тетра'дь; nouns:тетрадь:sg_acc тетра'дь
+сумка           default  0    0         source-headword         су́мка nouns:сумка:accented су'мка
+  other readings: nouns:сумка:sg_nom су'мка
+ключ            default  0    0         source-own-paradigm     клю́ч nouns:ключ:sg_nom клю'ч; nouns:ключ:sg_acc клю'ч
+лестница        default  0    0         source-headword         ле́стница nouns:лестница:accented ле'стница
+  other readings: nouns:лестница:sg_nom ле'стница
+солнце          default  0    0         source-headword         со́лнце nouns:солнце:accented со'лнце
+  other readings: nouns:солнце:sg_nom со'лнце; nouns:солнце:sg_acc со'лнце; nouns:солнце:sg_prep со'лнце
+небо            default  0    0         source-headword         не́бо nouns:небо:accented не'бо
+  other readings: nouns:небо:sg_nom не'бо; nouns:небо:sg_acc не'бо
+звезда          default  1    1         source-headword         звезда́ nouns:звезда:accented звезда'
+  other readings: nouns:звезда:sg_nom звезда'
+луна            default  1    1         source-headword         луна́ nouns:луна:accented луна'
+  other readings: nouns:луна:sg_nom луна'
+облако          default  0    0         source-headword         о́блако nouns:облако:accented о'блако
+  other readings: nouns:облако:sg_nom о'блако; nouns:облако:sg_acc о'блако
+дождь           default  0    0         source-own-paradigm     до́ждь nouns:дождь:sg_nom до'ждь; nouns:дождь:sg_acc до'ждь
+снег            default  0    0         source-own-paradigm     сне́г nouns:снег:sg_nom сне'г; nouns:снег:sg_acc сне'г
+ветер           default  0    0         source-headword         ве́тер nouns:ветер:accented ве'тер
+  other readings: nouns:ветер:sg_nom ве'тер; nouns:ветер:sg_acc ве'тер
+река            default  1    1         source-headword         река́ nouns:река:accented река'
+  other readings: nouns:река:sg_nom река'
+море            default  0    0         source-headword         мо́ре nouns:море:accented мо'ре
+  other readings: nouns:море:sg_nom мо'ре; nouns:море:sg_acc мо'ре; nouns:море:sg_prep мо'ре
+лес             default  0    0         inferred-monosyllable   ле́с
+  note: Only one vowel; no external stress mark is needed.
+дерево          default  0    0         source-headword         де́рево nouns:дерево:accented де'рево
+  other readings: nouns:дерево:sg_nom де'рево; nouns:дерево:sg_acc де'рево
+цветок          default  1    1         source-headword         цвето́к nouns:цветок:accented цвето'к
+  other readings: nouns:цветок:sg_nom цвето'к; nouns:цветок:sg_acc цвето'к
+трава           default  1    1         source-headword         трава́ nouns:трава:accented трава'
+  other readings: nouns:трава:sg_nom трава'
+лист            default  0    0         source-own-paradigm     ли́ст nouns:лист:sg_nom ли'ст; nouns:лист:sg_acc ли'ст
+гора            default  1    1         source-headword         гора́ nouns:гора:accented гора'
+  other readings: nouns:гора:sg_nom гора'
+радуга          default  0    0         source-headword         ра́дуга nouns:радуга:accented ра'дуга
+  other readings: nouns:радуга:sg_nom ра'дуга
+сад             default  0    0         inferred-monosyllable   са́д
+  note: Only one vowel; no external stress mark is needed.
+мяч             default  0    0         inferred-monosyllable   мя́ч
+  note: Only one vowel; no external stress mark is needed.
+кукла           default  0    0         source-headword         ку́кла nouns:кукла:accented ку'кла
+  other readings: nouns:кукла:sg_nom ку'кла
+машинка         default  1    1         source-headword         маши́нка nouns:машинка:accented маши'нка
+  other readings: nouns:машинка:sg_nom маши'нка
+мишка           default  0    0         source-headword         ми́шка nouns:мишка:accented ми'шка
+  other readings: nouns:мишка:sg_nom ми'шка
+кубик           default  0    0         source-headword         ку́бик nouns:кубик:accented ку'бик
+  other readings: nouns:кубик:sg_nom ку'бик; nouns:кубик:sg_acc ку'бик
+пирамида        default  2    2         source-headword         пирами́да nouns:пирамида:accented пирами'да
+  other readings: nouns:пирамида:sg_nom пирами'да
+велосипед       default  3    3         source-headword         велосипе́д nouns:велосипед:accented велосипе'д
+  other readings: nouns:велосипед:sg_nom велосипе'д; nouns:велосипед:sg_acc велосипе'д
+самолёт         default  2    2         source-headword         самолё́т nouns:самолёт:accented самолёт
+  other readings: nouns:самолёт:sg_nom самолёт; nouns:самолёт:sg_acc самолёт
+поезд           default  0    0         source-headword         по́езд nouns:поезд:accented по'езд
+  other readings: nouns:поезд:sg_nom по'езд; nouns:поезд:sg_acc по'езд
+ракета          default  1    1         source-headword         раке́та nouns:ракета:accented раке'та
+  other readings: nouns:ракета:sg_nom раке'та
+играть          default  1    1         source-headword         игра́ть verbs:играть:accented игра'ть
+читать          default  1    1         source-headword         чита́ть verbs:читать:accented чита'ть
+писать          default  1    1         curated                 писа́ть verbs:писать:accented писа'ть
+  other readings: verbs:писать:accented пи'сать
+  note: Parent confirmed the app meaning is 'to write' (✍️, действия): писа́ть, not the homograph пи́сать ('to pee').
+рисовать        default  2    2         source-headword         рисова́ть verbs:рисовать:accented рисова'ть
+петь            default  0    0         inferred-monosyllable   пе́ть
+  note: Only one vowel; no external stress mark is needed.
+танцевать       default  2    2         source-headword         танцева́ть verbs:танцевать:accented танцева'ть
+бегать          default  0    0         source-headword         бе́гать verbs:бегать:accented бе'гать
+прыгать         default  0    0         source-headword         пры́гать verbs:прыгать:accented пры'гать
+спать           default  0    0         inferred-monosyllable   спа́ть
+  note: Only one vowel; no external stress mark is needed.
+пить            default  0    0         inferred-monosyllable   пи́ть
+  note: Only one vowel; no external stress mark is needed.
+говорить        default  2    2         source-headword         говори́ть verbs:говорить:accented говори'ть
+слушать         default  0    0         source-headword         слу́шать verbs:слушать:accented слу'шать
+смотреть        default  1    1         source-headword         смотре́ть verbs:смотреть:accented смотре'ть
+хорошо          default  2    2         source-headword         хорошо́ others:хорошо:accented хорошо'
+  other readings: adjectives:хороший:short_n хорошо'
+спасибо         default  1    1         source-headword         спаси́бо others:спасибо:accented спаси'бо
+пожалуйста      default  1    1         source-headword         пожа́луйста others:пожалуйста:accented пожа'луйста
+работа          default  1    1         source-headword         рабо́та nouns:работа:accented рабо'та
+  other readings: nouns:работа:sg_nom рабо'та
+город           default  0    0         source-headword         го́род nouns:город:accented го'род
+  other readings: nouns:город:sg_nom го'род; nouns:город:sg_acc го'род
+девочка         extra    0    0         source-headword         де́вочка nouns:девочка:accented де'вочка
+  other readings: nouns:девочка:sg_nom де'вочка
+мальчик         extra    0    0         source-headword         ма́льчик nouns:мальчик:accented ма'льчик
+  other readings: nouns:мальчик:sg_nom ма'льчик
+столы           extra    1    1         source-other-lemma      столы́ nouns:стол:pl_nom столы'; nouns:стол:pl_acc столы'
+города          extra    2    2         curated                 города́ nouns:город:pl_nom города'
+  other readings: nouns:город:sg_gen го'рода; nouns:город:pl_acc города'
+  note: Parent confirmed nominative plural: города́ (not genitive singular го́рода).
+руки            extra    0    0         curated                 ру́ки nouns:рука:pl_nom ру'ки
+  other readings: nouns:рука:sg_gen руки'; nouns:рука:pl_acc ру'ки
+  note: Parent confirmed nominative plural: ру́ки (not genitive singular руки́).
+воды            extra    0    0         curated                 во́ды nouns:вода:pl_nom во'ды
+  other readings: nouns:вода:sg_gen воды'; nouns:вода:pl_acc во'ды; nouns:вод:pl_nom во'ды
+  note: Parent confirmed nominative plural: во́ды (not genitive singular воды́).
+земли           extra    0    0         curated                 зе́мли nouns:земля:pl_nom зе'мли
+  other readings: nouns:земля:sg_gen земли'; nouns:земля:pl_acc зе'мли
+  note: Parent confirmed nominative plural: зе́мли (not genitive singular земли́).
+зимы            extra    0    0         curated                 зи́мы nouns:зима:pl_nom зи'мы
+  other readings: nouns:зима:sg_gen зимы'; nouns:зима:pl_acc зи'мы
+  note: Parent confirmed nominative plural: зи́мы (not genitive singular зимы́).
+земля           extra    1    1         source-headword         земля́ nouns:земля:accented земля'
+  other readings: nouns:земля:sg_nom земля'
+гусь            extra    0    0         source-own-paradigm     гу́сь nouns:гусь:sg_nom гу'сь
+конь            extra    0    0         source-own-paradigm     ко́нь nouns:конь:sg_nom ко'нь
+котёнок         extra    1    1         source-headword         котё́нок nouns:котёнок:accented котёнок
+  other readings: nouns:котёнок:sg_nom котёнок
+щенок           extra    1    1         source-headword         щено́к nouns:щенок:accented щено'к
+  other readings: nouns:щенок:sg_nom щено'к
+внук            extra    0    0         source-own-paradigm     вну́к nouns:внук:sg_nom вну'к
+внучка          extra    0    0         source-headword         вну́чка nouns:внучка:accented вну'чка
+  other readings: nouns:внучек:sg_gen вну'чка; nouns:внучек:sg_acc вну'чка; nouns:внучок:sg_gen внучка'
+тётя            extra    0    0         source-headword         тё́тя nouns:тётя:accented тётя
+  other readings: nouns:тётя:sg_nom тётя
+дядя            extra    0    0         source-headword         дя́дя nouns:дядя:accented дя'дя
+  other readings: nouns:дядя:sg_nom дя'дя
+друг            extra    0    0         inferred-monosyllable   дру́г
+  note: Only one vowel; no external stress mark is needed.
+подруга         extra    1    1         source-headword         подру́га nouns:подруга:accented подру'га
+  other readings: nouns:подруга:sg_nom подру'га
+
+Unresolved words: none

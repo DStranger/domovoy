@@ -7,7 +7,10 @@ Usage: node tests/dump-words.js | .venv/bin/python tests/gen-expected.py
 """
 import json
 import sys
+from pathlib import Path
 from rusyll.rusyll import word_to_syllables_safe
+
+TESTS = Path(__file__).resolve().parent
 
 VOWELS = "аеёиоуыэюя"
 MARK = "\u0301"
@@ -49,8 +52,8 @@ for w in words:
     stress_label = f"#{stress + 1}" if stress is not None else "?"
     sheet.append(f"{ru:15s} ->  {'|'.join(marked):30s} (stress vowel {stress_label})")
 
-with open("/Users/dstranger/dev/domovoy/tests/rusyll-expected.json", "w") as f:
+with (TESTS / "rusyll-expected.json").open("w", encoding="utf-8") as f:
     json.dump(expected, f, ensure_ascii=False, indent=1)
-with open("/Users/dstranger/dev/domovoy/tests/review-sheet.txt", "w") as f:
+with (TESTS / "review-sheet.txt").open("w", encoding="utf-8") as f:
     f.write("\n".join(sheet) + "\n")
 print(f"words={len(words)} -> tests/rusyll-expected.json + tests/review-sheet.txt written")

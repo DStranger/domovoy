@@ -1,0 +1,37 @@
+{
+  "писать": {
+    "stress": 1,
+    "reason": "Parent confirmed the app meaning is 'to write' (✍️, действия): писа́ть, not the homograph пи́сать ('to pee').",
+    "match": {
+      "table": "verbs",
+      "lemma": "писать",
+      "field": "accented",
+      "form": "писа'ть"
+    }
+  },
+  "города": {
+    "stress": 2,
+    "reason": "Parent confirmed nominative plural: города́ (not genitive singular го́рода).",
+    "match": { "table": "nouns", "lemma": "город", "field": "pl_nom" }
+  },
+  "руки": {
+    "stress": 0,
+    "reason": "Parent confirmed nominative plural: ру́ки (not genitive singular руки́).",
+    "match": { "table": "nouns", "lemma": "рука", "field": "pl_nom" }
+  },
+  "воды": {
+    "stress": 0,
+    "reason": "Parent confirmed nominative plural: во́ды (not genitive singular воды́).",
+    "match": { "table": "nouns", "lemma": "вода", "field": "pl_nom" }
+  },
+  "земли": {
+    "stress": 0,
+    "reason": "Parent confirmed nominative plural: зе́мли (not genitive singular земли́).",
+    "match": { "table": "nouns", "lemma": "земля", "field": "pl_nom" }
+  },
+  "зимы": {
+    "stress": 0,
+    "reason": "Parent confirmed nominative plural: зи́мы (not genitive singular зимы́).",
+    "match": { "table": "nouns", "lemma": "зима", "field": "pl_nom" }
+  }
+}
