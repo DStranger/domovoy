@@ -144,3 +144,41 @@ morphology (case marking, gender agreement, verb aspect).
   the originals before citing them anywhere public.
 - Her individual profile may differ from group patterns — that is exactly
   what the gap check is for.
+
+## 10. Russian stress and vowel reduction (added after the gap check)
+
+Gap-check result (parent report): her main speaking problems are **cases** and
+**word stress (ударение)**; in reading, stress plus **vowel reduction** —
+unstressed **о** pronounced as "a" (акание / akanye).
+
+Linguistics (well-sourced):
+- **Akanye**: unstressed /o/ and /a/ merge; the letter о is a clear [o] only
+  when stressed, otherwise it reduces toward an "a"-like [ɐ] just before the
+  stress and a schwa [ə] elsewhere. Examples: молоко́ [məlɐˈko] ("малако"),
+  вода́ [vɐˈda].
+  - https://en.wikipedia.org/wiki/Akanye
+  - https://en.wikipedia.org/wiki/Vowel_reduction_in_Russian
+  - https://elon.io/grammar/russian/pronunciation/vowel-reduction-akanye
+- Consequence: **to read a Russian word aloud correctly you must know where
+  the stress falls** — reduction depends on stress position. Dutch does not
+  reduce vowels this way, so this is a genuinely new skill for a
+  Dutch-dominant child. This explains why stress shows up in both her
+  speaking and her reading.
+- Word stress in Russian is **lexically unpredictable and can be mobile**
+  across forms (стол → столы́); stress marks (знак ударения, ´ over the
+  vowel, e.g. молокó) are used in dictionaries and learning materials.
+  - https://en.wikipedia.org/wiki/Stress_(linguistics)
+
+Teaching methods (standard pedagogy, lightly sourced — practice, not proven
+evidence): clap/tap the stressed syllable, color-code it, minimal pairs
+differing only in stress (за́мок / замо́к), children's books with stress
+marks, word-family practice for mobile stress.
+
+Design consequences:
+- **Stress game**: hear the word → tap the stressed syllable; then read the
+  word with a stress mark aloud (record-and-compare against the parent's
+  model, which naturally contains correct reduction); later without the mark;
+  word families with mobile stress (стол → столы́).
+- Parent screen stores the stressed-syllable index per word.
+- **Case game** stays priority #2 (documented heritage-Russian weakness,
+  section 2); start with high-frequency accusative and genitive patterns.
