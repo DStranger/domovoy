@@ -1,0 +1,153 @@
+total=128 agree=107 disagree=21
+
+мама            stress=0  lib=ма|ма                  cur=ма|ма                  SAME lib_stress_chip=ма       cur_stress_chip=ма
+папа            stress=0  lib=па|па                  cur=па|па                  SAME lib_stress_chip=па       cur_stress_chip=па
+бабушка         stress=0  lib=ба|бу|шка              cur=ба|бу|шка              SAME lib_stress_chip=ба       cur_stress_chip=ба
+дедушка         stress=0  lib=де|ду|шка              cur=де|ду|шка              SAME lib_stress_chip=де       cur_stress_chip=де
+брат            stress=0  lib=брат                   cur=брат                   SAME lib_stress_chip=брат     cur_stress_chip=брат
+сестра          stress=1  lib=се|стра                cur=се|стра                SAME lib_stress_chip=стра     cur_stress_chip=стра
+сын             stress=0  lib=сын                    cur=сын                    SAME lib_stress_chip=сын      cur_stress_chip=сын
+дочь            stress=0  lib=дочь                   cur=дочь                   SAME lib_stress_chip=дочь     cur_stress_chip=дочь
+кошка           stress=0  lib=ко|шка                 cur=ко|шка                 SAME lib_stress_chip=ко       cur_stress_chip=ко
+собака          stress=1  lib=со|ба|ка               cur=со|ба|ка               SAME lib_stress_chip=ба       cur_stress_chip=ба
+корова          stress=1  lib=ко|ро|ва               cur=ко|ро|ва               SAME lib_stress_chip=ро       cur_stress_chip=ро
+лошадь          stress=0  lib=ло|шадь                cur=ло|шадь                SAME lib_stress_chip=ло       cur_stress_chip=ло
+свинья          stress=1  lib=свинь|я                cur=сви|нья                DIFF lib_stress_chip=я        cur_stress_chip=нья
+коза            stress=1  lib=ко|за                  cur=ко|за                  SAME lib_stress_chip=за       cur_stress_chip=за
+овца            stress=1  lib=о|вца                  cur=о|вца                  SAME lib_stress_chip=вца      cur_stress_chip=вца
+курица          stress=0  lib=ку|ри|ца               cur=ку|ри|ца               SAME lib_stress_chip=ку       cur_stress_chip=ку
+петух           stress=0  lib=пе|тух                 cur=пе|тух                 SAME lib_stress_chip=пе       cur_stress_chip=пе
+утка            stress=0  lib=у|тка                  cur=у|тка                  SAME lib_stress_chip=у        cur_stress_chip=у
+рыбка           stress=0  lib=ры|бка                 cur=ры|бка                 SAME lib_stress_chip=ры       cur_stress_chip=ры
+заяц            stress=0  lib=за|яц                  cur=за|яц                  SAME lib_stress_chip=за       cur_stress_chip=за
+лиса            stress=1  lib=ли|са                  cur=ли|са                  SAME lib_stress_chip=са       cur_stress_chip=са
+медведь         stress=1  lib=ме|дведь               cur=ме|дведь               SAME lib_stress_chip=дведь    cur_stress_chip=дведь
+ёжик            stress=0  lib=ё|жик                  cur=ё|жик                  SAME lib_stress_chip=ё        cur_stress_chip=ё
+белка           stress=0  lib=бел|ка                 cur=бе|лка                 DIFF lib_stress_chip=бел      cur_stress_chip=бе
+мышка           stress=0  lib=мы|шка                 cur=мы|шка                 SAME lib_stress_chip=мы       cur_stress_chip=мы
+слон            stress=0  lib=слон                   cur=слон                   SAME lib_stress_chip=слон     cur_stress_chip=слон
+тигр            stress=0  lib=тигр                   cur=тигр                   SAME lib_stress_chip=тигр     cur_stress_chip=тигр
+волк            stress=0  lib=волк                   cur=волк                   SAME lib_stress_chip=волк     cur_stress_chip=волк
+обезьяна        stress=2  lib=о|бе|зья|на            cur=о|бе|зья|на            SAME lib_stress_chip=зья      cur_stress_chip=зья
+попугай         stress=2  lib=по|пу|гай              cur=по|пу|гай              SAME lib_stress_chip=гай      cur_stress_chip=гай
+молоко          stress=2  lib=мо|ло|ко               cur=мо|ло|ко               SAME lib_stress_chip=ко       cur_stress_chip=ко
+хлеб            stress=0  lib=хлеб                   cur=хлеб                   SAME lib_stress_chip=хлеб     cur_stress_chip=хлеб
+сыр             stress=0  lib=сыр                    cur=сыр                    SAME lib_stress_chip=сыр      cur_stress_chip=сыр
+мясо            stress=0  lib=мя|со                  cur=мя|со                  SAME lib_stress_chip=мя       cur_stress_chip=мя
+рыба            stress=0  lib=ры|ба                  cur=ры|ба                  SAME lib_stress_chip=ры       cur_stress_chip=ры
+суп             stress=0  lib=суп                    cur=суп                    SAME lib_stress_chip=суп      cur_stress_chip=суп
+каша            stress=0  lib=ка|ша                  cur=ка|ша                  SAME lib_stress_chip=ка       cur_stress_chip=ка
+яйцо            stress=1  lib=яй|цо                  cur=я|йцо                  DIFF lib_stress_chip=цо       cur_stress_chip=йцо
+яблоко          stress=0  lib=я|бло|ко               cur=я|бло|ко               SAME lib_stress_chip=я        cur_stress_chip=я
+банан           stress=1  lib=ба|нан                 cur=ба|нан                 SAME lib_stress_chip=нан      cur_stress_chip=нан
+апельсин        stress=2  lib=а|пель|син             cur=а|пе|льсин             DIFF lib_stress_chip=син      cur_stress_chip=льсин
+виноград        stress=2  lib=ви|но|град             cur=ви|но|град             SAME lib_stress_chip=град     cur_stress_chip=град
+клубника        stress=1  lib=клу|бни|ка             cur=клу|бни|ка             SAME lib_stress_chip=бни      cur_stress_chip=бни
+вишня           stress=0  lib=ви|шня                 cur=ви|шня                 SAME lib_stress_chip=ви       cur_stress_chip=ви
+арбуз           stress=1  lib=ар|буз                 cur=а|рбуз                 DIFF lib_stress_chip=буз      cur_stress_chip=рбуз
+дыня            stress=0  lib=ды|ня                  cur=ды|ня                  SAME lib_stress_chip=ды       cur_stress_chip=ды
+морковь         stress=1  lib=мор|ковь               cur=мо|рковь               DIFF lib_stress_chip=ковь     cur_stress_chip=рковь
+картошка        stress=1  lib=кар|то|шка             cur=ка|рто|шка             DIFF lib_stress_chip=то       cur_stress_chip=рто
+помидор         stress=2  lib=по|ми|дор              cur=по|ми|дор              SAME lib_stress_chip=дор      cur_stress_chip=дор
+огурец          stress=2  lib=о|гу|рец               cur=о|гу|рец               SAME lib_stress_chip=рец      cur_stress_chip=рец
+капуста         stress=1  lib=ка|пу|ста              cur=ка|пу|ста              SAME lib_stress_chip=пу       cur_stress_chip=пу
+лук             stress=0  lib=лук                    cur=лук                    SAME lib_stress_chip=лук      cur_stress_chip=лук
+чай             stress=0  lib=чай                    cur=чай                    SAME lib_stress_chip=чай      cur_stress_chip=чай
+кофе            stress=0  lib=ко|фе                  cur=ко|фе                  SAME lib_stress_chip=ко       cur_stress_chip=ко
+сок             stress=0  lib=сок                    cur=сок                    SAME lib_stress_chip=сок      cur_stress_chip=сок
+торт            stress=0  lib=торт                   cur=торт                   SAME lib_stress_chip=торт     cur_stress_chip=торт
+конфета         stress=1  lib=кон|фе|та              cur=ко|нфе|та              DIFF lib_stress_chip=фе       cur_stress_chip=нфе
+мороженое       stress=1  lib=мо|ро|же|но|е          cur=мо|ро|же|но|е          SAME lib_stress_chip=ро       cur_stress_chip=ро
+пельмени        stress=1  lib=пель|ме|ни             cur=пе|льме|ни             DIFF lib_stress_chip=ме       cur_stress_chip=льме
+блины           stress=1  lib=бли|ны                 cur=бли|ны                 SAME lib_stress_chip=ны       cur_stress_chip=ны
+дом             stress=0  lib=дом                    cur=дом                    SAME lib_stress_chip=дом      cur_stress_chip=дом
+окно            stress=1  lib=о|кно                  cur=о|кно                  SAME lib_stress_chip=кно      cur_stress_chip=кно
+дверь           stress=0  lib=дверь                  cur=дверь                  SAME lib_stress_chip=дверь    cur_stress_chip=дверь
+стол            stress=0  lib=стол                   cur=стол                   SAME lib_stress_chip=стол     cur_stress_chip=стол
+стул            stress=0  lib=стул                   cur=стул                   SAME lib_stress_chip=стул     cur_stress_chip=стул
+кровать         stress=1  lib=кро|вать               cur=кро|вать               SAME lib_stress_chip=вать     cur_stress_chip=вать
+лампа           stress=0  lib=лам|па                 cur=ла|мпа                 DIFF lib_stress_chip=лам      cur_stress_chip=ла
+картина         stress=1  lib=кар|ти|на              cur=ка|рти|на              DIFF lib_stress_chip=ти       cur_stress_chip=рти
+зеркало         stress=1  lib=зер|ка|ло              cur=зе|рка|ло              DIFF lib_stress_chip=ка       cur_stress_chip=рка
+чайник          stress=0  lib=чай|ник                cur=ча|йник                DIFF lib_stress_chip=чай      cur_stress_chip=ча
+кастрюля        stress=1  lib=ка|стрю|ля             cur=ка|стрю|ля             SAME lib_stress_chip=стрю     cur_stress_chip=стрю
+тарелка         stress=1  lib=та|рел|ка              cur=та|ре|лка              DIFF lib_stress_chip=рел      cur_stress_chip=ре
+ложка           stress=0  lib=ло|жка                 cur=ло|жка                 SAME lib_stress_chip=ло       cur_stress_chip=ло
+вилка           stress=0  lib=вил|ка                 cur=ви|лка                 DIFF lib_stress_chip=вил      cur_stress_chip=ви
+нож             stress=0  lib=нож                    cur=нож                    SAME lib_stress_chip=нож      cur_stress_chip=нож
+книга           stress=0  lib=кни|га                 cur=кни|га                 SAME lib_stress_chip=кни      cur_stress_chip=кни
+ручка           stress=0  lib=ру|чка                 cur=ру|чка                 SAME lib_stress_chip=ру       cur_stress_chip=ру
+карандаш        stress=2  lib=ка|ран|даш             cur=ка|ра|ндаш             DIFF lib_stress_chip=даш      cur_stress_chip=ндаш
+тетрадь         stress=1  lib=те|традь               cur=те|традь               SAME lib_stress_chip=традь    cur_stress_chip=традь
+сумка           stress=0  lib=сум|ка                 cur=су|мка                 DIFF lib_stress_chip=сум      cur_stress_chip=су
+ключ            stress=0  lib=ключ                   cur=ключ                   SAME lib_stress_chip=ключ     cur_stress_chip=ключ
+лестница        stress=0  lib=ле|стни|ца             cur=ле|стни|ца             SAME lib_stress_chip=ле       cur_stress_chip=ле
+солнце          stress=0  lib=сол|нце                cur=со|лнце                DIFF lib_stress_chip=сол      cur_stress_chip=со
+небо            stress=0  lib=не|бо                  cur=не|бо                  SAME lib_stress_chip=не       cur_stress_chip=не
+звезда          stress=1  lib=зве|зда                cur=зве|зда                SAME lib_stress_chip=зда      cur_stress_chip=зда
+луна            stress=0  lib=лу|на                  cur=лу|на                  SAME lib_stress_chip=лу       cur_stress_chip=лу
+облако          stress=0  lib=о|бла|ко               cur=о|бла|ко               SAME lib_stress_chip=о        cur_stress_chip=о
+дождь           stress=0  lib=дождь                  cur=дождь                  SAME lib_stress_chip=дождь    cur_stress_chip=дождь
+снег            stress=0  lib=снег                   cur=снег                   SAME lib_stress_chip=снег     cur_stress_chip=снег
+ветер           stress=0  lib=ве|тер                 cur=ве|тер                 SAME lib_stress_chip=ве       cur_stress_chip=ве
+река            stress=1  lib=ре|ка                  cur=ре|ка                  SAME lib_stress_chip=ка       cur_stress_chip=ка
+море            stress=0  lib=мо|ре                  cur=мо|ре                  SAME lib_stress_chip=мо       cur_stress_chip=мо
+лес             stress=0  lib=лес                    cur=лес                    SAME lib_stress_chip=лес      cur_stress_chip=лес
+дерево          stress=0  lib=де|ре|во               cur=де|ре|во               SAME lib_stress_chip=де       cur_stress_chip=де
+цветок          stress=1  lib=цве|ток                cur=цве|ток                SAME lib_stress_chip=ток      cur_stress_chip=ток
+трава           stress=0  lib=тра|ва                 cur=тра|ва                 SAME lib_stress_chip=тра      cur_stress_chip=тра
+лист            stress=0  lib=лист                   cur=лист                   SAME lib_stress_chip=лист     cur_stress_chip=лист
+гора            stress=1  lib=го|ра                  cur=го|ра                  SAME lib_stress_chip=ра       cur_stress_chip=ра
+радуга          stress=0  lib=ра|ду|га               cur=ра|ду|га               SAME lib_stress_chip=ра       cur_stress_chip=ра
+сад             stress=0  lib=сад                    cur=сад                    SAME lib_stress_chip=сад      cur_stress_chip=сад
+мяч             stress=0  lib=мяч                    cur=мяч                    SAME lib_stress_chip=мяч      cur_stress_chip=мяч
+кукла           stress=0  lib=ку|кла                 cur=ку|кла                 SAME lib_stress_chip=ку       cur_stress_chip=ку
+машинка         stress=1  lib=ма|шин|ка              cur=ма|ши|нка              DIFF lib_stress_chip=шин      cur_stress_chip=ши
+мишка           stress=0  lib=ми|шка                 cur=ми|шка                 SAME lib_stress_chip=ми       cur_stress_chip=ми
+кубик           stress=0  lib=ку|бик                 cur=ку|бик                 SAME lib_stress_chip=ку       cur_stress_chip=ку
+пирамида        stress=2  lib=пи|ра|ми|да            cur=пи|ра|ми|да            SAME lib_stress_chip=ми       cur_stress_chip=ми
+велосипед       stress=3  lib=ве|ло|си|пед           cur=ве|ло|си|пед           SAME lib_stress_chip=пед      cur_stress_chip=пед
+самолёт         stress=2  lib=са|мо|лёт              cur=са|мо|лёт              SAME lib_stress_chip=лёт      cur_stress_chip=лёт
+поезд           stress=0  lib=по|езд                 cur=по|езд                 SAME lib_stress_chip=по       cur_stress_chip=по
+ракета          stress=1  lib=ра|ке|та               cur=ра|ке|та               SAME lib_stress_chip=ке       cur_stress_chip=ке
+играть          stress=1  lib=и|грать                cur=и|грать                SAME lib_stress_chip=грать    cur_stress_chip=грать
+читать          stress=0  lib=чи|тать                cur=чи|тать                SAME lib_stress_chip=чи       cur_stress_chip=чи
+писать          stress=1  lib=пи|сать                cur=пи|сать                SAME lib_stress_chip=сать     cur_stress_chip=сать
+рисовать        stress=2  lib=ри|со|вать             cur=ри|со|вать             SAME lib_stress_chip=вать     cur_stress_chip=вать
+петь            stress=0  lib=петь                   cur=петь                   SAME lib_stress_chip=петь     cur_stress_chip=петь
+танцевать       stress=2  lib=тан|це|вать            cur=та|нце|вать            DIFF lib_stress_chip=вать     cur_stress_chip=вать
+бегать          stress=0  lib=бе|гать                cur=бе|гать                SAME lib_stress_chip=бе       cur_stress_chip=бе
+прыгать         stress=0  lib=пры|гать               cur=пры|гать               SAME lib_stress_chip=пры      cur_stress_chip=пры
+спать           stress=0  lib=спать                  cur=спать                  SAME lib_stress_chip=спать    cur_stress_chip=спать
+пить            stress=0  lib=пить                   cur=пить                   SAME lib_stress_chip=пить     cur_stress_chip=пить
+говорить        stress=2  lib=го|во|рить             cur=го|во|рить             SAME lib_stress_chip=рить     cur_stress_chip=рить
+слушать         stress=0  lib=слу|шать               cur=слу|шать               SAME lib_stress_chip=слу      cur_stress_chip=слу
+смотреть        stress=1  lib=смо|треть              cur=смо|треть              SAME lib_stress_chip=треть    cur_stress_chip=треть
+хорошо          stress=2  lib=хо|ро|шо               cur=хо|ро|шо               SAME lib_stress_chip=шо       cur_stress_chip=шо
+спасибо         stress=1  lib=спа|си|бо              cur=спа|си|бо              SAME lib_stress_chip=си       cur_stress_chip=си
+пожалуйста      stress=1  lib=по|жа|луй|ста          cur=по|жа|лу|йста          DIFF lib_stress_chip=жа       cur_stress_chip=жа
+работа          stress=1  lib=ра|бо|та               cur=ра|бо|та               SAME lib_stress_chip=бо       cur_stress_chip=бо
+город           stress=0  lib=го|род                 cur=го|род                 SAME lib_stress_chip=го       cur_stress_chip=го
+
+=== DISAGREEMENTS (rusyll vs current app splitter) ===
+свинья          rusyll=свинь|я                current=сви|нья
+белка           rusyll=бел|ка                 current=бе|лка
+яйцо            rusyll=яй|цо                  current=я|йцо
+апельсин        rusyll=а|пель|син             current=а|пе|льсин
+арбуз           rusyll=ар|буз                 current=а|рбуз
+морковь         rusyll=мор|ковь               current=мо|рковь
+картошка        rusyll=кар|то|шка             current=ка|рто|шка
+конфета         rusyll=кон|фе|та              current=ко|нфе|та
+пельмени        rusyll=пель|ме|ни             current=пе|льме|ни
+лампа           rusyll=лам|па                 current=ла|мпа
+картина         rusyll=кар|ти|на              current=ка|рти|на
+зеркало         rusyll=зер|ка|ло              current=зе|рка|ло
+чайник          rusyll=чай|ник                current=ча|йник
+тарелка         rusyll=та|рел|ка              current=та|ре|лка
+вилка           rusyll=вил|ка                 current=ви|лка
+карандаш        rusyll=ка|ран|даш             current=ка|ра|ндаш
+сумка           rusyll=сум|ка                 current=су|мка
+солнце          rusyll=сол|нце                current=со|лнце
+машинка         rusyll=ма|шин|ка              current=ма|ши|нка
+танцевать       rusyll=тан|це|вать            current=та|нце|вать
+пожалуйста      rusyll=по|жа|луй|ста          current=по|жа|лу|йста
