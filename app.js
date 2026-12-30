@@ -29,7 +29,7 @@ const WORDS_DATA = [
   { ru: 'коза', emoji: '🐐', cat: 'животные', stress: 1 },
   { ru: 'овца', emoji: '🐑', cat: 'животные', stress: 1 },
   { ru: 'курица', emoji: '🐔', cat: 'животные', stress: 0 },
-  { ru: 'петух', emoji: '🐓', cat: 'животные', stress: 0 },
+  { ru: 'петух', emoji: '🐓', cat: 'животные', stress: 1 },
   { ru: 'утка', emoji: '🦆', cat: 'животные', stress: 0 },
   { ru: 'рыбка', emoji: '🐟', cat: 'животные', stress: 0 },
   { ru: 'заяц', emoji: '🐰', cat: 'животные', stress: 0 },

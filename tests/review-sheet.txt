@@ -17,7 +17,7 @@ Please check each line; note corrections as: word -> correct|split
 коза            ->  ко|за́                         (stress vowel #2)
 овца            ->  о|вца́                         (stress vowel #2)
 курица          ->  ку́|ри|ца                      (stress vowel #1)
-петух           ->  пе́|тух                        (stress vowel #1)
+петух           ->  пе|ту́х                        (stress vowel #2)
 утка            ->  у́|тка                         (stress vowel #1)
 рыбка           ->  ры́|бка                        (stress vowel #1)
 заяц            ->  за́|яц                         (stress vowel #1)
