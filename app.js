@@ -79,6 +79,10 @@ async function toggleRecord() {
     recorder.stop();
     return;
   }
+  if (!window.isSecureContext) {
+    setStatus('Открой страницу через localhost или https. / Open de pagina via localhost of https.');
+    return;
+  }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     setStatus('Микрофон недоступен в этом браузере. / Microfoon niet beschikbaar in deze browser.');
     return;
@@ -104,7 +108,15 @@ async function toggleRecord() {
     btn.innerHTML = '⏹ Стоп<small>Stop</small>';
     setStatus('Говори! / Prat maar!');
   } catch (e) {
-    setStatus('Нет доступа к микрофону. / Geen toegang tot de microfoon.');
+    const name = e && e.name ? e.name : 'Error';
+    const hints = {
+      NotAllowedError: 'Разреши микрофон в настройках браузера / Sta de microfoon toe in de browserinstellingen',
+      NotFoundError: 'Микрофон не найден / Geen microfoon gevonden',
+      NotReadableError: 'Микрофон занят другой программой / Microfoon wordt door een andere app gebruikt',
+      SecurityError: 'Открой через localhost или https / Open via localhost of https',
+    };
+    setStatus((hints[name] || 'Нет доступа к микрофону / Geen microfoontoegang') + ' (' + name + ')');
+    console.log('getUserMedia failed:', e);
   }
 }
 
