@@ -1,0 +1,1489 @@
+{
+ "model": "silero_tts/ru/v5_6_ru",
+ "voice": "xenia",
+ "sampleRate": 48000,
+ "words": [
+  {
+   "ru": "мама",
+   "cat": "семья",
+   "emoji": "👩",
+   "stress": 0,
+   "text": "м+ама",
+   "file": "мама.mp3",
+   "seconds": 0.5
+  },
+  {
+   "ru": "папа",
+   "cat": "семья",
+   "emoji": "👨",
+   "stress": 0,
+   "text": "п+апа",
+   "file": "папа.mp3",
+   "seconds": 0.46
+  },
+  {
+   "ru": "бабушка",
+   "cat": "семья",
+   "emoji": "👵",
+   "stress": 0,
+   "text": "б+абушка",
+   "file": "бабушка.mp3",
+   "seconds": 0.66
+  },
+  {
+   "ru": "дедушка",
+   "cat": "семья",
+   "emoji": "👴",
+   "stress": 0,
+   "text": "д+едушка",
+   "file": "дедушка.mp3",
+   "seconds": 0.65
+  },
+  {
+   "ru": "брат",
+   "cat": "семья",
+   "emoji": "👦",
+   "stress": 0,
+   "text": "бр+ат",
+   "file": "брат.mp3",
+   "seconds": 0.5
+  },
+  {
+   "ru": "сестра",
+   "cat": "семья",
+   "emoji": "👧",
+   "stress": 1,
+   "text": "сестр+а",
+   "file": "сестра.mp3",
+   "seconds": 0.59
+  },
+  {
+   "ru": "сын",
+   "cat": "семья",
+   "emoji": "🧒",
+   "stress": 0,
+   "text": "с+ын",
+   "file": "сын.mp3",
+   "seconds": 0.54
+  },
+  {
+   "ru": "дочь",
+   "cat": "семья",
+   "emoji": "👩‍🦰",
+   "stress": 0,
+   "text": "д+очь",
+   "file": "дочь.mp3",
+   "seconds": 0.47
+  },
+  {
+   "ru": "кошка",
+   "cat": "животные",
+   "emoji": "🐱",
+   "stress": 0,
+   "text": "к+ошка",
+   "file": "кошка.mp3",
+   "seconds": 0.55
+  },
+  {
+   "ru": "собака",
+   "cat": "животные",
+   "emoji": "🐶",
+   "stress": 1,
+   "text": "соб+ака",
+   "file": "собака.mp3",
+   "seconds": 0.7
+  },
+  {
+   "ru": "корова",
+   "cat": "животные",
+   "emoji": "🐄",
+   "stress": 1,
+   "text": "кор+ова",
+   "file": "корова.mp3",
+   "seconds": 0.55
+  },
+  {
+   "ru": "лошадь",
+   "cat": "животные",
+   "emoji": "🐴",
+   "stress": 0,
+   "text": "л+ошадь",
+   "file": "лошадь.mp3",
+   "seconds": 0.6
+  },
+  {
+   "ru": "свинья",
+   "cat": "животные",
+   "emoji": "🐷",
+   "stress": 1,
+   "text": "свинь+я",
+   "file": "свинья.mp3",
+   "seconds": 0.6
+  },
+  {
+   "ru": "коза",
+   "cat": "животные",
+   "emoji": "🐐",
+   "stress": 1,
+   "text": "коз+а",
+   "file": "коза.mp3",
+   "seconds": 0.45
+  },
+  {
+   "ru": "овца",
+   "cat": "животные",
+   "emoji": "🐑",
+   "stress": 1,
+   "text": "овц+а",
+   "file": "овца.mp3",
+   "seconds": 0.54
+  },
+  {
+   "ru": "курица",
+   "cat": "животные",
+   "emoji": "🐔",
+   "stress": 0,
+   "text": "к+урица",
+   "file": "курица.mp3",
+   "seconds": 0.68
+  },
+  {
+   "ru": "петух",
+   "cat": "животные",
+   "emoji": "🐓",
+   "stress": 1,
+   "text": "пет+ух",
+   "file": "петух.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "утка",
+   "cat": "животные",
+   "emoji": "🦆",
+   "stress": 0,
+   "text": "+утка",
+   "file": "утка.mp3",
+   "seconds": 0.53
+  },
+  {
+   "ru": "рыбка",
+   "cat": "животные",
+   "emoji": "🐟",
+   "stress": 0,
+   "text": "р+ыбка",
+   "file": "рыбка.mp3",
+   "seconds": 0.59
+  },
+  {
+   "ru": "заяц",
+   "cat": "животные",
+   "emoji": "🐰",
+   "stress": 0,
+   "text": "з+аяц",
+   "file": "заяц.mp3",
+   "seconds": 0.59
+  },
+  {
+   "ru": "лиса",
+   "cat": "животные",
+   "emoji": "🦊",
+   "stress": 1,
+   "text": "лис+а",
+   "file": "лиса.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "медведь",
+   "cat": "животные",
+   "emoji": "🐻",
+   "stress": 1,
+   "text": "медв+едь",
+   "file": "медведь.mp3",
+   "seconds": 0.64
+  },
+  {
+   "ru": "ёжик",
+   "cat": "животные",
+   "emoji": "🦔",
+   "stress": 0,
+   "text": "+ёжик",
+   "file": "ёжик.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "белка",
+   "cat": "животные",
+   "emoji": "🐿️",
+   "stress": 0,
+   "text": "б+елка",
+   "file": "белка.mp3",
+   "seconds": 0.61
+  },
+  {
+   "ru": "мышка",
+   "cat": "животные",
+   "emoji": "🐭",
+   "stress": 0,
+   "text": "м+ышка",
+   "file": "мышка.mp3",
+   "seconds": 0.57
+  },
+  {
+   "ru": "слон",
+   "cat": "животные",
+   "emoji": "🐘",
+   "stress": 0,
+   "text": "сл+он",
+   "file": "слон.mp3",
+   "seconds": 0.59
+  },
+  {
+   "ru": "тигр",
+   "cat": "животные",
+   "emoji": "🐯",
+   "stress": 0,
+   "text": "т+игр",
+   "file": "тигр.mp3",
+   "seconds": 0.49
+  },
+  {
+   "ru": "волк",
+   "cat": "животные",
+   "emoji": "🐺",
+   "stress": 0,
+   "text": "в+олк",
+   "file": "волк.mp3",
+   "seconds": 0.54
+  },
+  {
+   "ru": "обезьяна",
+   "cat": "животные",
+   "emoji": "🐵",
+   "stress": 2,
+   "text": "обезь+яна",
+   "file": "обезьяна.mp3",
+   "seconds": 0.79
+  },
+  {
+   "ru": "попугай",
+   "cat": "животные",
+   "emoji": "🦜",
+   "stress": 2,
+   "text": "попуг+ай",
+   "file": "попугай.mp3",
+   "seconds": 0.68
+  },
+  {
+   "ru": "молоко",
+   "cat": "еда",
+   "emoji": "🥛",
+   "stress": 2,
+   "text": "молок+о",
+   "file": "молоко.mp3",
+   "seconds": 0.61
+  },
+  {
+   "ru": "хлеб",
+   "cat": "еда",
+   "emoji": "🍞",
+   "stress": 0,
+   "text": "хл+еб",
+   "file": "хлеб.mp3",
+   "seconds": 0.54
+  },
+  {
+   "ru": "сыр",
+   "cat": "еда",
+   "emoji": "🧀",
+   "stress": 0,
+   "text": "с+ыр",
+   "file": "сыр.mp3",
+   "seconds": 0.49
+  },
+  {
+   "ru": "мясо",
+   "cat": "еда",
+   "emoji": "🍖",
+   "stress": 0,
+   "text": "м+ясо",
+   "file": "мясо.mp3",
+   "seconds": 0.55
+  },
+  {
+   "ru": "рыба",
+   "cat": "еда",
+   "emoji": "🐠",
+   "stress": 0,
+   "text": "р+ыба",
+   "file": "рыба.mp3",
+   "seconds": 0.49
+  },
+  {
+   "ru": "суп",
+   "cat": "еда",
+   "emoji": "🍜",
+   "stress": 0,
+   "text": "с+уп",
+   "file": "суп.mp3",
+   "seconds": 0.49
+  },
+  {
+   "ru": "каша",
+   "cat": "еда",
+   "emoji": "🍚",
+   "stress": 0,
+   "text": "к+аша",
+   "file": "каша.mp3",
+   "seconds": 0.51
+  },
+  {
+   "ru": "яйцо",
+   "cat": "еда",
+   "emoji": "🥚",
+   "stress": 1,
+   "text": "яйц+о",
+   "file": "яйцо.mp3",
+   "seconds": 0.47
+  },
+  {
+   "ru": "яблоко",
+   "cat": "еда",
+   "emoji": "🍎",
+   "stress": 0,
+   "text": "+яблоко",
+   "file": "яблоко.mp3",
+   "seconds": 0.65
+  },
+  {
+   "ru": "банан",
+   "cat": "еда",
+   "emoji": "🍌",
+   "stress": 1,
+   "text": "бан+ан",
+   "file": "банан.mp3",
+   "seconds": 0.62
+  },
+  {
+   "ru": "апельсин",
+   "cat": "еда",
+   "emoji": "🍊",
+   "stress": 2,
+   "text": "апельс+ин",
+   "file": "апельсин.mp3",
+   "seconds": 0.74
+  },
+  {
+   "ru": "виноград",
+   "cat": "еда",
+   "emoji": "🍇",
+   "stress": 2,
+   "text": "виногр+ад",
+   "file": "виноград.mp3",
+   "seconds": 0.71
+  },
+  {
+   "ru": "клубника",
+   "cat": "еда",
+   "emoji": "🍓",
+   "stress": 1,
+   "text": "клубн+ика",
+   "file": "клубника.mp3",
+   "seconds": 0.72
+  },
+  {
+   "ru": "вишня",
+   "cat": "еда",
+   "emoji": "🍒",
+   "stress": 0,
+   "text": "в+ишня",
+   "file": "вишня.mp3",
+   "seconds": 0.57
+  },
+  {
+   "ru": "арбуз",
+   "cat": "еда",
+   "emoji": "🍉",
+   "stress": 1,
+   "text": "арб+уз",
+   "file": "арбуз.mp3",
+   "seconds": 0.62
+  },
+  {
+   "ru": "дыня",
+   "cat": "еда",
+   "emoji": "🍈",
+   "stress": 0,
+   "text": "д+ыня",
+   "file": "дыня.mp3",
+   "seconds": 0.5
+  },
+  {
+   "ru": "морковь",
+   "cat": "еда",
+   "emoji": "🥕",
+   "stress": 1,
+   "text": "морк+овь",
+   "file": "морковь.mp3",
+   "seconds": 0.7
+  },
+  {
+   "ru": "картошка",
+   "cat": "еда",
+   "emoji": "🥔",
+   "stress": 1,
+   "text": "карт+ошка",
+   "file": "картошка.mp3",
+   "seconds": 0.7
+  },
+  {
+   "ru": "помидор",
+   "cat": "еда",
+   "emoji": "🍅",
+   "stress": 2,
+   "text": "помид+ор",
+   "file": "помидор.mp3",
+   "seconds": 0.65
+  },
+  {
+   "ru": "огурец",
+   "cat": "еда",
+   "emoji": "🥒",
+   "stress": 2,
+   "text": "огур+ец",
+   "file": "огурец.mp3",
+   "seconds": 0.61
+  },
+  {
+   "ru": "капуста",
+   "cat": "еда",
+   "emoji": "🥬",
+   "stress": 1,
+   "text": "кап+уста",
+   "file": "капуста.mp3",
+   "seconds": 0.68
+  },
+  {
+   "ru": "лук",
+   "cat": "еда",
+   "emoji": "🧅",
+   "stress": 0,
+   "text": "л+ук",
+   "file": "лук.mp3",
+   "seconds": 0.46
+  },
+  {
+   "ru": "чай",
+   "cat": "еда",
+   "emoji": "🍵",
+   "stress": 0,
+   "text": "ч+ай",
+   "file": "чай.mp3",
+   "seconds": 0.45
+  },
+  {
+   "ru": "кофе",
+   "cat": "еда",
+   "emoji": "☕",
+   "stress": 0,
+   "text": "к+офе",
+   "file": "кофе.mp3",
+   "seconds": 0.5
+  },
+  {
+   "ru": "сок",
+   "cat": "еда",
+   "emoji": "🧃",
+   "stress": 0,
+   "text": "с+ок",
+   "file": "сок.mp3",
+   "seconds": 0.5
+  },
+  {
+   "ru": "вода",
+   "cat": "еда",
+   "emoji": "💧",
+   "stress": 1,
+   "text": "вод+а",
+   "file": "вода.mp3",
+   "seconds": 0.47
+  },
+  {
+   "ru": "торт",
+   "cat": "еда",
+   "emoji": "🎂",
+   "stress": 0,
+   "text": "т+орт",
+   "file": "торт.mp3",
+   "seconds": 0.45
+  },
+  {
+   "ru": "конфета",
+   "cat": "еда",
+   "emoji": "🍬",
+   "stress": 1,
+   "text": "конф+ета",
+   "file": "конфета.mp3",
+   "seconds": 0.74
+  },
+  {
+   "ru": "мороженое",
+   "cat": "еда",
+   "emoji": "🍦",
+   "stress": 1,
+   "text": "мор+оженое",
+   "file": "мороженое.mp3",
+   "seconds": 0.8
+  },
+  {
+   "ru": "пельмени",
+   "cat": "еда",
+   "emoji": "🥟",
+   "stress": 1,
+   "text": "пельм+ени",
+   "file": "пельмени.mp3",
+   "seconds": 0.68
+  },
+  {
+   "ru": "блины",
+   "cat": "еда",
+   "emoji": "🥞",
+   "stress": 1,
+   "text": "блин+ы",
+   "file": "блины.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "дом",
+   "cat": "дом",
+   "emoji": "🏠",
+   "stress": 0,
+   "text": "д+ом",
+   "file": "дом.mp3",
+   "seconds": 0.45
+  },
+  {
+   "ru": "окно",
+   "cat": "дом",
+   "emoji": "🪟",
+   "stress": 1,
+   "text": "окн+о",
+   "file": "окно.mp3",
+   "seconds": 0.53
+  },
+  {
+   "ru": "дверь",
+   "cat": "дом",
+   "emoji": "🚪",
+   "stress": 0,
+   "text": "дв+ерь",
+   "file": "дверь.mp3",
+   "seconds": 0.55
+  },
+  {
+   "ru": "стол",
+   "cat": "дом",
+   "emoji": "🍽️",
+   "stress": 0,
+   "text": "ст+ол",
+   "file": "стол.mp3",
+   "seconds": 0.46
+  },
+  {
+   "ru": "стул",
+   "cat": "дом",
+   "emoji": "🪑",
+   "stress": 0,
+   "text": "ст+ул",
+   "file": "стул.mp3",
+   "seconds": 0.46
+  },
+  {
+   "ru": "кровать",
+   "cat": "дом",
+   "emoji": "🛏️",
+   "stress": 1,
+   "text": "кров+ать",
+   "file": "кровать.mp3",
+   "seconds": 0.6
+  },
+  {
+   "ru": "лампа",
+   "cat": "дом",
+   "emoji": "💡",
+   "stress": 0,
+   "text": "л+ампа",
+   "file": "лампа.mp3",
+   "seconds": 0.57
+  },
+  {
+   "ru": "картина",
+   "cat": "дом",
+   "emoji": "🖼️",
+   "stress": 1,
+   "text": "карт+ина",
+   "file": "картина.mp3",
+   "seconds": 0.65
+  },
+  {
+   "ru": "зеркало",
+   "cat": "дом",
+   "emoji": "🪞",
+   "stress": 0,
+   "text": "з+еркало",
+   "file": "зеркало.mp3",
+   "seconds": 0.68
+  },
+  {
+   "ru": "чайник",
+   "cat": "дом",
+   "emoji": "🫖",
+   "stress": 0,
+   "text": "ч+айник",
+   "file": "чайник.mp3",
+   "seconds": 0.66
+  },
+  {
+   "ru": "кастрюля",
+   "cat": "дом",
+   "emoji": "🍲",
+   "stress": 1,
+   "text": "кастр+юля",
+   "file": "кастрюля.mp3",
+   "seconds": 0.66
+  },
+  {
+   "ru": "тарелка",
+   "cat": "дом",
+   "emoji": "🥣",
+   "stress": 1,
+   "text": "тар+елка",
+   "file": "тарелка.mp3",
+   "seconds": 0.68
+  },
+  {
+   "ru": "ложка",
+   "cat": "дом",
+   "emoji": "🥄",
+   "stress": 0,
+   "text": "л+ожка",
+   "file": "ложка.mp3",
+   "seconds": 0.59
+  },
+  {
+   "ru": "вилка",
+   "cat": "дом",
+   "emoji": "🍴",
+   "stress": 0,
+   "text": "в+илка",
+   "file": "вилка.mp3",
+   "seconds": 0.59
+  },
+  {
+   "ru": "нож",
+   "cat": "дом",
+   "emoji": "🔪",
+   "stress": 0,
+   "text": "н+ож",
+   "file": "нож.mp3",
+   "seconds": 0.46
+  },
+  {
+   "ru": "книга",
+   "cat": "дом",
+   "emoji": "📖",
+   "stress": 0,
+   "text": "кн+ига",
+   "file": "книга.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "ручка",
+   "cat": "дом",
+   "emoji": "🖊️",
+   "stress": 0,
+   "text": "р+учка",
+   "file": "ручка.mp3",
+   "seconds": 0.57
+  },
+  {
+   "ru": "карандаш",
+   "cat": "дом",
+   "emoji": "✏️",
+   "stress": 2,
+   "text": "каранд+аш",
+   "file": "карандаш.mp3",
+   "seconds": 0.7
+  },
+  {
+   "ru": "тетрадь",
+   "cat": "дом",
+   "emoji": "📓",
+   "stress": 1,
+   "text": "тетр+адь",
+   "file": "тетрадь.mp3",
+   "seconds": 0.62
+  },
+  {
+   "ru": "сумка",
+   "cat": "дом",
+   "emoji": "👜",
+   "stress": 0,
+   "text": "с+умка",
+   "file": "сумка.mp3",
+   "seconds": 0.6
+  },
+  {
+   "ru": "ключ",
+   "cat": "дом",
+   "emoji": "🔑",
+   "stress": 0,
+   "text": "кл+юч",
+   "file": "ключ.mp3",
+   "seconds": 0.53
+  },
+  {
+   "ru": "лестница",
+   "cat": "дом",
+   "emoji": "🪜",
+   "stress": 0,
+   "text": "л+естница",
+   "file": "лестница.mp3",
+   "seconds": 0.71
+  },
+  {
+   "ru": "солнце",
+   "cat": "природа",
+   "emoji": "☀️",
+   "stress": 0,
+   "text": "с+олнце",
+   "file": "солнце.mp3",
+   "seconds": 0.66
+  },
+  {
+   "ru": "небо",
+   "cat": "природа",
+   "emoji": "🌌",
+   "stress": 0,
+   "text": "н+ебо",
+   "file": "небо.mp3",
+   "seconds": 0.49
+  },
+  {
+   "ru": "звезда",
+   "cat": "природа",
+   "emoji": "⭐",
+   "stress": 1,
+   "text": "звезд+а",
+   "file": "звезда.mp3",
+   "seconds": 0.61
+  },
+  {
+   "ru": "луна",
+   "cat": "природа",
+   "emoji": "🌙",
+   "stress": 1,
+   "text": "лун+а",
+   "file": "луна.mp3",
+   "seconds": 0.47
+  },
+  {
+   "ru": "облако",
+   "cat": "природа",
+   "emoji": "☁️",
+   "stress": 0,
+   "text": "+облако",
+   "file": "облако.mp3",
+   "seconds": 0.62
+  },
+  {
+   "ru": "дождь",
+   "cat": "природа",
+   "emoji": "🌧️",
+   "stress": 0,
+   "text": "д+ождь",
+   "file": "дождь.mp3",
+   "seconds": 0.54
+  },
+  {
+   "ru": "снег",
+   "cat": "природа",
+   "emoji": "❄️",
+   "stress": 0,
+   "text": "сн+ег",
+   "file": "снег.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "ветер",
+   "cat": "природа",
+   "emoji": "💨",
+   "stress": 0,
+   "text": "в+етер",
+   "file": "ветер.mp3",
+   "seconds": 0.55
+  },
+  {
+   "ru": "река",
+   "cat": "природа",
+   "emoji": "🏞️",
+   "stress": 1,
+   "text": "рек+а",
+   "file": "река.mp3",
+   "seconds": 0.49
+  },
+  {
+   "ru": "море",
+   "cat": "природа",
+   "emoji": "🌊",
+   "stress": 0,
+   "text": "м+оре",
+   "file": "море.mp3",
+   "seconds": 0.47
+  },
+  {
+   "ru": "лес",
+   "cat": "природа",
+   "emoji": "🌲",
+   "stress": 0,
+   "text": "л+ес",
+   "file": "лес.mp3",
+   "seconds": 0.47
+  },
+  {
+   "ru": "дерево",
+   "cat": "природа",
+   "emoji": "🌳",
+   "stress": 0,
+   "text": "д+ерево",
+   "file": "дерево.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "цветок",
+   "cat": "природа",
+   "emoji": "🌸",
+   "stress": 1,
+   "text": "цвет+ок",
+   "file": "цветок.mp3",
+   "seconds": 0.61
+  },
+  {
+   "ru": "трава",
+   "cat": "природа",
+   "emoji": "🌿",
+   "stress": 1,
+   "text": "трав+а",
+   "file": "трава.mp3",
+   "seconds": 0.47
+  },
+  {
+   "ru": "лист",
+   "cat": "природа",
+   "emoji": "🍃",
+   "stress": 0,
+   "text": "л+ист",
+   "file": "лист.mp3",
+   "seconds": 0.53
+  },
+  {
+   "ru": "гора",
+   "cat": "природа",
+   "emoji": "⛰️",
+   "stress": 1,
+   "text": "гор+а",
+   "file": "гора.mp3",
+   "seconds": 0.46
+  },
+  {
+   "ru": "радуга",
+   "cat": "природа",
+   "emoji": "🌈",
+   "stress": 0,
+   "text": "р+адуга",
+   "file": "радуга.mp3",
+   "seconds": 0.6
+  },
+  {
+   "ru": "сад",
+   "cat": "природа",
+   "emoji": "🌷",
+   "stress": 0,
+   "text": "с+ад",
+   "file": "сад.mp3",
+   "seconds": 0.5
+  },
+  {
+   "ru": "мяч",
+   "cat": "игрушки",
+   "emoji": "⚽",
+   "stress": 0,
+   "text": "м+яч",
+   "file": "мяч.mp3",
+   "seconds": 0.49
+  },
+  {
+   "ru": "кукла",
+   "cat": "игрушки",
+   "emoji": "🪆",
+   "stress": 0,
+   "text": "к+укла",
+   "file": "кукла.mp3",
+   "seconds": 0.53
+  },
+  {
+   "ru": "машинка",
+   "cat": "игрушки",
+   "emoji": "🚗",
+   "stress": 1,
+   "text": "маш+инка",
+   "file": "машинка.mp3",
+   "seconds": 0.74
+  },
+  {
+   "ru": "мишка",
+   "cat": "игрушки",
+   "emoji": "🧸",
+   "stress": 0,
+   "text": "м+ишка",
+   "file": "мишка.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "кубик",
+   "cat": "игрушки",
+   "emoji": "🧱",
+   "stress": 0,
+   "text": "к+убик",
+   "file": "кубик.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "пирамида",
+   "cat": "игрушки",
+   "emoji": "🔺",
+   "stress": 2,
+   "text": "пирам+ида",
+   "file": "пирамида.mp3",
+   "seconds": 0.69
+  },
+  {
+   "ru": "велосипед",
+   "cat": "игрушки",
+   "emoji": "🚲",
+   "stress": 3,
+   "text": "велосип+ед",
+   "file": "велосипед.mp3",
+   "seconds": 0.81
+  },
+  {
+   "ru": "самолёт",
+   "cat": "игрушки",
+   "emoji": "✈️",
+   "stress": 2,
+   "text": "самол+ёт",
+   "file": "самолёт.mp3",
+   "seconds": 0.74
+  },
+  {
+   "ru": "поезд",
+   "cat": "игрушки",
+   "emoji": "🚂",
+   "stress": 0,
+   "text": "п+оезд",
+   "file": "поезд.mp3",
+   "seconds": 0.57
+  },
+  {
+   "ru": "ракета",
+   "cat": "игрушки",
+   "emoji": "🚀",
+   "stress": 1,
+   "text": "рак+ета",
+   "file": "ракета.mp3",
+   "seconds": 0.68
+  },
+  {
+   "ru": "играть",
+   "cat": "действия",
+   "emoji": "🎮",
+   "stress": 1,
+   "text": "игр+ать",
+   "file": "играть.mp3",
+   "seconds": 0.61
+  },
+  {
+   "ru": "читать",
+   "cat": "действия",
+   "emoji": "📚",
+   "stress": 1,
+   "text": "чит+ать",
+   "file": "читать.mp3",
+   "seconds": 0.61
+  },
+  {
+   "ru": "писать",
+   "cat": "действия",
+   "emoji": "✍️",
+   "stress": 1,
+   "text": "пис+ать",
+   "file": "писать.mp3",
+   "seconds": 0.66
+  },
+  {
+   "ru": "рисовать",
+   "cat": "действия",
+   "emoji": "🎨",
+   "stress": 2,
+   "text": "рисов+ать",
+   "file": "рисовать.mp3",
+   "seconds": 0.72
+  },
+  {
+   "ru": "петь",
+   "cat": "действия",
+   "emoji": "🎤",
+   "stress": 0,
+   "text": "п+еть",
+   "file": "петь.mp3",
+   "seconds": 0.45
+  },
+  {
+   "ru": "танцевать",
+   "cat": "действия",
+   "emoji": "💃",
+   "stress": 2,
+   "text": "танцев+ать",
+   "file": "танцевать.mp3",
+   "seconds": 0.7
+  },
+  {
+   "ru": "бегать",
+   "cat": "действия",
+   "emoji": "🏃",
+   "stress": 0,
+   "text": "б+егать",
+   "file": "бегать.mp3",
+   "seconds": 0.6
+  },
+  {
+   "ru": "прыгать",
+   "cat": "действия",
+   "emoji": "🤸",
+   "stress": 0,
+   "text": "пр+ыгать",
+   "file": "прыгать.mp3",
+   "seconds": 0.59
+  },
+  {
+   "ru": "спать",
+   "cat": "действия",
+   "emoji": "😴",
+   "stress": 0,
+   "text": "сп+ать",
+   "file": "спать.mp3",
+   "seconds": 0.56
+  },
+  {
+   "ru": "пить",
+   "cat": "действия",
+   "emoji": "🥤",
+   "stress": 0,
+   "text": "п+ить",
+   "file": "пить.mp3",
+   "seconds": 0.44
+  },
+  {
+   "ru": "говорить",
+   "cat": "действия",
+   "emoji": "🗣️",
+   "stress": 2,
+   "text": "говор+ить",
+   "file": "говорить.mp3",
+   "seconds": 0.64
+  },
+  {
+   "ru": "слушать",
+   "cat": "действия",
+   "emoji": "👂",
+   "stress": 0,
+   "text": "сл+ушать",
+   "file": "слушать.mp3",
+   "seconds": 0.68
+  },
+  {
+   "ru": "смотреть",
+   "cat": "действия",
+   "emoji": "👀",
+   "stress": 1,
+   "text": "смотр+еть",
+   "file": "смотреть.mp3",
+   "seconds": 0.72
+  },
+  {
+   "ru": "хорошо",
+   "cat": "другое",
+   "emoji": "👍",
+   "stress": 2,
+   "text": "хорош+о",
+   "file": "хорошо.mp3",
+   "seconds": 0.59
+  },
+  {
+   "ru": "спасибо",
+   "cat": "другое",
+   "emoji": "😊",
+   "stress": 1,
+   "text": "спас+ибо",
+   "file": "спасибо.mp3",
+   "seconds": 0.69
+  },
+  {
+   "ru": "пожалуйста",
+   "cat": "другое",
+   "emoji": "🙏",
+   "stress": 1,
+   "text": "пож+алуйста",
+   "file": "пожалуйста.mp3",
+   "seconds": 0.7
+  },
+  {
+   "ru": "работа",
+   "cat": "другое",
+   "emoji": "💼",
+   "stress": 1,
+   "text": "раб+ота",
+   "file": "работа.mp3",
+   "seconds": 0.64
+  },
+  {
+   "ru": "город",
+   "cat": "другое",
+   "emoji": "🏙️",
+   "stress": 0,
+   "text": "г+ород",
+   "file": "город.mp3",
+   "seconds": 0.55
+  }
+ ],
+ "sentences": [
+  {
+   "kind": "sentence",
+   "text": "Я ем суп",
+   "input": "Я ем суп",
+   "file": "cases/ем-суп.mp3",
+   "seconds": 0.76,
+   "id": "ем-суп"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я ем кашу",
+   "input": "Я ем кашу",
+   "file": "cases/ем-каша.mp3",
+   "seconds": 0.78,
+   "id": "ем-каша"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я ем рыбу",
+   "input": "Я ем рыбу",
+   "file": "cases/ем-рыба.mp3",
+   "seconds": 0.75,
+   "id": "ем-рыба"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я ем конфету",
+   "input": "Я ем конфету",
+   "file": "cases/ем-конфета.mp3",
+   "seconds": 0.95,
+   "id": "ем-конфета"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я ем клубнику",
+   "input": "Я ем клубнику",
+   "file": "cases/ем-клубника.mp3",
+   "seconds": 1.0,
+   "id": "ем-клубника"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я ем яблоко",
+   "input": "Я ем яблоко",
+   "file": "cases/ем-яблоко.mp3",
+   "seconds": 0.97,
+   "id": "ем-яблоко"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я пью воду",
+   "input": "Я пью воду",
+   "file": "cases/пью-вода.mp3",
+   "seconds": 0.74,
+   "id": "пью-вода"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я пью молоко",
+   "input": "Я пью молоко",
+   "file": "cases/пью-молоко.mp3",
+   "seconds": 0.86,
+   "id": "пью-молоко"
+  },
+  {
+   "kind": "sentence",
+   "text": "Нет молока",
+   "input": "Нет молока",
+   "file": "cases/нет-молоко.mp3",
+   "seconds": 0.79,
+   "id": "нет-молоко"
+  },
+  {
+   "kind": "sentence",
+   "text": "Нет супа",
+   "input": "Нет супа",
+   "file": "cases/нет-суп.mp3",
+   "seconds": 0.75,
+   "id": "нет-суп"
+  },
+  {
+   "kind": "sentence",
+   "text": "Нет кошки",
+   "input": "Нет кошки",
+   "file": "cases/нет-кошка.mp3",
+   "seconds": 0.82,
+   "id": "нет-кошка"
+  },
+  {
+   "kind": "sentence",
+   "text": "Нет чая",
+   "input": "Нет чая",
+   "file": "cases/нет-чай.mp3",
+   "seconds": 0.74,
+   "id": "нет-чай"
+  },
+  {
+   "kind": "sentence",
+   "text": "Нет сока",
+   "input": "Нет сока",
+   "file": "cases/нет-сок.mp3",
+   "seconds": 0.81,
+   "id": "нет-сок"
+  },
+  {
+   "kind": "sentence",
+   "text": "Нет воды",
+   "input": "Нет воды",
+   "file": "cases/нет-вода.mp3",
+   "seconds": 0.7,
+   "id": "нет-вода"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я играю с кошкой",
+   "input": "Я играю с кошкой",
+   "file": "cases/с-кошка.mp3",
+   "seconds": 1.16,
+   "id": "с-кошка"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я играю с собакой",
+   "input": "Я играю с собакой",
+   "file": "cases/с-собака.mp3",
+   "seconds": 1.15,
+   "id": "с-собака"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я играю с мишкой",
+   "input": "Я играю с мишкой",
+   "file": "cases/с-мишка.mp3",
+   "seconds": 1.16,
+   "id": "с-мишка"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я играю с мячом",
+   "input": "Я играю с мячом",
+   "file": "cases/с-мяч.mp3",
+   "seconds": 1.1,
+   "id": "с-мяч"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я играю с куклой",
+   "input": "Я играю с куклой",
+   "file": "cases/с-кукла.mp3",
+   "seconds": 1.15,
+   "id": "с-кукла"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я играю с машинкой",
+   "input": "Я играю с машинкой",
+   "file": "cases/с-машинка.mp3",
+   "seconds": 1.29,
+   "id": "с-машинка"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я вижу медведя",
+   "input": "Я вижу медведя",
+   "file": "cases/вижу-медведь.mp3",
+   "seconds": 0.99,
+   "id": "вижу-медведь"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я вижу петуха",
+   "input": "Я вижу петуха",
+   "file": "cases/вижу-петух.mp3",
+   "seconds": 0.94,
+   "id": "вижу-петух"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я вижу зайца",
+   "input": "Я вижу зайца",
+   "file": "cases/вижу-заяц.mp3",
+   "seconds": 0.96,
+   "id": "вижу-заяц"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я думаю о маме",
+   "input": "Я думаю о маме",
+   "file": "cases/думаю-мама.mp3",
+   "seconds": 0.99,
+   "id": "думаю-мама"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я думаю о кошке",
+   "input": "Я думаю о кошке",
+   "file": "cases/думаю-кошка.mp3",
+   "seconds": 1.1,
+   "id": "думаю-кошка"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я думаю о собаке",
+   "input": "Я думаю о собаке",
+   "file": "cases/думаю-собака.mp3",
+   "seconds": 1.15,
+   "id": "думаю-собака"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я помогаю маме",
+   "input": "Я помогаю маме",
+   "file": "cases/помогаю-мама.mp3",
+   "seconds": 1.05,
+   "id": "помогаю-мама"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я помогаю брату",
+   "input": "Я помогаю брату",
+   "file": "cases/помогаю-брат.mp3",
+   "seconds": 1.11,
+   "id": "помогаю-брат"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я помогаю бабушке",
+   "input": "Я помогаю бабушке",
+   "file": "cases/помогаю-бабушка.mp3",
+   "seconds": 1.26,
+   "id": "помогаю-бабушка"
+  },
+  {
+   "kind": "sentence",
+   "text": "Мы гуляем в лесу",
+   "input": "Мы гуляем в лесу",
+   "file": "cases/гуляем-лес.mp3",
+   "seconds": 1.12,
+   "id": "гуляем-лес"
+  },
+  {
+   "kind": "sentence",
+   "text": "Мы гуляем в саду",
+   "input": "Мы гуляем в саду",
+   "file": "cases/гуляем-сад.mp3",
+   "seconds": 1.07,
+   "id": "гуляем-сад"
+  },
+  {
+   "kind": "sentence",
+   "text": "Я читаю книгу",
+   "input": "Я читаю книгу",
+   "file": "cases/читаю-книга.mp3",
+   "seconds": 1.04,
+   "id": "читаю-книга"
+  },
+  {
+   "kind": "prefix",
+   "text": "Мы гуляем в",
+   "input": "Мы гуляем в",
+   "file": "cases/prefix-Мы-гуляем-в.mp3",
+   "seconds": 0.85
+  },
+  {
+   "kind": "prefix",
+   "text": "Нет",
+   "input": "Нет",
+   "file": "cases/prefix-Нет.mp3",
+   "seconds": 0.45
+  },
+  {
+   "kind": "prefix",
+   "text": "Я вижу",
+   "input": "Я вижу",
+   "file": "cases/prefix-Я-вижу.mp3",
+   "seconds": 0.6
+  },
+  {
+   "kind": "prefix",
+   "text": "Я думаю о",
+   "input": "Я думаю о",
+   "file": "cases/prefix-Я-думаю-о.mp3",
+   "seconds": 0.78
+  },
+  {
+   "kind": "prefix",
+   "text": "Я ем",
+   "input": "Я ем",
+   "file": "cases/prefix-Я-ем.mp3",
+   "seconds": 0.55
+  },
+  {
+   "kind": "prefix",
+   "text": "Я играю с",
+   "input": "Я играю с",
+   "file": "cases/prefix-Я-играю-с.mp3",
+   "seconds": 0.76
+  },
+  {
+   "kind": "prefix",
+   "text": "Я помогаю",
+   "input": "Я помогаю",
+   "file": "cases/prefix-Я-помогаю.mp3",
+   "seconds": 0.81
+  },
+  {
+   "kind": "prefix",
+   "text": "Я пью",
+   "input": "Я пью",
+   "file": "cases/prefix-Я-пью.mp3",
+   "seconds": 0.54
+  },
+  {
+   "kind": "prefix",
+   "text": "Я читаю",
+   "input": "Я читаю",
+   "file": "cases/prefix-Я-читаю.mp3",
+   "seconds": 0.72
+  }
+ ]
+}
