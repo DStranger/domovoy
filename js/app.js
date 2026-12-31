@@ -2,6 +2,7 @@ import { WORDS_DATA, CATEGORIES } from './words.js';
 import { CASE_ITEMS, caseAnswerIsCorrect } from './cases.js';
 import { chipsFor, withMark, markedWord } from './syllables.js';
 import { loadStats, saveStats, loadStars, saveStars, loadSoundOn, saveSoundOn } from './storage.js';
+import { stripStressMarks, audioMapFromManifest, audioFileFor, audioUrl } from './speech.js';
 
 // Leitner box intervals (ms): box 1 = retry now, then growing intervals.
 const BOX_INTERVALS = { 1: 0, 2: 86400000, 3: 259200000, 4: 604800000, 5: 2592000000 };
@@ -246,14 +247,71 @@ function icon(id) {
 
 /* ---------- speech (model voice) ---------- */
 
+// Pre-generated word audio (Silero, see tts/README.md) when audio/manifest.json
+// has an entry for the text; browser speechSynthesis otherwise (case-game
+// sentences, missing files, or a fresh clone without audio/). Until the
+// manifest finishes loading, audioMap is null and everything uses the fallback.
+let audioMap = null;
+let currentAudio = null;
+
+// Default playback/synthesis rate, chosen by ear on the review page's speed
+// selector (80% felt right; the review page defaults to the same rate).
+// Explicit per-call rates (e.g. the 0.6 slow replay) still override it.
+const DEFAULT_SPEECH_RATE = 0.8;
+
+fetch('audio/manifest.json')
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (m) { audioMap = audioMapFromManifest(m); })
+  .catch(function () { audioMap = null; });
+
 function speak(text, onend, rate) {
+  const clean = stripStressMarks(text);
+  const file = audioFileFor(clean, audioMap);
+  if (file) {
+    playWordAudio(file, clean, onend, rate);
+  } else {
+    speakSynth(clean, onend, rate);
+  }
+}
+
+function playWordAudio(file, clean, onend, rate) {
+  // One voice at a time: stop whatever is currently sounding.
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const a = new Audio(audioUrl(file));
+  const r = rate || DEFAULT_SPEECH_RATE; // pitch preserved
+  a.defaultPlaybackRate = r;
+  a.playbackRate = r;
+  a.preservesPitch = true;
+  currentAudio = a;
+  let fellBack = false;
+  const fallback = function () {
+    if (fellBack) return;
+    fellBack = true;
+    if (currentAudio === a) currentAudio = null;
+    setMood(null);
+    speakSynth(clean, onend, rate);
+  };
+  a.onplay = function () { setMood('listen'); };
+  a.onended = function () {
+    if (currentAudio === a) currentAudio = null;
+    setMood(null);
+    if (onend) onend();
+  };
+  a.onerror = fallback;
+  const p = a.play();
+  if (p && p.catch) p.catch(fallback);
+}
+
+function speakSynth(text, onend, rate) {
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   if (!('speechSynthesis' in window)) {
     if (onend) onend();
     return;
   }
-  const u = new SpeechSynthesisUtterance(String(text).replace(/\u0301/g, ''));
+  const u = new SpeechSynthesisUtterance(text);
   u.lang = 'ru-RU';
-  u.rate = rate || 0.85;
+  u.rate = rate || DEFAULT_SPEECH_RATE;
   const ruVoice = speechSynthesis.getVoices().find(function (v) {
     return v.lang && v.lang.toLowerCase().indexOf('ru') === 0;
   });

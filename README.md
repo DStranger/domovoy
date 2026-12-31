@@ -27,7 +27,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open http://localhost:8000/. Microphone recording requires localhost or HTTPS.
-Speech synthesis depends on the browser and installed system voices.
+Word audio is pre-generated (Silero, see `tts/README.md`) and played from
+`audio/`; anything without a recording — case-game sentences, or a fresh
+clone before the audio is generated — falls back to the browser's
+`speechSynthesis` voices.
 The app uses ES modules, so serve it over HTTP as above — opening
 `index.html` directly from `file://` will not work.
 
@@ -37,8 +40,11 @@ The app uses ES modules, so serve it over HTTP as above — opening
 - `js/words.js` — the built-in word list (129 words, with stress positions) and its categories.
 - `js/cases.js` — the «Выбери слово» case-game sentences and answer checking.
 - `js/syllables.js` — syllable splitter and stress-mark rendering.
+- `js/speech.js` — speech source selection: pre-generated audio vs browser fallback.
 - `js/storage.js` — localStorage persistence (progress, stars, sound setting).
 - `js/app.js` — game screens and wiring; the module entry point.
+- `tts/` — Silero TTS generation tooling (see `tts/README.md`).
+- `audio/` — generated word + case-sentence audio (MP3) and manifest (gitignored until reviewed).
 - `tests/` — Node tests, stress-data validation tooling, and golden files.
 
 ## Publish to GitHub Pages

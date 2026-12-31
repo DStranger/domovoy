@@ -1,3 +1,11 @@
 .venv/
 __pycache__/
 .cache/
+# Generated TTS audio: ship MP3s + manifest.json only.
+# WAV masters, the A/B scratch page and the review page stay local
+# (all regenerable via tts/generate.py synth/cases/convert/review).
+audio/*.wav
+audio/cases/*.wav
+audio/compare/
+audio/compare.html
+audio/review.html

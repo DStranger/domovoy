@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { WORDS_DATA, CATEGORIES } from '../js/words.js';
 import { CASE_ITEMS, caseAnswerIsCorrect } from '../js/cases.js';
 import { VOWELS, splitSyllables, chipsFor, markedWord } from '../js/syllables.js';
+import { stripStressMarks, normalizeSpokenText, audioMapFromManifest, audioFileFor, audioUrl } from '../js/speech.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -358,6 +359,67 @@ recordResult(firstCase, true);
 check('case progress: correct answer -> box 2, due +1d',
   stats[firstCase.ru].box === 2 && near(stats[firstCase.ru].due - Date.now(), BOX_INTERVALS[2]),
   JSON.stringify(stats[firstCase.ru]));
+
+// N. Speech source selection (js/speech.js): pre-generated audio when the
+// manifest has the word, speechSynthesis fallback otherwise. Uses a fake
+// manifest — audio/manifest.json is generated and not committed.
+check('speech: stress marks stripped for lookup',
+  stripStressMarks('молоко\u0301') === 'молоко' && stripStressMarks('мама') === 'мама' &&
+  stripStressMarks(42) === '42');
+const fakeManifest = { words: [
+  { ru: 'мама', file: 'мама.wav' },
+  { ru: 'петух', file: 'петух.wav' },
+  { ru: 'без-файла' },
+  { file: 'без-слова.wav' },
+  null,
+] };
+const speechMap = audioMapFromManifest(fakeManifest);
+check('speech: manifest maps ru -> file, malformed entries skipped',
+  speechMap.get('мама') === 'мама.wav' && speechMap.get('петух') === 'петух.wav' &&
+  speechMap.size === 2 && audioMapFromManifest(null).size === 0);
+check('speech: known word resolves to its audio file',
+  audioFileFor('мама', speechMap) === 'мама.wav');
+check('speech: stress-marked word resolves after stripping',
+  audioFileFor('ма\u0301ма', speechMap) === 'мама.wav');
+check('speech: sentence and unknown word fall back to synthesis (null)',
+  audioFileFor('Я ем суп', speechMap) === null && audioFileFor('кошка', speechMap) === null);
+check('speech: no manifest loaded -> fallback (null)',
+  audioFileFor('мама', null) === null);
+check('speech: audio URL is relative and URL-encoded',
+  audioUrl('мама.wav') === 'audio/' + encodeURIComponent('мама.wav') &&
+  audioUrl('мама.wav').indexOf('audio/%D0') === 0 && audioUrl('x.wav') === 'audio/x.wav');
+
+// O. Case-game sentence lookup: normalized keys match what the app speaks
+// (frame prefixes carry a trailing space; completed sentences are full text).
+check('speech: spoken text normalized (trim, collapse whitespace, strip marks)',
+  normalizeSpokenText('Я ем ') === 'Я ем' && normalizeSpokenText('  Я   ем\u0301  ') === 'Я ем' &&
+  normalizeSpokenText('Нет') === 'Нет');
+const caseManifest = { sentences: [
+  { text: 'Я ем кашу', file: 'cases/ем-каша.wav', kind: 'sentence' },
+  { text: 'Я ем', file: 'cases/prefix-Я-ем.wav', kind: 'prefix' },
+  { text: 'без-файла', kind: 'sentence' },
+] };
+const caseMap = audioMapFromManifest(caseManifest);
+check('speech: manifest sentences map normalized text -> file, malformed skipped',
+  caseMap.get('Я ем кашу') === 'cases/ем-каша.wav' && caseMap.get('Я ем') === 'cases/prefix-Я-ем.wav' &&
+  caseMap.size === 2);
+check('speech: frame prefix with trailing space resolves (as btn-case-listen speaks it)',
+  audioFileFor('Я ем ', caseMap) === 'cases/prefix-Я-ем.wav');
+check('speech: completed sentence resolves',
+  audioFileFor('Я ем кашу', caseMap) === 'cases/ем-каша.wav');
+check('speech: unrecorded sentence still falls back (null)',
+  audioFileFor('Я пью воду', caseMap) === null);
+
+// Real dump output: every text the case game speaks must be unique per key
+// and non-empty (guards the manifest key space the app looks up).
+import { execFileSync } from 'node:child_process';
+const dumped = JSON.parse(execFileSync('node', ['tests/dump-cases.js'], { cwd: path.resolve(__dirname, '..') }).toString());
+check('case dump: 32 distinct sentences, one per item',
+  dumped.sentences.length === CASE_ITEMS.length &&
+  new Set(dumped.sentences.map((s) => s.text)).size === dumped.sentences.length);
+check('case dump: prefixes non-empty, normalized, distinct',
+  dumped.prefixes.length >= 1 && dumped.prefixes.every((p) => p.text && p.text === normalizeSpokenText(p.text)) &&
+  new Set(dumped.prefixes.map((p) => p.text)).size === dumped.prefixes.length);
 
 console.log('---');
 console.log('PASS: ' + pass + '  FAIL: ' + fail);
