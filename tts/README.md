@@ -106,10 +106,10 @@ before shipping:
 ## Limitations / next steps
 
 - Shipping format is MP3 (64 kbps mono, universal browser support incl.
-  Safari): `convert` shrinks ~11 MB of WAV to ~1 MB. WAV masters and the
-  `audio/compare/` A/B scratch files stay on disk — delete them (or keep
-  them gitignored) before committing, and remove the `audio/` line from
-  `.gitignore` so the MP3s + manifest ship to GitHub Pages.
+  Safari): `convert` shrinks ~11 MB of WAV to ~1 MB. WAV masters are deleted
+  after converting — regenerate anytime with `synth`/`cases` + `convert`.
+  The `audio/compare/` A/B scratch and `audio/review.html` stay local and
+  gitignored; the MP3s + `manifest.json` are committed for GitHub Pages.
 - App wiring is done: `js/speech.js` + `js/app.js` play `audio/<word>.wav`
   (and `audio/cases/<id>.wav` for case-game texts) when `audio/manifest.json`
   has an entry, with `speechSynthesis` as fallback (unrecorded texts,

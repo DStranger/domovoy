@@ -342,8 +342,8 @@ def cmd_convert(args):
     """Encode every manifest-referenced WAV to MP3 and point the manifest at it.
 
     MP3 (not Ogg) for universal browser support incl. Safari/iPad. WAV masters
-    stay on disk — they are regenerable via synth/cases; delete them before
-    committing if you only want to ship MP3s. Re-run after any synth/cases.
+    can be deleted after converting — regenerate anytime with synth/cases,
+    then re-run convert. Re-run convert after any synth/cases.
     """
     import lameenc
 
